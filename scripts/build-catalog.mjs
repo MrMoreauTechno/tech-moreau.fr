@@ -1,6 +1,7 @@
 // Génère src/data/catalog.json depuis l'arborescence des cours (lecture seule).
 // Usage : node scripts/build-catalog.mjs [--src <dossier>] [--copy]
 //  --src  dossier contenant 3em/4em/5em/6em (défaut : $COURS_DIR ou ./cours-source)
+//  --max-mb <n> taille max publiée (défaut 25)
 //  --copy copie les fichiers PUBLICS vers public/cours/ (les fichiers prof ne sont jamais copiés)
 import fs from 'node:fs'
 import path from 'node:path'
@@ -11,7 +12,7 @@ const SRC = path.resolve(arg('--src') || process.env.COURS_DIR || 'cours-source'
 const COPY = args.includes('--copy')
 const OUT = path.resolve('src/data/catalog.json')
 const PUB = path.resolve('public/cours')
-const MAX = 90 * 1024 * 1024
+const MAX = (+arg('--max-mb') || 25) * 1024 * 1024 // au-delà : non publié (lien désactivé)
 const LEVELS = ['6em', '5em', '4em', '3em']
 const TYPES = { 1: 'Fiche séquence', 2: 'Cours', 3: 'Activités', 4: 'Évaluations', 5: 'Ressources visuelles', 6: 'Vidéos' }
 const PROF_RE = /corrig|barème|évaluation|evaluation|interro|guide de révision|idées d'activités/i
@@ -60,4 +61,4 @@ fs.writeFileSync(OUT, JSON.stringify(catalog, null, 1))
 const n = catalog.levels.flatMap((l) => l.sequences).reduce((a, s) => a + Object.values(s.groups).flat().length, 0)
 console.log(`Catalogue : ${n} fichiers → ${OUT}`)
 if (COPY) console.log(`Copiés (publics) : ${copied}`)
-skipped.forEach((p) => console.warn('Trop gros (>90 Mo), non copié :', p))
+skipped.forEach((p) => console.warn('Trop gros, non copié (sur demande) :', p))

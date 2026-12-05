@@ -11,7 +11,7 @@ Le dossier de cours (3em/4em/5em/6em) n'est jamais modifié, seulement lu.
     npm run catalog:sync -- --src "/chemin/vers/cours2026"   # + copie les fichiers PUBLICS dans public/cours/
 
 - `Archive/` est ignoré. Fichiers **prof** (dossier « Évaluations », corrigés, barèmes, interros) : listés dans l'Espace prof, **jamais copiés** ni publiés.
-- `public/cours/` est dans `.gitignore` par défaut (≈100 Mo). Pour que les liens fonctionnent en ligne, retire cette ligne de `.gitignore` et commite les fichiers (limite GitHub : 100 Mo/fichier ; les fichiers > 90 Mo sont ignorés).
+- `public/cours/` (≈93 Mo, fichiers ≤ 25 Mo) est commité pour que les téléchargements marchent. Les fichiers plus lourds (ex. vidéo 51 Mo) restent « sur demande ». Option : `--max-mb 50`.
 
 ## Déployer sur GitHub Pages
 1. Pousser le projet sur la branche `main`.

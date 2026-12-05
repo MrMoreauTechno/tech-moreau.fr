@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Escape game — Panne au collège</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#f5f5f7;color:#1d1d1f}
+header{background:#1d1d1f;color:#fff;padding:22px 40px}header small{color:#0a84ff;font-weight:700;letter-spacing:.08em}
+h1{margin:4px 0 0;font-size:30px}.bar{display:flex;gap:8px;padding:16px 40px}.dot{flex:1;height:8px;border-radius:4px;background:#d2d2d7}.dot.ok{background:#34c759}.dot.cur{background:#0071e3}
+main{max-width:900px;margin:0 auto;padding:10px 24px 40px}.card{background:#fff;border-radius:18px;padding:28px 32px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+h2{margin-top:0}.story{color:#555;font-style:italic}.q{font-weight:600;margin:18px 0 8px}
+label.opt{display:block;padding:10px 14px;margin:6px 0;border:1px solid #d2d2d7;border-radius:12px;cursor:pointer}label.opt:hover{border-color:#0071e3}
+input[type=text]{font-size:18px;padding:10px 14px;border:1px solid #d2d2d7;border-radius:12px;width:260px}
+button{background:#0071e3;color:#fff;border:0;border-radius:980px;padding:12px 26px;font-size:16px;cursor:pointer;margin-top:16px}
+.msg{margin-top:14px;font-weight:600}.ko{color:#ff3b30}.good{color:#34c759}.code{font-size:28px;letter-spacing:.2em;color:#0071e3;font-weight:800}
+.hint{color:#86868b;font-size:14px;cursor:pointer;text-decoration:underline;margin-left:14px}
+pre{background:#1d1d1f;color:#30d158;padding:14px;border-radius:12px;font-size:15px}
+.net{display:flex;gap:10px;flex-wrap:wrap}.n{background:#f5f5f7;border-radius:12px;padding:10px 14px;font-size:14px}
+</style></head><body>
+<header><small>4ÈME · SÉQUENCE 2 · ESCAPE GAME</small><h1>Panne au collège</h1></header>
+<div class="bar" id="bar"></div>
+<main><div class="card" id="room"></div></main>
+<script>
+const rooms=[
+{t:"Salle 1 — Le local réseau",s:"Lundi 8 h : plus aucun PC du collège ne fonctionne. Le technicien est absent. Tu entres dans le local réseau…",
+ qs:[{q:"Quel est l'appareil plein de ports où convergent tous les câbles des salles ?",o:["Le routeur","Le switch","L'imprimante"],a:1},
+     {q:"Que signifie LAN ?",o:["Local Area Network","Large Access Node","Line Audio Network"],a:0},
+     {q:"Tous les postes reliés à un point central : c'est une topologie…",o:["en bus","en anneau","en étoile"],a:2}],code:"S"},
+{t:"Salle 2 — Le bureau du principal",s:"Sur le bureau, un post-it : « Le PC du principal a l'adresse 192.168.1.25, masque 255.255.255.0 ».",
+ qs:[{q:"Quelle est la partie réseau de cette adresse ?",o:["192.168","192.168.1","25"],a:1},
+     {q:"Lequel de ces appareils est sur le même réseau ?",o:["192.168.2.25","10.0.0.25","192.168.1.80"],a:2},
+     {q:"Laquelle de ces adresses est impossible ?",o:["192.168.1.256","192.168.1.0","192.168.1.200"],a:0}],code:"E"},
+{t:"Salle 3 — Le labo de technologie",s:"Une caméra IP neuve doit surveiller le labo. Tu dois l'intégrer au réseau.",
+ qs:[{q:"Quelle IP fixe choisir ? (routeur .1, serveur .2, PC .11 à .13, imprimante .20)",o:["192.168.1.20","192.168.1.50","192.168.3.50"],a:1},
+     {q:"Comment voir les images depuis un PC ?",o:["Taper l'IP de la caméra dans le navigateur","Brancher un câble HDMI","Impossible"],a:0},
+     {q:"Dans la chaîne d'information, le capteur d'image sert à…",o:["communiquer","acquérir","traiter"],a:1}],code:"C"},
+{t:"Salle 4 — La salle info en panne",s:"Le PC 3 ne marche plus. Voici ce que tu relèves :",
+ pre:"C:\\> ipconfig\n   Adresse IPv4 : 192.168.1.12\n   Masque       : 255.255.255.0\nC:\\> ping 192.168.1.12\n   Réponse de 192.168.1.12 ... (le PC 2 répond aussi à cette adresse !)",
+ qs:[{q:"Quelle est la panne ?",o:["Câble débranché","Conflit d'adresse IP avec le PC 2","Écran éteint"],a:1},
+     {q:"Quelle est la bonne correction ?",o:["Donner au PC 3 l'adresse 192.168.1.13","Racheter un switch","Donner au PC 3 l'adresse 192.168.2.12"],a:0},
+     {q:"Dans la méthode de diagnostic, après « émettre une hypothèse », on…",o:["corrige directement","teste (câble, ipconfig, ping)","éteint tout"],a:1}],code:"U"},
+{t:"Salle 5 — La salle des serveurs",s:"Le réseau remarche ! Mais la caméra a encore son mot de passe d'usine… Dernière protection.",
+ qs:[{q:"Quel mot de passe est le plus sûr ?",o:["admin","Lea2012","v7!Kp_Lune-42#"],a:2},
+     {q:"La double authentification, c'est…",o:["deux fois le même mot de passe","mot de passe + code reçu sur le téléphone","deux comptes"],a:1},
+     {q:"En France, la majorité numérique est fixée à…",o:["13 ans","15 ans","18 ans"],a:1}],code:"R"}];
+let cur=0;const done=[];
+function bar(){document.getElementById('bar').innerHTML=rooms.map((r,i)=>`<div class="dot ${i<cur?'ok':i==cur?'cur':''}"></div>`).join('')}
+function show(){bar();const R=document.getElementById('room');
+ if(cur>=rooms.length){R.innerHTML=`<h2>🎉 Réseau sauvé !</h2><p>Tes lettres forment le code final :</p><p class="code">${done.join('')}</p><p>Recopie-le sur ta fiche et montre ton écran au professeur.</p>`;return}
+ const r=rooms[cur];
+ R.innerHTML=`<h2>${r.t}</h2><p class="story">${r.s}</p>${r.pre?`<pre>${r.pre}</pre>`:''}`+
+ r.qs.map((q,i)=>`<div class="q">${i+1}. ${q.q}</div>`+q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')).join('')+
+ `<button onclick="check()">Ouvrir la porte</button><div class="msg" id="m"></div>`}
+function check(){const r=rooms[cur];let ok=0;
+ r.qs.forEach((q,i)=>{const v=document.querySelector(`input[name=q${i}]:checked`);if(v&&+v.value===q.a)ok++});
+ const m=document.getElementById('m');
+ if(ok===r.qs.length){done.push(r.code);m.className='msg good';m.innerHTML=`Porte ouverte ! Lettre trouvée : <span class="code">${r.code}</span>`;
+   setTimeout(()=>{cur++;show()},1600)}
+ else{m.className='msg ko';m.textContent=`${ok}/${r.qs.length} bonnes réponses. La porte reste fermée… relis ton cours !`}}
+show();
+</script></body></html>

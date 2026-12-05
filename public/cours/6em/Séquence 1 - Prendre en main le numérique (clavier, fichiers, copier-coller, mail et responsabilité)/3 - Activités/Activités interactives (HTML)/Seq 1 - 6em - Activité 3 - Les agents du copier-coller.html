@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seq 1 - 6em - Activité 3 - Les agents du copier-coller</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f6f4f0;--card:#fff;--ink:#2b2b33;--soft:#6b6b78;--line:#e7e3dc;--acc:#6c8cff;--acc2:#e9eeff;--ok:#3fae7a;--okbg:#e6f6ee;--ko:#e0607e;--kobg:#fdecef;--warn:#f0a145;--warnbg:#fff3e3}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45}
+header.top{background:var(--card);border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header.top .logo{font-size:38px}
+header.top small{display:block;color:var(--acc);font-weight:700;letter-spacing:.08em;font-size:12px}
+header.top h1{margin:0;font-size:24px}
+header.top .who{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--soft);font-size:15px}
+header.top .who input{width:150px}
+main{max-width:1040px;margin:0 auto;padding:18px 20px 60px}
+.card{background:var(--card);border-radius:20px;padding:20px 26px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.story{background:linear-gradient(135deg,var(--acc2),#fff);border:1px solid var(--line)}
+h2{margin:0 0 8px;font-size:22px}h3{margin:14px 0 6px;font-size:18px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.steps button{background:#ebe8e2;color:var(--ink);border:0;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;margin:0}
+.steps button.on{background:var(--acc);color:#fff}
+.steps button.done{background:var(--ok);color:#fff}
+.steps button:disabled{opacity:.5;cursor:not-allowed}
+.consigne{display:flex;gap:14px;align-items:flex-start;background:#faf9f7;border:1px dashed #d9d4ca;border-radius:16px;padding:12px 16px;margin:10px 0}
+.consigne .pic{font-size:30px;line-height:1}
+.consigne ol,.consigne ul{margin:4px 0;padding-left:20px}
+.speak{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;margin:0 0 0 auto;white-space:nowrap}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:16px;cursor:pointer;margin-top:10px;font-family:inherit}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button:hover{filter:brightness(1.05)}
+input[type=text],input[type=email],textarea,select{font:inherit;font-size:16px;padding:8px 12px;border:1.5px solid #d8d3ca;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:12px;display:none}
+.fb.ok{display:block;background:var(--okbg);color:#1f7a50}
+.fb.ko{display:block;background:var(--kobg);color:#a8304e}
+.fb.info{display:block;background:var(--warnbg);color:#8a5a12}
+.kbd,kbd{display:inline-block;background:#fff;border:1px solid #cfc9bf;border-bottom-width:3px;border-radius:7px;padding:1px 8px;font-family:inherit;font-size:.92em;font-weight:600;color:var(--ink);white-space:nowrap}
+.pc{background:#fff8ec;border:2px solid #f3d7a6}
+.pc h2::before{content:"🖥️ "}
+.pc ol li{margin:6px 0}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--okbg);color:#1f7a50;border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px}
+.code{font-size:30px;font-weight:800;letter-spacing:.15em;color:var(--acc)}
+.grid{display:grid;gap:12px}
+.muted{color:var(--soft);font-size:14px}
+.hidden{display:none!important}
+.center{text-align:center}
+.confetti{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:fall 2.6s linear forwards;z-index:99}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.6}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s 2}
+footer{color:var(--soft);font-size:13px;text-align:center;margin-top:20px}
+@media print{header.top .who,.steps,.speak,button{display:none!important}}
+
+:root{--acc:#e7843f;--acc2:#fff0e3}
+.box2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box2 textarea{width:100%;min-height:150px;font-size:18px;line-height:1.5}
+.lab{font-weight:700;margin:4px 0}
+.gauge{display:flex;gap:6px;margin:6px 0}.gauge span{width:34px;height:34px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:16px}
+.gauge span.on{background:var(--ok);color:#fff}
+.sel{background:#ffe8a3}
+.target{border:2px dashed var(--acc)!important;background:#fffaf4}
+.file-sim{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fold{border:2px solid var(--line);border-radius:16px;padding:10px;min-height:190px;background:#fff}
+.fold h3{margin:0 0 6px}
+.f{display:inline-block;width:110px;text-align:center;padding:6px;border-radius:8px;margin:2px;cursor:default;font-size:13px;border:1px solid transparent;vertical-align:top;word-break:break-word}
+.f .ic{font-size:36px}.f.s{background:#d5ebf2;border-color:#9fd0e0}.f.cutg{opacity:.45}
+.clip{background:#fff8e1;border:1px solid #f0d98c;border-radius:12px;padding:6px 12px;font-size:14px;display:inline-block;margin:6px 0}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tools button{margin:0;padding:6px 14px;font-size:14px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.cards{display:flex;flex-direction:column;gap:8px}
+.card-s{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;cursor:grab}
+.dz{border:2px dashed #cfc7bb;border-radius:14px;min-height:70px;padding:8px;background:#fcfbf9}
+.kcombo{font-size:24px}
+.ctx{position:fixed;background:#fff;border:1px solid #cfd6da;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:4px;z-index:50;min-width:190px}
+.ctx div{padding:7px 12px;border-radius:7px;cursor:pointer}.ctx div:hover{background:var(--acc2)}
+.quiz label{display:block;margin:4px 0;padding:6px 10px;border-radius:10px;cursor:pointer;border:1px solid var(--line)}
+</style></head><body>
+<header class="top"><div class="logo">✂️</div><div><small>6ÈME · OPTION INFORMATIQUE · SÉQUENCE 1 · ACTIVITÉ 3</small><h1>Les agents du copier-coller</h1></div>
+<div class="who">✏️ Mon prénom : <input type="text" id="prenom" placeholder="Prénom"></div></header>
+<main>
+<div class="card story">
+ <h2>🕵️ Agence secrète « Ctrl »</h2>
+ <p>Tu rejoins l'agence des <b>agents du copier-coller</b>. 6 missions pour devenir agent spécial. Ici, ce sont de <b>vrais</b> raccourcis clavier : tu t'entraînes avec ton vrai clavier !</p>
+ <div class="consigne"><div class="pic">🔑</div><div>Les 4 raccourcis magiques :<br><span class="kcombo"><kbd>Ctrl</kbd>+<kbd>C</kbd> copier · <kbd>Ctrl</kbd>+<kbd>X</kbd> couper · <kbd>Ctrl</kbd>+<kbd>V</kbd> coller · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler</span><br><span class="muted">Astuce : C = Copier, X = ciseaux ✂️, V = la flèche qui verse. Z et V sont voisins de X, C sur le clavier.</span></div><button class="speak">🔊 Écouter</button></div>
+ <div class="gauge" id="gauge"></div>
+</div>
+<div class="steps" id="steps"></div>
+<div class="card" id="room"></div>
+<div class="card pc hidden" id="pc">
+ <h2>Mission sur le vrai PC</h2>
+ <ol>
+  <li>📂 Ouvre le dossier <b>Kit élève › Copier-coller</b> et ouvre le fichier <b>mission_texte.txt</b>.</li>
+  <li>📋 Copie la <b>3e phrase</b> (<kbd>Ctrl</kbd>+<kbd>C</kbd>) et colle-la (<kbd>Ctrl</kbd>+<kbd>V</kbd>) à la fin du fichier <b>mon_resume.txt</b>.</li>
+  <li>✂️ Coupe la phrase « <i>Cette phrase est dans le mauvais fichier</i> » et déplace-la dans <b>corbeille_a_phrases.txt</b>.</li>
+  <li>🗂️ Copie le fichier <b>photo_a_copier.png</b> dans ton dossier <b>Documents</b> (clic droit ➜ Copier, puis clic droit ➜ Coller). Vérifie qu'il est <b>aussi</b> resté dans le kit !</li>
+  <li>💾 Enregistre <b>mon_resume.txt</b> avec <kbd>Ctrl</kbd>+<kbd>S</kbd> et appelle le professeur.</li>
+ </ol>
+</div>
+<footer>Fonctionne sans Internet · si Ctrl+V ne marche pas dans ce navigateur, utilise le clic droit ➜ Coller</footer>
+</main>
+<script>const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function speak(txt){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
+function bindSpeak(root){(root||document).querySelectorAll('.speak').forEach(b=>{b.onclick=()=>{const c=b.closest('.consigne');speak((c?c.innerText:'').replace('🔊 Écouter',''));};});}
+function fb(el,type,html){el.className='fb '+type;el.innerHTML=html;}
+function confetti(n){const e=['🎉','⭐','✨','🎊','💜','💚'];for(let i=0;i<(n||30);i++){const d=document.createElement('div');d.className='confetti';d.textContent=e[i%e.length];d.style.left=Math.random()*100+'vw';d.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3600);}}
+function prenom(){const v=($('#prenom')||{}).value||'';return v.trim();}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){return null}}
+window.addEventListener('DOMContentLoaded',()=>{const p=$('#prenom');if(p){p.value=store('seq1-6e-prenom')||'';p.addEventListener('input',()=>store('seq1-6e-prenom',p.value));}bindSpeak();});
+
+const NB=6;let ok=store('seq1-6e-copie')||[],cur=0;
+function drawTop(){$('#gauge').innerHTML=Array.from({length:NB},(_,i)=>`<span class="${ok[i]?'on':''}">${ok[i]?'✓':i+1}</span>`).join('');
+ $('#steps').innerHTML=Array.from({length:NB},(_,i)=>`<button class="${i===cur?'on':ok[i]?'done':''}" ${i>0&&!ok[i-1]&&i!==cur?'disabled':''} data-i="${i}">${ok[i]?'✅ ':''}Mission ${i+1}</button>`).join('');
+ $$('#steps button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;go()});}
+function go(){drawTop();[m1,m2,m3,m4,m5,m6][cur]();bindSpeak($('#room'));}
+function success(i,msg){if(!ok[i]){ok[i]=true;store('seq1-6e-copie',ok);confetti(18);}drawTop();const d=document.createElement('div');d.className='fb ok';d.style.display='block';d.innerHTML=`🎖️ <b>Mission réussie !</b> ${msg||''}`+(i<NB-1?`<br><button id="nx">Mission suivante ➜</button>`:'');$('#room').appendChild(d);if(i<NB-1)$('#nx').onclick=()=>{cur=i+1;go()};else finale();}
+function finale(){$('#room').insertAdjacentHTML('beforeend',`<div class="center" style="margin-top:16px"><div style="font-size:60px">🕶️🏅</div><h2>${prenom()||'Agent'} : agent spécial du copier-coller !</h2><p>Code agent à montrer au professeur :</p><div class="code">CTRL-C-V-007</div></div>`);$('#pc').classList.remove('hidden');confetti(50);}
+const ta=(id,v,ph)=>`<textarea id="${id}" spellcheck="false" placeholder="${ph||''}">${v||''}</textarea>`;
+const norm=s=>s.replace(/\s+/g,' ').trim();
+function watch(ids,fn){ids.forEach(id=>$('#'+id).addEventListener('input',fn));}
+
+function m1(){
+ $('#room').innerHTML=`<h2>Mission 1 · Copier-coller un mot</h2>
+ <div class="consigne"><div class="pic">📋</div><div><ol><li><b>Double-clique</b> sur le mot <b>PINGOUIN</b> dans la boîte de gauche : il se colore.</li><li><kbd>Ctrl</kbd>+<kbd>C</kbd> pour le <b>copier</b>.</li><li>Clique dans la boîte de droite, puis <kbd>Ctrl</kbd>+<kbd>V</kbd> pour le <b>coller</b>.</li></ol><span class="muted">Copier = faire une photocopie : l'original reste à sa place.</span></div><button class="speak">🔊 Écouter</button></div>
+ <div class="box2"><div><div class="lab">📄 Message secret</div>${ta('a','Le mot de passe de la base est PINGOUIN. Ne le répète à personne.')}</div><div><div class="lab">🎯 Colle ici</div>${ta('b','', 'Colle le mot ici…').replace('<textarea','<textarea class="target"')}</div></div><div class="fb" id="f"></div>`;
+ watch(['a','b'],()=>{const a=$('#a').value,b=$('#b').value;if(!a.includes('PINGOUIN')){fb($('#f'),'ko','Oups, le mot a disparu du message ! Tu as sûrement coupé au lieu de copier. Appuie sur <kbd>Ctrl</kbd>+<kbd>Z</kbd> pour annuler.')}else if(norm(b)==='PINGOUIN'){fb($('#f'),'ok','Le mot est copié ET reste dans le message.');success(0)}else if(b.trim())fb($('#f'),'info','Il doit y avoir seulement le mot PINGOUIN (efface la boîte de droite avec Ctrl+A puis Suppr et recommence).')});
+}
+function m2(){
+ $('#room').innerHTML=`<h2>Mission 2 · Tout sélectionner, tout copier</h2>
+ <div class="consigne"><div class="pic">🧲</div><div><ol><li>Clique dans la boîte de gauche puis <kbd>Ctrl</kbd>+<kbd>A</kbd> pour <b>tout sélectionner</b> (A = « All », tout).</li><li><kbd>Ctrl</kbd>+<kbd>C</kbd> pour copier.</li><li>Clique à droite, <kbd>Ctrl</kbd>+<kbd>V</kbd> pour coller.</li></ol></div><button class="speak">🔊 Écouter</button></div>
+ <div class="box2"><div><div class="lab">📜 Recette du gâteau mystère</div>${ta('a','1. Mélanger 200 g de farine et 3 œufs.\n2. Ajouter 100 g de sucre.\n3. Cuire 30 minutes à 180 °C.\n4. Manger tout de suite !')}</div><div><div class="lab">🎯 Colle ici</div>${ta('b','','Colle toute la recette ici…').replace('<textarea','<textarea class="target"')}</div></div><div class="fb" id="f"></div>`;
+ const ref=$('#a').value;watch(['b'],()=>{if(norm($('#b').value)===norm(ref)){fb($('#f'),'ok','La recette est copiée en entier !');success(1)}else fb($('#f'),'info','Il manque quelque chose : sélectionne bien <b>tout</b> le texte avec Ctrl+A.')});
+}
+function m3(){
+ $('#room').innerHTML=`<h2>Mission 3 · Couper-coller (déplacer)</h2>
+ <div class="consigne"><div class="pic">✂️</div><div>La phrase <b>« Le dragon dort. »</b> est dans la mauvaise histoire ! <b>Déplace-la</b> :<ol><li>Sélectionne-la avec la souris (clique-glisse sur toute la phrase).</li><li><kbd>Ctrl</kbd>+<kbd>X</kbd> pour la <b>couper</b> : elle disparaît.</li><li>Clique dans l'histoire 2, à la fin, puis <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li></ol><span class="muted">Couper = déplacer : le texte quitte son endroit pour aller ailleurs.</span></div><button class="speak">🔊 Écouter</button></div>
+ <div class="box2"><div><div class="lab">📖 Histoire 1 : la ferme</div>${ta('a','Le fermier nourrit les poules. Le dragon dort. La vache donne du lait.')}</div><div><div class="lab">📖 Histoire 2 : le château</div>${ta('b','Le chevalier entre dans le château. Il traverse la salle du trône.')}</div></div><div class="fb" id="f"></div>`;
+ watch(['a','b'],()=>{const a=$('#a').value,b=$('#b').value;const inA=a.includes('Le dragon dort.'),inB=b.includes('Le dragon dort.');if(!inA&&inB&&norm(a)==='Le fermier nourrit les poules. La vache donne du lait.'){fb($('#f'),'ok','Déplacée !');success(2)}else if(inA&&inB)fb($('#f'),'info','Elle est maintenant aux deux endroits : tu as copié au lieu de couper. Supprime-la de l\'histoire 1.');else if(!inA&&!inB)fb($('#f'),'info','La phrase est coupée : elle attend dans le « presse-papiers ». Clique dans l\'histoire 2 et fais <kbd>Ctrl</kbd>+<kbd>V</kbd>.');else if(!inA&&inB)fb($('#f'),'info','Vérifie qu\'il ne manque aucune autre phrase dans l\'histoire 1 (Ctrl+Z pour annuler).')});
+}
+function m4(){
+ $('#room').innerHTML=`<h2>Mission 4 · La machine à remonter le temps</h2>
+ <div class="consigne"><div class="pic">⏪</div><div><ol><li>Clique dans la boîte et appuie sur <kbd>Ctrl</kbd>+<kbd>A</kbd> puis <kbd>Suppr</kbd> : <b>catastrophe</b>, tout est effacé !</li><li>Appuie sur <kbd>Ctrl</kbd>+<kbd>Z</kbd> pour <b>annuler</b> : le texte revient.</li></ol></div><button class="speak">🔊 Écouter</button></div>
+ ${ta('a','Mon exposé sur les volcans (40 minutes de travail). Le Piton de la Fournaise est un volcan actif de La Réunion.')}<div class="fb" id="f"></div>`;
+ let erased=false;const ref=$('#a').value;$('#a').addEventListener('input',()=>{const v=$('#a').value;if(v===''){erased=true;fb($('#f'),'ko','😱 Tout est effacé ! Vite : <kbd>Ctrl</kbd>+<kbd>Z</kbd> !')}else if(erased&&v===ref){fb($('#f'),'ok','Sauvé ! Ctrl+Z est ton meilleur ami.');success(3)}});
+}
+function m5(){
+ const files=[['📝','mission.txt'],['🖼️','photo.png'],['🎵','chanson.mp3'],['📕','rapport.pdf']];
+ const root={A:files.map(f=>({ic:f[0],n:f[1]})),B:[]};let clip=null,sel=null,done=0;
+ $('#room').innerHTML=`<h2>Mission 5 · Copier des fichiers</h2>
+ <div class="consigne"><div class="pic">🗂️</div><div>Ça marche aussi avec les <b>fichiers</b> !<ol><li><b>Copie</b> <b>photo.png</b> dans le dossier « Sauvegarde » (clic droit ➜ Copier, puis clic droit dans « Sauvegarde » ➜ Coller). Les 2 dossiers doivent contenir la photo.</li><li><b>Déplace</b> <b>chanson.mp3</b> (couper-coller) : elle doit être <b>seulement</b> dans « Sauvegarde ».</li></ol>Tu peux aussi utiliser <kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>X</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd> après avoir cliqué sur un fichier.</div><button class="speak">🔊 Écouter</button></div>
+ <div class="file-sim"><div class="fold" data-k="A"><h3>📁 Mes documents</h3><div class="list"></div></div><div class="fold" data-k="B"><h3>📁 Sauvegarde</h3><div class="list"></div></div></div>
+ <div class="clip" id="clip"></div><div class="fb" id="f"></div>`;
+ let focusK='A';
+ function render(){$$('.fold').forEach(d=>{const k=d.dataset.k;d.querySelector('.list').innerHTML=root[k].map((f,i)=>`<div class="f ${sel&&sel.k===k&&sel.i===i?'s':''} ${clip&&clip.cut&&clip.f===f?'cutg':''}" data-k="${k}" data-i="${i}"><div class="ic">${f.ic}</div>${f.n}</div>`).join('')||'<span class="muted">Vide</span>'});
+  $('#clip').innerHTML='📋 Presse-papiers : '+(clip?`${clip.f.ic} ${clip.f.n} (${clip.cut?'coupé ✂️':'copié'})`:'<i>vide</i>');
+  $$('.f').forEach(e=>{e.onclick=ev=>{ev.stopPropagation();sel={k:e.dataset.k,i:+e.dataset.i};focusK=e.dataset.k;render()};e.oncontextmenu=ev=>{ev.preventDefault();ev.stopPropagation();sel={k:e.dataset.k,i:+e.dataset.i};focusK=e.dataset.k;render();ctx(ev,e.dataset.k,true)}});
+  $$('.fold').forEach(d=>{d.onclick=()=>{focusK=d.dataset.k};d.oncontextmenu=ev=>{ev.preventDefault();focusK=d.dataset.k;ctx(ev,d.dataset.k,false)}});check();}
+ function ctx(ev,k,onFile){closeCtx();const m=document.createElement('div');m.className='ctx';const it=[];if(onFile)it.push(['📋 Copier',()=>doCopy(false)],['✂️ Couper',()=>doCopy(true)]);it.push(['📥 Coller',()=>doPaste(k)]);m.innerHTML=it.map((x,i)=>`<div data-i="${i}">${x[0]}</div>`).join('');m.style.left=ev.clientX+'px';m.style.top=ev.clientY+'px';document.body.appendChild(m);m.querySelectorAll('div').forEach(d=>d.onclick=e=>{e.stopPropagation();closeCtx();it[+d.dataset.i][1]()});}
+ const closeCtx=()=>$$('.ctx').forEach(x=>x.remove());document.addEventListener('click',closeCtx);
+ function doCopy(cut){if(!sel)return;clip={f:root[sel.k][sel.i],cut,k:sel.k};render()}
+ function doPaste(k){if(!clip)return fb($('#f'),'info','Le presse-papiers est vide : copie ou coupe d\'abord un fichier.');if(root[k].some(f=>f.n===clip.f.n)){fb($('#f'),'ko','Ce fichier existe déjà dans ce dossier.');return}root[k].push({ic:clip.f.ic,n:clip.f.n});if(clip.cut){const a=root[clip.k];a.splice(a.indexOf(clip.f),1);clip=null}sel=null;fb($('#f'),'ok','Collé !');render();}
+ document.onkeydown=e=>{if(!$('.file-sim'))return;if(e.ctrlKey&&!['TEXTAREA','INPUT'].includes(e.target.tagName)){const k=e.key.toLowerCase();if(k==='c'){e.preventDefault();doCopy(false)}if(k==='x'){e.preventDefault();doCopy(true)}if(k==='v'){e.preventDefault();doPaste(focusK)}}};
+ function check(){const n=(k,x)=>root[k].some(f=>f.n===x);const c1=n('A','photo.png')&&n('B','photo.png'),c2=!n('A','chanson.mp3')&&n('B','chanson.mp3');if(c1&&c2&&!ok[4]){fb($('#f'),'ok','✔️ Copié (dans les deux dossiers) et déplacé (dans un seul).');success(4)}else if(!n('A','photo.png')&&!ok[4])fb($('#f'),'info','Attention : photo.png a disparu du dossier d\'origine. Il fallait <b>copier</b>, pas couper !')}
+ render();
+}
+function m6(){
+ const S=['3. Il prend son petit-déjeuner.','1. Léo se lève à 7 h.','5. Il rentre chez lui.','2. Il se lave les dents.','4. Il part à l\'école.'];
+ const solution=[1,3,0,4,2].map(i=>S[i]);
+ $('#room').innerHTML=`<h2>Mission 6 · Mission finale : remets le texte en ordre</h2>
+ <div class="consigne"><div class="pic">🧩</div><div>Les phrases de la journée de Léo sont mélangées ! Dans la boîte ci-dessous, <b>déplace les lignes</b> avec <kbd>Ctrl</kbd>+<kbd>X</kbd> et <kbd>Ctrl</kbd>+<kbd>V</kbd> (clique au début d'une ligne pour coller avant elle). Remets les numéros <b>dans l'ordre</b> : 1, 2, 3, 4, 5.<br><span class="muted">Astuce : triple-clic = sélectionner toute la ligne.</span></div><button class="speak">🔊 Écouter</button></div>
+ ${ta('a',S.join('\n'))}<div class="tools"><button id="rs">🔁 Mélanger à nouveau</button></div><div class="fb" id="f"></div>`;
+ $('#a').rows=7;$('#a').addEventListener('input',()=>{const L=$('#a').value.split('\n').map(x=>x.trim()).filter(Boolean);if(L.length===5&&L.every((l,i)=>l.startsWith((i+1)+'.'))&&solution.every(s=>L.includes(s))){fb($('#f'),'ok','Dans l\'ordre ! Tu es un agent spécial 🕶️');success(5)}});
+ $('#rs').onclick=()=>{$('#a').value=S.join('\n')};
+}
+go();
+</script></body></html>

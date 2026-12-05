@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seq 1 - 6em - Activité 4 - Ma première messagerie</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f6f4f0;--card:#fff;--ink:#2b2b33;--soft:#6b6b78;--line:#e7e3dc;--acc:#6c8cff;--acc2:#e9eeff;--ok:#3fae7a;--okbg:#e6f6ee;--ko:#e0607e;--kobg:#fdecef;--warn:#f0a145;--warnbg:#fff3e3}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45}
+header.top{background:var(--card);border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header.top .logo{font-size:38px}
+header.top small{display:block;color:var(--acc);font-weight:700;letter-spacing:.08em;font-size:12px}
+header.top h1{margin:0;font-size:24px}
+header.top .who{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--soft);font-size:15px}
+header.top .who input{width:150px}
+main{max-width:1040px;margin:0 auto;padding:18px 20px 60px}
+.card{background:var(--card);border-radius:20px;padding:20px 26px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.story{background:linear-gradient(135deg,var(--acc2),#fff);border:1px solid var(--line)}
+h2{margin:0 0 8px;font-size:22px}h3{margin:14px 0 6px;font-size:18px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.steps button{background:#ebe8e2;color:var(--ink);border:0;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;margin:0}
+.steps button.on{background:var(--acc);color:#fff}
+.steps button.done{background:var(--ok);color:#fff}
+.steps button:disabled{opacity:.5;cursor:not-allowed}
+.consigne{display:flex;gap:14px;align-items:flex-start;background:#faf9f7;border:1px dashed #d9d4ca;border-radius:16px;padding:12px 16px;margin:10px 0}
+.consigne .pic{font-size:30px;line-height:1}
+.consigne ol,.consigne ul{margin:4px 0;padding-left:20px}
+.speak{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;margin:0 0 0 auto;white-space:nowrap}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:16px;cursor:pointer;margin-top:10px;font-family:inherit}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button:hover{filter:brightness(1.05)}
+input[type=text],input[type=email],textarea,select{font:inherit;font-size:16px;padding:8px 12px;border:1.5px solid #d8d3ca;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:12px;display:none}
+.fb.ok{display:block;background:var(--okbg);color:#1f7a50}
+.fb.ko{display:block;background:var(--kobg);color:#a8304e}
+.fb.info{display:block;background:var(--warnbg);color:#8a5a12}
+.kbd,kbd{display:inline-block;background:#fff;border:1px solid #cfc9bf;border-bottom-width:3px;border-radius:7px;padding:1px 8px;font-family:inherit;font-size:.92em;font-weight:600;color:var(--ink);white-space:nowrap}
+.pc{background:#fff8ec;border:2px solid #f3d7a6}
+.pc h2::before{content:"🖥️ "}
+.pc ol li{margin:6px 0}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--okbg);color:#1f7a50;border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px}
+.code{font-size:30px;font-weight:800;letter-spacing:.15em;color:var(--acc)}
+.grid{display:grid;gap:12px}
+.muted{color:var(--soft);font-size:14px}
+.hidden{display:none!important}
+.center{text-align:center}
+.confetti{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:fall 2.6s linear forwards;z-index:99}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.6}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s 2}
+footer{color:var(--soft);font-size:13px;text-align:center;margin-top:20px}
+@media print{header.top .who,.steps,.speak,button{display:none!important}}
+
+:root{--acc:#4aa88a;--acc2:#e3f6ef}
+.mail{border:1px solid #d8dfe2;border-radius:14px;background:#fff;overflow:hidden}
+.mail .hd{background:#f4f7f8;padding:10px 14px;border-bottom:1px solid #e3e8ea}
+.mail .row{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center;margin:5px 0}
+.mail .row label{color:#6b7a80;font-weight:600;font-size:14px}
+.mail .row input,.mail .row select{width:100%}
+.mail textarea{width:100%;min-height:190px;border:0;border-radius:0;font-size:17px;padding:14px;resize:vertical}
+.mail textarea:focus{box-shadow:none}
+.mail .ft{background:#f4f7f8;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ft button{margin:0}
+.anat{position:relative}
+.part{cursor:pointer;border:2px dashed transparent;border-radius:8px;padding:2px 6px}
+.part:hover{border-color:var(--acc)}.part.found{border-color:var(--ok);background:var(--okbg)}
+.inbox{display:grid;grid-template-columns:300px 1fr;gap:12px}
+.list{border:1px solid #d8dfe2;border-radius:14px;background:#fff;overflow:hidden}
+.mi{padding:10px 12px;border-bottom:1px solid #eef1f2;cursor:pointer}.mi:hover{background:#f6fafb}.mi.on{background:var(--acc2)}.mi b{display:block;font-size:14px}.mi span{font-size:13px;color:#667}.mi .tag{float:right;font-size:18px}
+.view{border:1px solid #d8dfe2;border-radius:14px;background:#fff;padding:16px;min-height:300px}
+.view .meta{color:#667;font-size:14px;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:10px}
+.hot{cursor:pointer;border-bottom:2px dotted #e0607e}
+.hot.on{background:#ffd9e0}
+.btnrow button{margin:4px 6px 0 0}
+.btnrow .safe{background:var(--ok)}.btnrow .scam{background:var(--ko)}
+.checklist li{margin:4px 0;list-style:none}.checklist{padding-left:0}
+.fakebtn{display:inline-block;background:#1a73e8;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;cursor:pointer}
+.quiz label{display:block;margin:4px 0;padding:6px 10px;border-radius:10px;cursor:pointer;border:1px solid var(--line)}
+.pwd{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:20px;width:100%}
+.meter{height:14px;border-radius:7px;background:#eee;overflow:hidden;margin-top:6px}.meter div{height:100%;width:0;transition:.3s}
+@media(max-width:800px){.inbox{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="logo">✉️</div><div><small>6ÈME · OPTION INFORMATIQUE · SÉQUENCE 1 · ACTIVITÉ 4</small><h1>Ma première messagerie</h1></div>
+<div class="who">✏️ Mon prénom : <input type="text" id="prenom" placeholder="Prénom"></div></header>
+<main>
+<div class="card story">
+ <h2>📬 Bienvenue dans ta boîte mail d'entraînement</h2>
+ <p>Ici, <b>rien n'est envoyé pour de vrai</b> : tu t'entraînes sans risque. 4 étapes pour écrire un bon mail, repérer les faux mails et protéger tes mots de passe.</p>
+</div>
+<div class="steps" id="steps"></div>
+<div class="card" id="room"></div>
+<div class="card pc hidden" id="pc">
+ <h2>Mission sur la vraie messagerie</h2>
+ <ol>
+  <li>🔐 Connecte-toi à la messagerie de ton établissement (ENT) avec <b>ton</b> identifiant. Ne dis jamais ton mot de passe à un copain !</li>
+  <li>✉️ Écris un mail à <b>ton professeur</b> : objet clair, « Bonjour », une phrase, « Cordialement » et ton prénom.</li>
+  <li>📎 Joint ton fichier <b>poeme_prenom</b> (celui de l'activité 2) avec le trombone 📎, puis envoie.</li>
+  <li>📥 Vérifie dans « Éléments envoyés » que ton mail est parti et appelle le professeur.</li>
+ </ol>
+ <p class="muted">Ton professeur peut aussi t'indiquer une adresse d'entraînement : jamais d'adresse de personne inconnue.</p>
+</div>
+<footer>Fonctionne sans Internet · tous les expéditeurs, sites et mails sont imaginaires</footer>
+</main>
+<script>const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function speak(txt){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
+function bindSpeak(root){(root||document).querySelectorAll('.speak').forEach(b=>{b.onclick=()=>{const c=b.closest('.consigne');speak((c?c.innerText:'').replace('🔊 Écouter',''));};});}
+function fb(el,type,html){el.className='fb '+type;el.innerHTML=html;}
+function confetti(n){const e=['🎉','⭐','✨','🎊','💜','💚'];for(let i=0;i<(n||30);i++){const d=document.createElement('div');d.className='confetti';d.textContent=e[i%e.length];d.style.left=Math.random()*100+'vw';d.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3600);}}
+function prenom(){const v=($('#prenom')||{}).value||'';return v.trim();}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){return null}}
+window.addEventListener('DOMContentLoaded',()=>{const p=$('#prenom');if(p){p.value=store('seq1-6e-prenom')||'';p.addEventListener('input',()=>store('seq1-6e-prenom',p.value));}bindSpeak();});
+
+const NB=4;let ok=store('seq1-6e-mail')||[],cur=0;
+const TITLES=['1 · Les parties d\'un mail','2 · J\'écris un mail','3 · Vrai ou faux mail ?','4 · Mon mot de passe'];
+function drawTop(){$('#steps').innerHTML=TITLES.map((t,i)=>`<button class="${i===cur?'on':ok[i]?'done':''}" ${i>0&&!ok[i-1]&&i!==cur?'disabled':''} data-i="${i}">${ok[i]?'✅ ':''}${t}</button>`).join('');$$('#steps button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;go()});}
+function go(){drawTop();[s1,s2,s3,s4][cur]();bindSpeak($('#room'));}
+function success(i,msg){if(!ok[i]){ok[i]=true;store('seq1-6e-mail',ok);confetti(18)}drawTop();const d=document.createElement('div');d.className='fb ok';d.style.display='block';d.innerHTML=`🎖️ <b>Étape réussie !</b> ${msg||''}`+(i<NB-1?'<br><button id="nx">Étape suivante ➜</button>':'');$('#room').appendChild(d);if(i<NB-1)$('#nx').onclick=()=>{cur=i+1;go()};else finale();}
+function finale(){$('#room').insertAdjacentHTML('beforeend',`<div class="center" style="margin-top:16px"><div style="font-size:60px">📬🛡️</div><h2>${prenom()||'Bravo'} : facteur numérique niveau 1 !</h2><p>Code à montrer au professeur :</p><div class="code">MAIL-OK-6B</div></div>`);$('#pc').classList.remove('hidden');confetti(50)}
+
+/* ---- 1 : anatomie ---- */
+function s1(){
+ const P=[['to','À : (le destinataire)','À qui j\'envoie le mail. Il faut son adresse complète avec le @.'],['cc','Cc : (copie)','Pour mettre quelqu\'un « en copie » : il reçoit le mail, mais il n\'est pas le destinataire principal.'],['obj','Objet','Le titre du mail : il dit en peu de mots de quoi on parle.'],['body','Message','Le texte : bonjour, ta demande, merci, formule de fin, prénom.'],['pj','Pièce jointe 📎','Un fichier envoyé avec le mail (photo, texte…).'],['send','Bouton Envoyer','On l\'appuie en dernier, après avoir relu !']];
+ let found={};
+ $('#room').innerHTML=`<h2>Étape 1 · Les parties d'un mail</h2>
+ <div class="consigne"><div class="pic">🔎</div><div>Clique sur chaque partie du mail. Trouve les <b>6 parties</b> et lis à quoi elles servent.</div><button class="speak">🔊 Écouter</button></div>
+ <div class="mail anat"><div class="hd">
+  <div class="row"><label>De :</label><span>eleve@college.exemple</span></div>
+  <div class="row"><label>À :</label><span class="part" data-k="to">prof@college.exemple</span></div>
+  <div class="row"><label>Cc :</label><span class="part" data-k="cc">directrice@college.exemple</span></div>
+  <div class="row"><label>Objet :</label><span class="part" data-k="obj">Devoir de technologie</span></div>
+  <div class="row"><label>📎</label><span class="part" data-k="pj">expose_volcans.docx</span></div></div>
+ <div style="padding:14px" class="part" data-k="body">Bonjour Madame,<br>Je vous envoie mon exposé sur les volcans.<br>Cordialement,<br>Léa</div>
+ <div class="ft"><span class="part" data-k="send"><button>📤 Envoyer</button></span></div></div>
+ <div class="fb" id="f"></div><div id="rec" class="muted"></div>`;
+ $$('.part').forEach(e=>e.onclick=ev=>{ev.stopPropagation();const k=e.dataset.k;found[k]=1;e.classList.add('found');const p=P.find(x=>x[0]===k);fb($('#f'),'info',`<b>${p[1]}</b> : ${p[2]}`);$('#rec').textContent=`Parties trouvées : ${Object.keys(found).length}/6`;if(Object.keys(found).length===6)success(0)});
+}
+
+/* ---- 2 : écrire ---- */
+function s2(){
+ $('#room').innerHTML=`<h2>Étape 2 · J'écris un mail à mon professeur</h2>
+ <div class="consigne"><div class="pic">✍️</div><div>Tu as oublié ton cahier de technologie. Écris un mail <b>poli</b> à ton professeur, M. Durand, pour t'excuser et demander la leçon.<br>Un bon mail contient : <b>un objet</b> · <b>« Bonjour »</b> · <b>ta demande</b> · <b>« merci »</b> · <b>« Cordialement »</b> · <b>ton prénom</b>.<br><span class="muted">Tape le texte avec ton vrai clavier ; l'arobase s'écrit <kbd>Alt Gr</kbd> + <kbd>à 0</kbd>.</span></div><button class="speak">🔊 Écouter</button></div>
+ <div class="mail"><div class="hd">
+  <div class="row"><label>De :</label><span>eleve@college.exemple</span></div>
+  <div class="row"><label>À :</label><input type="text" id="to" placeholder="Tape l'adresse de M. Durand (voir carnet ci-dessous)"></div>
+  <div class="row"><label>Objet :</label><input type="text" id="obj" placeholder="Le titre de ton mail"></div></div>
+ <textarea id="body" placeholder="Bonjour…"></textarea>
+ <div class="ft"><button id="clip" class="ghost">📎 Joindre un fichier</button><span id="pjn" class="muted"></span><span style="margin-left:auto"></span><button id="send">📤 Envoyer</button></div></div>
+ <div class="muted" style="margin-top:6px">📒 Carnet d'adresses : M. Durand (professeur) ➜ <b>m.durand@college.exemple</b> · Mme Roche (CPE) ➜ <b>m.roche@college.exemple</b></div>
+ <div class="fb" id="f"></div>`;
+ let pj=false;$('#clip').onclick=()=>{pj=true;$('#pjn').textContent='📎 copie_lecon.docx joint';};
+ $('#send').onclick=()=>{const to=$('#to').value.trim().toLowerCase(),obj=$('#obj').value.trim(),b=$('#body').value;const nm=prenom();
+  const L=[[to==='m.durand@college.exemple','L\'adresse du destinataire est correcte (m.durand@college.exemple)'],[obj.length>=4&&!/^(bonjour|salut|coucou|re)$/i.test(obj),'L\'objet est présent et clair'],[/bonjour/i.test(b),'Le mail commence par « Bonjour »'],[/\b(merci|svp|s'il vous pla[iî]t)\b/i.test(b),'Il y a un « merci » ou « s\'il vous plaît »'],[/cordialement|bien à vous|bonne journée|respectueusement/i.test(b),'Il se termine par une formule de politesse (« Cordialement »)'],[/(?:^|\n)\s*[A-Za-zÀ-ÿ]{2,}\s*$/.test(b.trim())&&b.trim().split('\n').pop().trim().toLowerCase()!=='cordialement,'&&b.trim().split('\n').pop().trim().toLowerCase()!=='cordialement','Le mail est signé avec ton prénom'],[b.trim().length>=60,'Le message contient au moins une vraie phrase (60 caractères)'],[!/ ?[!?]{3,}|[A-ZÉ]{12,}/.test(b+obj),'Pas de CRIS en MAJUSCULES ni de !!!!'],[!/\b(slt|stp|pk|jsp|mdr|bjr|cc)\b/i.test(b),'Pas de langage SMS (slt, stp, pk…)']];
+  $('#f').className='fb info';$('#f').innerHTML='<b>Relecture avant envoi :</b><ul class="checklist">'+L.map(l=>`<li>${l[0]?'✅':'❌'} ${l[1]}</li>`).join('')+'</ul>'+(pj?'':'<span class="muted">(La pièce jointe est facultative ici.)</span>');
+  if(L.every(l=>l[0]))success(1,'Mail parfait, il est « envoyé » 📤 !')};
+}
+
+/* ---- 3 : tri ---- */
+function s3(){
+ const M=[
+ {from:'Mme Roche <m.roche@college.exemple>',obj:'Sortie au musée jeudi',scam:false,body:'Bonjour à tous,<br>La sortie au musée a lieu jeudi. Rendez-vous à 8 h devant le collège, avec ton carnet.<br>Cordialement,<br>Mme Roche',why:'Expéditeur connu, adresse du collège, ton calme, aucune demande de mot de passe.'},
+ {from:'Support Collège <assistance@c0llege-secure.top>',obj:'URGENT !!! Votre compte sera SUPPRIMÉ',scam:true,body:'<span class="hot" data-h="u">ACTION IMMÉDIATE : votre compte sera supprimé dans 24 h !</span><br>Cliquez ici et donnez <span class="hot" data-h="mdp">votre mot de passe</span> pour le garder :<br><span class="hot" data-h="lien"><u>http://c0llege-secure.top/connexion</u></span>',why:'Adresse bizarre (c0llege avec un zéro, .top), urgence et menace, demande de mot de passe : classique du hameçonnage !',hot:['u','mdp','lien']},
+ {from:'Camille (club robotique) <camille@college.exemple>',obj:'Photo du robot',scam:false,body:'Salut ! Voilà la photo du robot qu\'on a construit mercredi. À lundi !<br>📎 robot.jpg',why:'Un camarade que tu connais, adresse du collège, un fichier attendu.'},
+ {from:'Gagnant <promo@super-cadeaux-fr.xyz>',obj:'Tu as gagné une console de jeux !!!',scam:true,body:'<span class="hot" data-h="u">FÉLICITATIONS !!! Tu es le 1 000 000e visiteur !</span><br>Pour recevoir ta console, envoie <span class="hot" data-h="mdp">ton adresse, ton âge et le code de la carte bancaire de tes parents</span>.<br><span class="hot" data-h="lien"><u>Clique ici pour réclamer</u></span>',why:'Cadeau trop beau pour être vrai, expéditeur inconnu, demande d\'informations privées et de carte bancaire.',hot:['u','mdp','lien']},
+ {from:'ENT <ne-pas-repondre@college.exemple>',obj:'Nouveau devoir en technologie',scam:false,body:'Bonjour,<br>Un nouveau devoir a été ajouté dans ton cahier de textes. Connecte-toi <b>à l\'ENT en tapant toi-même l\'adresse de ton collège</b> pour le consulter.',why:'Message automatique de l\'établissement. Il ne demande ni mot de passe ni clic risqué.'},
+ {from:'Ton ami <cam1lle.v@mail-ami.top>',obj:'Regarde cette vidéo de toi !!!',scam:true,body:'<span class="hot" data-h="u">OMG regarde ça vite !!!</span> 😱<br>📎 <span class="hot" data-h="lien"><u>video_toi.exe</u></span>',why:'Un fichier en .exe est un programme : il peut contenir un virus. Adresse qui imite un ami, message pressant. En cas de doute, on demande à l\'ami par un autre moyen !',hot:['u','lien']}];
+ let cur=0,res={},hot={};
+ $('#room').innerHTML=`<h2>Étape 3 · Vrai ou faux mail ?</h2>
+ <div class="consigne"><div class="pic">🕵️</div><div>Ouvre chaque mail. Clique sur les <b>indices suspects</b> (soulignés en pointillés rouge) puis décide : <b>✅ Mail sûr</b> ou <b>🚩 Arnaque</b> (appelée « hameçonnage » ou « phishing »).<br><b>Règle d'or :</b> en cas de doute, ne clique pas, ne réponds pas, <b>montre-le à un adulte</b>.</div><button class="speak">🔊 Écouter</button></div>
+ <div class="inbox"><div class="list" id="ls"></div><div class="view" id="vw"></div></div><div class="fb" id="f"></div><div class="muted" id="sc"></div>`;
+ function list(){$('#ls').innerHTML=M.map((m,i)=>`<div class="mi ${i===cur?'on':''}" data-i="${i}"><span class="tag">${res[i]===undefined?'':res[i]?'✅':'❌'}</span><b>${m.from.split('<')[0]}</b><span>${m.obj}</span></div>`).join('');$$('.mi').forEach(e=>e.onclick=()=>{cur=+e.dataset.i;view()});}
+ function view(){list();const m=M[cur];$('#vw').innerHTML=`<div class="meta"><b>De :</b> ${m.from.replace('<','&lt;').replace('>','&gt;')}<br><b>Objet :</b> ${m.obj}</div><div>${m.body}</div><div class="btnrow" style="margin-top:14px">${res[cur]===undefined?'<button class="safe" data-a="0">✅ Mail sûr</button><button class="scam" data-a="1">🚩 Arnaque</button>':''}</div><div id="ex"></div>`;
+  $$('.hot').forEach(h=>h.onclick=()=>{h.classList.toggle('on')});
+  $$('.btnrow button').forEach(b=>b.onclick=()=>{const ans=b.dataset.a==='1',good=ans===m.scam;res[cur]=good;let extra='';if(m.scam){const need=m.hot.length,got=$$('.hot.on').length;extra=` Indices repérés : ${got}/${need}.`;if(good)$$('.hot').forEach(h=>h.classList.add('on'))}
+   fb($('#f'),good?'ok':'ko',(good?'Bien joué ! ':'Raté ! ')+m.why+extra);view();$('#sc').textContent=`Mails triés correctement : ${Object.values(res).filter(Boolean).length}/6`;if(Object.keys(res).length===6){if(Object.values(res).every(Boolean))success(2);else{$('#f').insertAdjacentHTML('beforeend','<br><button id="rt">Recommencer ce tri</button>');$('#rt').onclick=()=>{res={};cur=0;fb($('#f'),'info','Nouvelle chance !');view();$('#sc').textContent='';}}}});}
+ view();
+}
+
+/* ---- 4 : mot de passe ---- */
+function s4(){
+ $('#room').innerHTML=`<h2>Étape 4 · Un mot de passe solide</h2>
+ <div class="consigne"><div class="pic">🔐</div><div>Un bon mot de passe est <b>long</b> (12 caractères ou plus), mélange <b>majuscules, minuscules, chiffres et symboles</b>, et ne contient <b>ni ton prénom, ni ta date de naissance</b>. Astuce : une <b>phrase</b> dont on garde les lettres, ex. « J'adore manger 2 crêpes le dimanche ! » ➜ <code>Jam2cld!</code>.<br>Invente un mot de passe d'<b>entraînement</b> (surtout pas ton vrai mot de passe !) :</div><button class="speak">🔊 Écouter</button></div>
+ <input class="pwd" id="pw" type="text" autocomplete="off" placeholder="Invente un mot de passe d'entraînement…"><div class="meter"><div id="mt"></div></div>
+ <ul class="checklist" id="cl"></ul>
+ <h3>🧠 4 réflexes</h3><div class="quiz" id="q"></div><button id="v">Valider</button><div class="fb" id="f"></div>`;
+ const bad=['123456','azerty','motdepasse','password','qwerty','0000','1234'];
+ let strong=false;
+ function upd(){const p=$('#pw').value;const nm=(prenom()||'').toLowerCase();const C=[[p.length>=12,'12 caractères ou plus'],[/[a-zéèàç]/.test(p)&&/[A-ZÉ]/.test(p),'Majuscules et minuscules'],[/\d/.test(p),'Au moins un chiffre'],[/[^A-Za-z0-9éèàçùêâîôû]/.test(p),'Au moins un symbole (! ? @ # …)'],[!bad.some(b=>p.toLowerCase().includes(b))&&!(nm.length>2&&p.toLowerCase().includes(nm)),'Pas de mot trop courant ni ton prénom']];
+  $('#cl').innerHTML=C.map(c=>`<li>${c[0]?'✅':'⬜'} ${c[1]}</li>`).join('');const n=C.filter(c=>c[0]).length;$('#mt').style.width=n*20+'%';$('#mt').style.background=n<3?'#e0607e':n<5?'#f0a145':'#3fae7a';strong=n===5;}
+ $('#pw').oninput=upd;upd();
+ const Q=[['Ton meilleur ami te demande ton mot de passe pour « jouer à ta place ».',['Je lui donne, c\'est mon ami','Je refuse : le mot de passe est secret','Je l\'écris sur un papier pour lui'],1],['Tu as fini sur un ordinateur de la salle info.',['Je me déconnecte (bouton « Se déconnecter ») avant de partir','Je ferme juste la fenêtre','Je laisse ouvert pour le suivant'],0],['Quel mot de passe est le plus solide ?',['azerty123','Leo2012','Mon!chatDort3h?'],2],['Un mail inconnu dit « clique vite sur ce lien ».',['Je clique pour voir','Je ne clique pas et je préviens un adulte','Je transmets à toute la classe'],1]];
+ $('#q').innerHTML=Q.map((q,i)=>`<p><b>${i+1}. ${q[0]}</b></p>`+q[1].map((o,j)=>`<label><input type="radio" name="m${i}" value="${j}"> ${o}</label>`).join('')).join('');
+ $('#v').onclick=()=>{let g=0;Q.forEach((q,i)=>{const v=($(`input[name=m${i}]:checked`)||{}).value;if(v!==undefined&&+v===q[2])g++});if(!strong)return fb($('#f'),'ko','Ton mot de passe d\'entraînement doit cocher les 5 cases ✅.');if(g<4)return fb($('#f'),'ko',g+'/4 aux réflexes : relis les phrases.');fb($('#f'),'ok','Mot de passe solide et 4/4 !');success(3)};
+}
+go();
+</script></body></html>

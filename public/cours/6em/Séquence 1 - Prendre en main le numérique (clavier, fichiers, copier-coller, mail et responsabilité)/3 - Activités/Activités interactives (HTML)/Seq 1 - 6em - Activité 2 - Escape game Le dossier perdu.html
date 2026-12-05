@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seq 1 - 6em - Activité 2 - Escape game Le dossier perdu</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f6f4f0;--card:#fff;--ink:#2b2b33;--soft:#6b6b78;--line:#e7e3dc;--acc:#6c8cff;--acc2:#e9eeff;--ok:#3fae7a;--okbg:#e6f6ee;--ko:#e0607e;--kobg:#fdecef;--warn:#f0a145;--warnbg:#fff3e3}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45}
+header.top{background:var(--card);border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header.top .logo{font-size:38px}
+header.top small{display:block;color:var(--acc);font-weight:700;letter-spacing:.08em;font-size:12px}
+header.top h1{margin:0;font-size:24px}
+header.top .who{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--soft);font-size:15px}
+header.top .who input{width:150px}
+main{max-width:1040px;margin:0 auto;padding:18px 20px 60px}
+.card{background:var(--card);border-radius:20px;padding:20px 26px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.story{background:linear-gradient(135deg,var(--acc2),#fff);border:1px solid var(--line)}
+h2{margin:0 0 8px;font-size:22px}h3{margin:14px 0 6px;font-size:18px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.steps button{background:#ebe8e2;color:var(--ink);border:0;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;margin:0}
+.steps button.on{background:var(--acc);color:#fff}
+.steps button.done{background:var(--ok);color:#fff}
+.steps button:disabled{opacity:.5;cursor:not-allowed}
+.consigne{display:flex;gap:14px;align-items:flex-start;background:#faf9f7;border:1px dashed #d9d4ca;border-radius:16px;padding:12px 16px;margin:10px 0}
+.consigne .pic{font-size:30px;line-height:1}
+.consigne ol,.consigne ul{margin:4px 0;padding-left:20px}
+.speak{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;margin:0 0 0 auto;white-space:nowrap}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:16px;cursor:pointer;margin-top:10px;font-family:inherit}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button:hover{filter:brightness(1.05)}
+input[type=text],input[type=email],textarea,select{font:inherit;font-size:16px;padding:8px 12px;border:1.5px solid #d8d3ca;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:12px;display:none}
+.fb.ok{display:block;background:var(--okbg);color:#1f7a50}
+.fb.ko{display:block;background:var(--kobg);color:#a8304e}
+.fb.info{display:block;background:var(--warnbg);color:#8a5a12}
+.kbd,kbd{display:inline-block;background:#fff;border:1px solid #cfc9bf;border-bottom-width:3px;border-radius:7px;padding:1px 8px;font-family:inherit;font-size:.92em;font-weight:600;color:var(--ink);white-space:nowrap}
+.pc{background:#fff8ec;border:2px solid #f3d7a6}
+.pc h2::before{content:"🖥️ "}
+.pc ol li{margin:6px 0}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--okbg);color:#1f7a50;border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px}
+.code{font-size:30px;font-weight:800;letter-spacing:.15em;color:var(--acc)}
+.grid{display:grid;gap:12px}
+.muted{color:var(--soft);font-size:14px}
+.hidden{display:none!important}
+.center{text-align:center}
+.confetti{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:fall 2.6s linear forwards;z-index:99}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.6}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s 2}
+footer{color:var(--soft);font-size:13px;text-align:center;margin-top:20px}
+@media print{header.top .who,.steps,.speak,button{display:none!important}}
+
+:root{--acc:#3f9bb8;--acc2:#e3f3f8}
+.lock{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.lock span{width:58px;height:58px;border-radius:14px;background:#eef1f3;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#9aa6ad;border:2px dashed #cfd8dc}
+.lock span.got{background:var(--okbg);color:#1f7a50;border:2px solid var(--ok)}
+/* tri */
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:54px}
+.chip{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;cursor:grab;user-select:none;font-size:16px}
+.chip.sel{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.bin{border:2px dashed #c9d6db;border-radius:18px;padding:12px;min-height:130px;background:#fbfdfe}
+.bin.over{background:var(--acc2);border-color:var(--acc)}
+.bin h3{margin:0 0 8px}
+.ext{display:grid;grid-template-columns:200px 1fr;gap:8px;align-items:center;margin:6px 0}
+.ext .opts button{margin:2px;padding:6px 12px;font-size:15px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.ext .opts button.good{background:var(--ok);color:#fff}.ext .opts button.bad{background:var(--ko);color:#fff}
+/* explorateur */
+.win{border:1px solid #cfd6da;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.07);user-select:none}
+.win .tb{display:flex;align-items:center;gap:6px;background:#f2f5f7;border-bottom:1px solid #dde3e6;padding:6px 8px}
+.win .tb button{margin:0;padding:4px 10px;font-size:15px;background:#fff;color:var(--ink);border:1px solid #d6dde0;border-radius:8px}
+.win .tb button:disabled{opacity:.4}
+.addr{flex:1;background:#fff;border:1px solid #d6dde0;border-radius:8px;padding:4px 10px;font-size:14px;display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+.addr .crumb{cursor:pointer;padding:1px 4px;border-radius:5px}.addr .crumb:hover,.addr .crumb.over{background:var(--acc2)}
+.win .body{display:grid;grid-template-columns:180px 1fr;min-height:300px}
+.side{background:#f8fafb;border-right:1px solid #e3e8ea;padding:8px 4px;font-size:14px}
+.side div{padding:5px 8px;border-radius:7px;cursor:pointer}.side div:hover,.side div.over{background:var(--acc2)}.side div.on{background:#d5ebf2;font-weight:600}
+.items{padding:10px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;position:relative}
+.it{width:104px;padding:6px 4px;border-radius:8px;text-align:center;cursor:default;border:1px solid transparent;font-size:13px;word-break:break-word}
+.it .ic{font-size:40px;line-height:1.1}
+.it:hover{background:#eef6f9}.it.sel{background:#d5ebf2;border-color:#9fd0e0}.it.over{background:#c5f0d9;border-color:var(--ok)}
+.it input{width:100%;font-size:13px;padding:2px 4px;border-radius:4px;text-align:center}
+.status{font-size:12px;color:#7b878c;padding:4px 10px;border-top:1px solid #e3e8ea;background:#f8fafb}
+.ctx{position:fixed;background:#fff;border:1px solid #cfd6da;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:4px;z-index:50;min-width:190px;font-size:15px}
+.ctx div{padding:7px 12px;border-radius:7px;cursor:pointer}.ctx div:hover{background:var(--acc2)}
+.ctx hr{border:0;border-top:1px solid #eee;margin:3px}
+.modal{position:fixed;inset:0;background:rgba(30,40,45,.35);display:flex;align-items:center;justify-content:center;z-index:60}
+.modal .box{background:#fff;border-radius:16px;padding:20px 24px;max-width:560px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.tip{position:absolute;background:#fff8d9;border:1px solid #e8d47a;border-radius:8px;padding:6px 10px;font-size:13px;z-index:5;max-width:260px}
+.check{list-style:none;padding:0}.check li{margin:4px 0}
+/* traitement de texte */
+.ww .title{background:#3f6fb8;color:#fff;padding:6px 12px;font-size:14px;display:flex;justify-content:space-between}
+.menu{display:flex;gap:2px;background:#f2f5f7;border-bottom:1px solid #dde3e6;padding:2px 6px;position:relative}
+.menu > div{padding:5px 12px;cursor:pointer;border-radius:6px;font-size:14px}.menu > div:hover{background:#e1e8ec}
+.dd{position:absolute;top:30px;left:6px;background:#fff;border:1px solid #cfd6da;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:4px;min-width:230px;z-index:20}
+.dd div{padding:7px 12px;border-radius:7px;cursor:pointer;display:flex;justify-content:space-between;gap:20px}.dd div:hover{background:var(--acc2)}
+.paper{background:#eef1f3;padding:16px}.paper textarea{width:100%;min-height:170px;border:0;border-radius:4px;padding:20px 26px;font-family:Calibri,Carlito,"Segoe UI",sans-serif;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.1);resize:vertical}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2b2b33;color:#fff;padding:10px 20px;border-radius:999px;z-index:70}
+.savebox{width:640px;max-width:95vw}
+.savebox .win .body{min-height:220px}
+.row2{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;margin-top:10px}
+.quiz label{display:block;margin:4px 0;padding:6px 10px;border-radius:10px;cursor:pointer;border:1px solid var(--line)}
+.quiz label:hover{background:#f6fafb}
+</style></head><body>
+<header class="top"><div class="logo">🗂️</div><div><small>6ÈME · OPTION INFORMATIQUE · SÉQUENCE 1 · ACTIVITÉ 2</small><h1>Escape game : le dossier perdu</h1></div>
+<div class="who">✏️ Mon prénom : <input type="text" id="prenom" placeholder="Prénom"></div></header>
+<main>
+<div class="card story">
+ <h2>🚨 Alerte au collège !</h2>
+ <p>Pixel, le robot du CDI 🤖, a voulu « faire du ménage » dans l'ordinateur du journal du collège… et il a tout mélangé ! La <b>photo de classe</b> a disparu et le journal doit partir chez l'imprimeur <b>ce soir</b>. Traverse les 5 salles, récupère les 5 morceaux du code secret et sauve le journal !</p>
+ <div class="lock" id="lock"></div>
+</div>
+<div class="steps" id="steps"></div>
+<div class="card" id="room"></div>
+<div class="card pc hidden" id="pc">
+ <h2>Mission sur le vrai PC : le dossier en bazar</h2>
+ <ol>
+  <li>📥 Ouvre le dossier <b>Seq 1 - 6em - Kit élève</b> que ton professeur t'indique, et <b>copie</b> le dossier <b>Dossier en bazar</b> dans tes <b>Documents</b> (clic droit ➜ Copier, puis clic droit ➜ Coller).</li>
+  <li>📁 Dans ta copie, crée les dossiers <b>Images</b>, <b>Textes</b> et <b>Musique</b> (clic droit ➜ Nouveau ➜ Dossier).</li>
+  <li>🖱️ Range chaque fichier dans le bon dossier en le <b>glissant</b> dessus.</li>
+  <li>✏️ Renomme <b>Document1.txt</b> et <b>IMG_4587.png</b> avec un nom clair (ouvre-les pour savoir ce qu'ils contiennent !). Touche <kbd>F2</kbd>.</li>
+  <li>💾 Ouvre <b>poeme.txt</b>, ajoute ton prénom à la fin, puis <b>Fichier ➜ Enregistrer sous</b> dans <b>Textes</b> avec le nom <b>poeme_prenom</b>.</li>
+  <li>🙋 Appelle le professeur : il vérifie ton rangement et coche ta fiche.</li>
+ </ol>
+</div>
+<footer>Fonctionne sans Internet · rien n'est modifié sur ton vrai ordinateur : tout se passe dans cette page</footer>
+</main>
+<script>const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function speak(txt){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
+function bindSpeak(root){(root||document).querySelectorAll('.speak').forEach(b=>{b.onclick=()=>{const c=b.closest('.consigne');speak((c?c.innerText:'').replace('🔊 Écouter',''));};});}
+function fb(el,type,html){el.className='fb '+type;el.innerHTML=html;}
+function confetti(n){const e=['🎉','⭐','✨','🎊','💜','💚'];for(let i=0;i<(n||30);i++){const d=document.createElement('div');d.className='confetti';d.textContent=e[i%e.length];d.style.left=Math.random()*100+'vw';d.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3600);}}
+function prenom(){const v=($('#prenom')||{}).value||'';return v.trim();}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){return null}}
+window.addEventListener('DOMContentLoaded',()=>{const p=$('#prenom');if(p){p.value=store('seq1-6e-prenom')||'';p.addEventListener('input',()=>store('seq1-6e-prenom',p.value));}bindSpeak();});
+
+const CODE=['SA','UV','ET','AG','E !'];
+const ROOMS=['1 · Fichier ou dossier ?','2 · Le labyrinthe','3 · Grand rangement','4 · Renommer','5 · Enregistrer sous'];
+let done=store('seq1-6e-escape')||[],cur=0,t0=Date.now();
+function drawTop(){$('#lock').innerHTML=CODE.map((c,i)=>`<span class="${done[i]?'got':''}">${done[i]?c:'?'}</span>`).join('');
+ $('#steps').innerHTML=ROOMS.map((r,i)=>`<button class="${i===cur?'on':done[i]?'done':''}" ${i>0&&!done[i-1]&&i!==cur?'disabled':''} data-i="${i}">${done[i]?'✅ ':''}${r}</button>`).join('');
+ $$('#steps button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;go()});}
+function go(){drawTop();[room1,room2,room3,room4,room5][cur]();bindSpeak($('#room'));window.scrollTo({top:0,behavior:'smooth'});}
+function success(i,msg){done[i]=true;store('seq1-6e-escape',done);confetti(20);drawTop();const z=$('#room');const d=document.createElement('div');d.className='fb ok';d.style.display='block';d.innerHTML=`🔓 <b>Salle réussie !</b> ${msg||''} Morceau du code : <span class="code" style="font-size:22px">${CODE[i]}</span><br>`+(i<4?`<button id="nx">Salle suivante ➜</button>`:'');z.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'center'});if(i<4)$('#nx').onclick=()=>{cur=i+1;go()};else finale();}
+function finale(){const min=Math.round((Date.now()-t0)/60000);$('#room').insertAdjacentHTML('beforeend',`<div class="center" style="margin-top:16px"><div style="font-size:60px">🏆📰</div><h2>Bravo ${prenom()} ! Le journal est sauvé !</h2><p>Code final à montrer au professeur :</p><div class="code">SAUVETAGE !</div><p class="muted">Maintenant, refais les mêmes gestes en vrai 👇</p></div>`);$('#pc').classList.remove('hidden');confetti(50);}
+const ICON={jpg:'🖼️',png:'🖼️',docx:'📝',txt:'📄',mp3:'🎵',mp4:'🎬',pdf:'📕',xlsx:'📊',pptx:'📽️',exe:'⚙️'};
+function ext(n){const m=/\.([a-z0-9]+)$/i.exec(n);return m?m[1].toLowerCase():''}
+function icon(it){return it.t==='d'?'📁':(ICON[ext(it.n)]||'❔')}
+const F=(n,content)=>({t:'f',n,content}), D=(n,...c)=>({t:'d',n,c});
+
+/* ============ Explorateur simulé ============ */
+function Explorer(host,root,opt){
+ opt=Object.assign({start:[],newFolder:false,rename:false,drag:false,onOpen:null,onChange:()=>{},foldersOnly:false,sideRoots:true},opt||{});
+ let path=opt.start.slice(),hist=[],sel=null;
+ const S={get path(){return path},get folder(){return node(path)},refresh:render,root};
+ function node(p){let n=root;for(const k of p)n=n.c.find(x=>x.t==='d'&&x.n===k);return n}
+ function nav(p){hist.push(path);path=p;sel=null;render()}
+ function render(){
+  const f=node(path);const items=f.c.filter(x=>!opt.foldersOnly||x.t==='d'||opt.showFiles);
+  host.innerHTML=`<div class="win"><div class="tb"><button class="bk" title="Précédent">⬅</button><button class="up" title="Dossier parent">⬆</button><div class="addr">${['Ce PC',...path].map((p,i)=>`<span class="crumb" data-i="${i}">${p}</span>`).join(' › ')}</div>${opt.newFolder?'<button class="nf">📁+ Nouveau dossier</button>':''}</div>
+  <div class="body"><div class="side">${opt.sideRoots?root.c.filter(x=>x.t==='d').map(x=>`<div data-n="${x.n}" class="${path[0]===x.n?'on':''}">${x.n==='Bureau'?'🖥️':x.n==='Documents'?'📄':x.n==='Images'?'🖼️':x.n==='Musique'?'🎵':x.n==='Téléchargements'?'⬇️':'📁'} ${x.n}</div>`).join(''):''}</div>
+  <div class="items">${items.map((x,i)=>`<div class="it ${sel===x?'sel':''}" data-i="${f.c.indexOf(x)}" draggable="${opt.drag}"><div class="ic">${icon(x)}</div><div class="lb">${x.n}</div></div>`).join('')||'<div class="muted" style="padding:20px">Ce dossier est vide.</div>'}</div></div>
+  <div class="status">${f.c.length} élément(s)${sel?' · 1 élément sélectionné':''}</div></div>`;
+  const w=host.querySelector('.win');
+  w.querySelector('.bk').disabled=!hist.length;w.querySelector('.up').disabled=!path.length;
+  w.querySelector('.bk').onclick=()=>{path=hist.pop();sel=null;render()};
+  w.querySelector('.up').onclick=()=>nav(path.slice(0,-1));
+  w.querySelectorAll('.crumb').forEach(c=>{const i=+c.dataset.i;c.onclick=()=>{if(i>0)nav(path.slice(0,i))};if(opt.drag&&i>0)dropZone(c,()=>node(path.slice(0,i)))});
+  w.querySelectorAll('.side div').forEach(d=>{d.onclick=()=>nav([d.dataset.n]);if(opt.drag)dropZone(d,()=>node([d.dataset.n]))});
+  if(opt.newFolder)w.querySelector('.nf').onclick=newFolder;
+  const itemsEl=w.querySelector('.items');
+  itemsEl.oncontextmenu=e=>{if(e.target.closest('.it'))return;e.preventDefault();sel=null;render();menu(e,[opt.newFolder&&['📁 Nouveau ➜ Dossier',newFolder]].filter(Boolean))};
+  itemsEl.onclick=e=>{if(!e.target.closest('.it')&&!e.target.closest('input')){sel=null;w.querySelectorAll('.it.sel').forEach(x=>x.classList.remove('sel'))}};
+  w.querySelectorAll('.it').forEach(el=>{const x=f.c[+el.dataset.i];
+   el.onclick=e=>{e.stopPropagation();sel=x;w.querySelectorAll('.it').forEach(y=>y.classList.toggle('sel',y===el));if(opt.onSelect)opt.onSelect(x)};
+   el.ondblclick=()=>open(x);
+   el.oncontextmenu=e=>{e.preventDefault();sel=x;w.querySelectorAll('.it').forEach(y=>y.classList.toggle('sel',y===el));menu(e,[['📂 Ouvrir',()=>open(x)],opt.rename&&['✏️ Renommer',()=>rename(x)]].filter(Boolean))};
+   if(opt.drag){el.ondragstart=e=>{e.dataTransfer.setData('text/plain',x.n);S.dragged=x};if(x.t==='d')dropZone(el,()=>x)}
+  });
+  host.tabIndex=0;
+ }
+ function dropZone(el,target){el.addEventListener('dragover',e=>{if(S.dragged&&target()!==S.dragged){e.preventDefault();el.classList.add('over')}});el.addEventListener('dragleave',()=>el.classList.remove('over'));el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('over');const t=target(),x=S.dragged;S.dragged=null;if(!x||t===x)return;const from=findParent(root,x);if(from===t)return;if(t.c.some(y=>y.n.toLowerCase()===x.n.toLowerCase())){toast('Un élément porte déjà ce nom dans ce dossier.');return}from.c.splice(from.c.indexOf(x),1);t.c.push(x);sel=null;render();opt.onChange();toast(`${icon(x)} « ${x.n} » déplacé dans « ${t.n} »`)})}
+ function open(x){if(x.t==='d')nav([...path,x.n]);else if(opt.onOpen)opt.onOpen(x,S);}
+ function newFolder(){const f=node(path);let n='Nouveau dossier',k=2;while(f.c.some(x=>x.n===n))n=`Nouveau dossier (${k++})`;const x=D(n);f.c.push(x);sel=x;render();rename(x,true);opt.onChange();}
+ function rename(x,isNew){const f=node(path);const el=host.querySelector(`.it[data-i="${f.c.indexOf(x)}"] .lb`);if(!el)return;const old=x.n;el.innerHTML=`<input type="text" value="${old.replace(/"/g,'&quot;')}">`;const inp=el.querySelector('input');inp.focus();const e=ext(old);inp.setSelectionRange(0,x.t==='f'&&e?old.length-e.length-1:old.length);
+  let finished=false;
+  const finish=ok=>{if(finished)return;let v=inp.value.trim();if(!ok||v===''||v===old){finished=true;render();return}
+   if(/[\\/:*?"<>|]/.test(v)){showTip(el,'Un nom de fichier ne peut pas contenir ces caractères :  \\ / : * ? " < > |');inp.focus();return}
+   if(f.c.some(y=>y!==x&&y.n.toLowerCase()===v.toLowerCase())){showTip(el,'Il y a déjà un élément avec ce nom ici.');inp.focus();return}
+   finished=true;
+   if(x.t==='f'&&ext(v)!==ext(old)){modal(`<h3>⚠️ Renommer</h3><p>Si vous modifiez l'extension du nom de fichier, ce dernier risque de devenir inutilisable.<br><br>Voulez-vous vraiment la modifier ?</p><div style="text-align:right"><button class="ghost" data-r="0">Non</button> <button data-r="1">Oui</button></div>`,r=>{if(r==='1'){x.n=v;opt.onChange('ext',x)}render();});return}
+   x.n=v;render();opt.onChange('rename',x)};
+  inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')finish(true);if(e.key==='Escape'){finished=true;render()}};
+  inp.onblur=()=>setTimeout(()=>finish(true),100);
+  inp.onclick=e=>e.stopPropagation();inp.ondblclick=e=>e.stopPropagation();
+ }
+ function showTip(el,t){host.querySelectorAll('.tip').forEach(x=>x.remove());const d=document.createElement('div');d.className='tip';d.textContent=t;el.parentElement.appendChild(d);setTimeout(()=>d.remove(),3500)}
+ host.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='F2'&&sel&&opt.rename){e.preventDefault();rename(sel)}if(e.key==='Enter'&&sel)open(sel);if(e.key==='Backspace'&&path.length){e.preventDefault();nav(path.slice(0,-1))}});
+ render();return S;
+}
+function findParent(n,x){if(n.c&&n.c.includes(x))return n;for(const c of (n.c||[]))if(c.t==='d'){const r=findParent(c,x);if(r)return r}return null}
+function menu(e,items){closeMenu();if(!items.length)return;const m=document.createElement('div');m.className='ctx';m.innerHTML=items.map((it,i)=>`<div data-i="${i}">${it[0]}</div>`).join('');m.style.left=e.clientX+'px';m.style.top=e.clientY+'px';document.body.appendChild(m);m.querySelectorAll('div').forEach(d=>d.onclick=ev=>{ev.stopPropagation();closeMenu();items[+d.dataset.i][1]()});}
+function closeMenu(){$$('.ctx').forEach(m=>m.remove())}
+document.addEventListener('click',closeMenu);
+function modal(html,cb){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box">${html}</div>`;document.body.appendChild(m);m.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{m.remove();cb&&cb(b.dataset.r)});return m}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+/* ============ Salle 1 : fichier ou dossier ============ */
+function room1(){
+ const items=[['📁','Musique','d'],['📝','expose.docx','f'],['📁','Photos vacances','d'],['🖼️','chat.jpg','f'],['🎵','chanson.mp3','f'],['📁','Collège','d'],['🎬','film_classe.mp4','f'],['📄','liste.txt','f']];
+ $('#room').innerHTML=`<h2>Salle 1 · Fichier ou dossier ?</h2>
+ <div class="consigne"><div class="pic">📦</div><div>Un <b>dossier</b> 📁 est une <b>boîte de rangement</b> : il contient d'autres choses.<br>Un <b>fichier</b> 📝 est un <b>document</b> : une photo, un texte, une musique…<br><b>Glisse</b> chaque étiquette dans la bonne boîte (ou clique sur l'étiquette puis sur la boîte).</div><button class="speak">🔊 Écouter</button></div>
+ <div class="chips" id="pool">${items.map((x,i)=>`<div class="chip" draggable="true" data-i="${i}">${x[0]} ${x[1]}</div>`).join('')}</div>
+ <div class="bins"><div class="bin" data-t="d"><h3>📁 Dossiers (boîtes)</h3><div class="chips"></div></div><div class="bin" data-t="f"><h3>📝 Fichiers (documents)</h3><div class="chips"></div></div></div>
+ <div class="fb" id="f1"></div>
+ <div id="part2" class="hidden"><h3>🔎 Partie 2 : le nom de famille du fichier</h3>
+ <div class="consigne"><div class="pic">🏷️</div><div>Les lettres après le point s'appellent l'<b>extension</b>. Elle dit à l'ordinateur <b>quel type</b> de fichier c'est, et avec quel logiciel l'ouvrir. Clique sur le bon type.</div><button class="speak">🔊 Écouter</button></div>
+ <div id="exts"></div><div class="fb" id="f2"></div></div>`;
+ let selChip=null,placed=0;
+ const place=(chip,bin)=>{const it=items[+chip.dataset.i];if(it[2]===bin.dataset.t){bin.querySelector('.chips').appendChild(chip);chip.draggable=false;chip.onclick=null;chip.classList.remove('sel');placed++;fb($('#f1'),'ok','✔️ Bien vu !');if(placed===items.length){fb($('#f1'),'ok','✔️ Tout est trié ! Remarque : on reconnaît un dossier à son icône jaune 📁 et il n\'a pas d\'extension.');$('#part2').classList.remove('hidden');exts()}}else{chip.classList.add('shake');setTimeout(()=>chip.classList.remove('shake'),600);fb($('#f1'),'ko',it[2]==='d'?`« ${it[1]} » est une boîte : il peut contenir plein de fichiers.`:`« ${it[1]} » est un document : regarde le point et les lettres à la fin du nom.`)}};
+ $$('#pool .chip').forEach(c=>{c.ondragstart=e=>{e.dataTransfer.setData('text/plain',c.dataset.i);selChip=c};c.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');selChip=c}});
+ $$('.bin').forEach(b=>{b.ondragover=e=>{e.preventDefault();b.classList.add('over')};b.ondragleave=()=>b.classList.remove('over');b.ondrop=e=>{e.preventDefault();b.classList.remove('over');if(selChip)place(selChip,b);selChip=null};b.onclick=e=>{if(selChip&&!e.target.closest('.bin .chips .chip'))place(selChip,b);selChip=null}});
+ function exts(){const Q=[['vacances.jpg','🖼️ Image'],['chanson.mp3','🎵 Son'],['expose.docx','📝 Texte (traitement de texte)'],['film.mp4','🎬 Vidéo'],['tarifs_cantine.pdf','📕 Document PDF']];const O=['🖼️ Image','🎵 Son','📝 Texte (traitement de texte)','🎬 Vidéo','📕 Document PDF'];let ok=0;
+  $('#exts').innerHTML=Q.map((q,i)=>`<div class="ext"><b>📄 ${q[0]}</b><div class="opts" data-i="${i}">${O.map(o=>`<button>${o}</button>`).join('')}</div></div>`).join('');
+  $$('#exts .opts').forEach(d=>d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;if(b.textContent===Q[+d.dataset.i][1]){b.classList.add('good');d.dataset.done=1;ok++;if(ok===Q.length){fb($('#f2'),'ok','Tu sais lire les extensions !');success(0)}}else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),700)}}));}
+}
+
+/* ============ Salle 2 : labyrinthe ============ */
+function room2(){
+ const root=D('Ce PC',
+  D('Bureau',F('Raccourci jeu.exe'),F('note_pixel.txt',"🤖 Bip bip ! J'ai rangé la photo de classe… dans un dossier du collège, dans les brouillons du journal je crois. Bip !")),
+  D('Documents',D('Collège',D('Maths',F('fractions.docx','Des fractions partout… pas de photo ici.')),D('Français',F('poeme.docx','Un poème… mais pas de photo.')),D('Journal',D('Articles',F('article_cantine.docx','Article : le nouveau menu de la cantine.'),F('interview_principal.docx','Interview de la principale.')),D('Brouillons',F('idees.txt','Idées : un article sur le club robotique ?'),D('Vieux',F('photo_classe_FLOUE.jpg','blur'),D('Très vieux',F('photo_classe.jpg','win')))))),D('Perso',F('liste_noel.txt','Une liste de cadeaux 🎁… pas de photo !'))),
+  D('Images',D('Vacances',F('plage.jpg','🏖️ Une photo de plage. Ce n\'est pas la photo de classe !'),F('photo_class.jpg','🐱 Raté ! C\'est la photo du chat (le nom ressemble, mais ce n\'est pas le bon).')),F('fond_ecran.png','🌄 Un fond d\'écran.')),
+  D('Musique',F('chanson_fete.mp3','🎵 Musique !')),
+  D('Téléchargements',F('setup_jeu.exe','⚙️ Un programme. On ne lance pas un programme inconnu !'),F('menu_cantine.pdf','Menu de la cantine.'),F('IMG_0001.jpg','🌳 Une photo d\'arbre.')));
+ $('#room').innerHTML=`<h2>Salle 2 · Le labyrinthe des dossiers</h2>
+ <div class="consigne"><div class="pic">🧭</div><div>Trouve <b>photo_classe.jpg</b> dans l'explorateur de fichiers.<ul><li><b>Double-clic</b> sur un dossier pour entrer dedans.</li><li><kbd>⬆</kbd> ou la barre d'adresse pour remonter.</li><li>Lis le message laissé sur le <b>Bureau</b> par Pixel 😉</li></ul></div><button class="speak">🔊 Écouter</button></div>
+ <div id="ex"></div><div id="q2" class="hidden quiz"></div><div class="fb" id="f"></div>`;
+ Explorer($('#ex'),root,{start:['Bureau'],onOpen:(x,S)=>{
+  if(x.content==='win'){modal(`<div class="center"><h3>🖼️ photo_classe.jpg</h3><div style="font-size:46px;background:#e8f4ff;border-radius:12px;padding:16px">👧🧒👦👩‍🦱🧑‍🦰<br>🧒👧🧑👦👧🧒</div><p>La 6e B au complet ! 📸</p><button data-r="1">Fermer</button></div>`,()=>quiz());}
+  else if(x.content==='blur')modal(`<div class="center"><h3>🖼️ photo_classe_FLOUE.jpg</h3><div style="font-size:46px;filter:blur(6px)">👧🧒👦👩‍🦱🧑‍🦰</div><p>Trop floue pour le journal ! Cherche encore plus profond…</p><button data-r="1">Fermer</button></div>`);
+  else modal(`<h3>${icon(x)} ${x.n}</h3><p>${x.content||'Rien d\'intéressant.'}</p><div style="text-align:right"><button data-r="1">Fermer</button></div>`);
+ }});
+ function quiz(){$('#q2').classList.remove('hidden');const O=['Ce PC › Images › Vacances','Ce PC › Documents › Collège › Journal › Brouillons › Vieux › Très vieux','Ce PC › Bureau › Journal'];
+  $('#q2').innerHTML=`<h3>🗺️ Dernière question : quel est le <b>chemin</b> (l'adresse) de la photo ?</h3>`+O.map((o,i)=>`<label><input type="radio" name="p" value="${i}"> ${o}</label>`).join('')+'<button id="v">Valider</button>';
+  $('#v').onclick=()=>{const v=($('input[name=p]:checked')||{}).value;if(v==='1'){fb($('#f'),'ok','Exact ! Le chemin, c\'est la suite de dossiers à ouvrir, comme une adresse postale 🏠.');success(1)}else fb($('#f'),'ko','Regarde la barre d\'adresse en haut de l\'explorateur quand tu ouvres le dossier de la photo.')};}
+}
+
+/* ============ Salle 3 : rangement ============ */
+function room3(){
+ const want={jpg:'images',png:'images',txt:'textes',docx:'textes',mp3:'musique'};
+ const root=D('Ce PC',D('Bureau',F('chat.jpg'),F('poeme.txt'),F('chanson_fete.mp3'),F('plage.jpg'),F('recette_crepes.txt'),F('expose_volcans.docx'),F('generique_journal.mp3'),F('anniversaire.png'),F('liste_courses.txt')),D('Documents'));
+ $('#room').innerHTML=`<h2>Salle 3 · Le grand rangement du Bureau</h2>
+ <div class="consigne"><div class="pic">🧹</div><div>Le Bureau est en bazar ! <ol><li><b>Clic droit</b> dans un espace vide ➜ <b>Nouveau ➜ Dossier</b> (ou le bouton 📁+).</li><li>Tape le nom puis <kbd>Entrée</kbd>. Crée <b>Images</b>, <b>Textes</b> et <b>Musique</b>.</li><li><b>Glisse</b> chaque fichier sur le bon dossier (maintiens le clic gauche 🖱️).</li></ol></div><button class="speak">🔊 Écouter</button></div>
+ <div id="ex"></div><ul class="check" id="chk"></ul><div class="fb" id="f"></div>`;
+ const B=root.c[0];
+ const check=()=>{const names=B.c.filter(x=>x.t==='d').map(x=>x.n.trim().toLowerCase());const have=k=>names.includes(k);
+  const all=[];(function walk(n,p){n.c.forEach(x=>{if(x.t==='f')all.push([x,p]);else walk(x,x.n.trim().toLowerCase())})})(B,'');
+  const okFiles=all.filter(([x,p])=>want[ext(x.n)]===p).length;
+  const lines=[[have('images'),'Dossier « Images » créé'],[have('textes'),'Dossier « Textes » créé'],[have('musique'),'Dossier « Musique » créé'],[okFiles===9,`Fichiers bien rangés : ${okFiles}/9`]];
+  $('#chk').innerHTML=lines.map(l=>`<li>${l[0]?'✅':'⬜'} ${l[1]}</li>`).join('');
+  const bad=all.filter(([x,p])=>p&&want[ext(x.n)]!==p);
+  if(bad.length)fb($('#f'),'info',`🤔 « ${bad[0][0].n} » n'est pas dans le bon dossier. Ouvre le dossier et glisse-le vers « Bureau » dans la barre d'adresse pour le ressortir.`);else $('#f').className='fb';
+  if(lines.every(l=>l[0])&&!done[2]){success(2,'Un bureau rangé, c\'est des fichiers retrouvés en 2 secondes !')}
+ };
+ Explorer($('#ex'),root,{start:['Bureau'],newFolder:true,rename:true,drag:true,onChange:check,onOpen:x=>toast(`${icon(x)} ${x.n} : on l'ouvrirait avec le bon logiciel.`)});
+ check();
+}
+
+/* ============ Salle 4 : renommer ============ */
+function room4(){
+ const target={'document1.docx':'article_cantine.docx','img_4587.jpg':'photo_classe.jpg','sans titre (2).txt':'liste_club_journal.txt'};
+ const files=[F('Document1.docx','📝 « Grande nouvelle : des frites tous les vendredis à la cantine ! » — l\'article sur la cantine.'),F('IMG_4587.jpg','🖼️ La photo de classe de la 6e B (enfin retrouvée !).'),F('sans titre (2).txt','📄 Club journal : Léa, Hugo, Inès, Malik, Zoé.'),F('edito.docx','📝 L\'édito du journal (déjà bien nommé).')];
+ files.forEach(f=>f.orig=f.n.toLowerCase());
+ const root=D('Ce PC',D('Documents',D('Journal',...files)));
+ $('#room').innerHTML=`<h2>Salle 4 · Des noms qui veulent dire quelque chose</h2>
+ <div class="consigne"><div class="pic">✏️</div><div>Pixel a donné des noms incompréhensibles ! Ouvre les fichiers (double-clic) pour savoir ce qu'ils contiennent, puis <b>renomme-les</b> :<ul><li>sélectionne le fichier puis touche <kbd>F2</kbd>, <b>ou</b> clic droit ➜ <b>Renommer</b> ;</li><li>tape le nouveau nom puis <kbd>Entrée</kbd>. <b>Ne touche pas à l'extension</b> (.docx, .jpg, .txt) !</li></ul>
+ Noms à donner : <b>article_cantine</b> · <b>photo_classe</b> · <b>liste_club_journal</b></div><button class="speak">🔊 Écouter</button></div>
+ <div id="ex"></div><ul class="check" id="chk"></ul><div class="fb" id="f"></div><div id="q4" class="hidden quiz"></div><div class="fb" id="fq"></div>`;
+ const check=(why,x)=>{const lines=files.filter(f=>target[f.orig]).map(f=>[f.n.toLowerCase()===target[f.orig],`${f.n}`]);
+  $('#chk').innerHTML=lines.map(l=>`<li>${l[0]?'✅':'⬜'} ${l[1]}</li>`).join('');
+  if(why==='ext'&&ext(x.n)!==ext(x.orig))fb($('#f'),'ko',`😱 Oups : « ${x.n} » a perdu ou changé son extension ! L'ordinateur ne sait plus avec quel logiciel l'ouvrir (regarde l'icône ❔). Renomme-le encore en remettant la bonne extension.`);
+  else if(why==='rename'||why==='ext'){const f=files.find(f=>f===x);if(target[f.orig]&&f.n.toLowerCase()!==target[f.orig])fb($('#f'),'info',`Presque : le nom attendu est « ${target[f.orig]} ». Vérifie l'orthographe et le tiret bas _ (touche <kbd>8</kbd>).`);else $('#f').className='fb';}
+  if(lines.every(l=>l[0])&&$('#q4').classList.contains('hidden'))quiz();};
+ Explorer($('#ex'),root,{start:['Documents','Journal'],rename:true,onChange:check,onOpen:x=>modal(`<h3>${icon(x)} ${x.n}</h3><p>${x.content}</p><div style="text-align:right"><button data-r="1">Fermer</button></div>`)});
+ check();
+ function quiz(){fb($('#f'),'ok','✔️ Les 3 fichiers ont un nom clair !');const Q=[['Quel est le meilleur nom pour ton exposé sur les volcans ?',['Document3.docx','expose_volcans_Lea.docx','fgdhjk.docx'],1],['Quel nom est <b>impossible</b> sous Windows ?',['controle_maths.docx','controle: maths?.docx','controle maths.docx'],1],['Pourquoi garder l\'extension (.jpg, .docx…) ?',['Pour que l\'ordinateur sache avec quel logiciel ouvrir le fichier','Pour que le fichier soit plus joli','Ça ne sert à rien'],0]];
+  $('#q4').classList.remove('hidden');$('#q4').innerHTML='<h3>🧠 3 questions pour finir</h3>'+Q.map((q,i)=>`<p><b>${i+1}. ${q[0]}</b></p>`+q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')).join('')+'<button id="v4">Valider</button>';
+  $('#v4').onclick=()=>{let ok=0;Q.forEach((q,i)=>{const v=($(`input[name=q${i}]:checked`)||{}).value;if(+v===q[2]&&v!==undefined)ok++});if(ok===3){fb($('#fq'),'ok','3/3 !');success(3,'Un bon nom = ce que c\'est + (qui ou quand), sans caractères interdits \\ / : * ? " < > |.')}else fb($('#fq'),'ko',ok+'/3. Relis bien et réessaie !')};}
+}
+
+/* ============ Salle 5 : enregistrer sous ============ */
+function room5(){
+ const root=D('Ce PC',D('Bureau'),D('Documents',D('Collège',D('Journal',F('edito.docx'),F('photo_classe.jpg')),D('Maths')),D('Perso')),D('Images'),D('Téléchargements'));
+ let saved=null,step=1;
+ $('#room').innerHTML=`<h2>Salle 5 · Enregistrer sous… (le dernier verrou !)</h2>
+ <div class="consigne"><div class="pic">💾</div><div id="cons"></div><button class="speak">🔊 Écouter</button></div>
+ <div class="win ww"><div class="title"><span id="tt">📝 Document1 - Traitement de texte</span><span>— ☐ ✕</span></div>
+ <div class="menu"><div id="mf">Fichier</div><div>Accueil</div><div>Insertion</div><div>Affichage</div></div>
+ <div class="paper"><textarea id="doc" spellcheck="false">LE JOURNAL DE LA 6e B
+Grande nouvelle : la photo de classe est retrouvée ! Merci aux agents du club informatique.</textarea></div></div>
+ <div class="fb" id="f"></div><div id="q5" class="hidden quiz"></div><div class="fb" id="fq"></div>`;
+ const cons=()=>{$('#cons').innerHTML=step===1?`<b>Étape 1 :</b> ce document n'a jamais été enregistré (il s'appelle « Document1 »). Enregistre-le :<ol><li>Clique sur <b>Fichier</b> ➜ <b>Enregistrer sous</b></li><li>Va dans <b>Documents › Collège › Journal</b> (double-clic sur les dossiers)</li><li>Nom du fichier : <b>article_journal</b> puis clique sur <b>Enregistrer</b>.</li></ol>`:`<b>Étape 2 :</b> ajoute une phrase avec ton prénom à la fin de l'article, puis enregistre avec le raccourci <kbd>Ctrl</kbd> + <kbd>S</kbd>. (Le fichier a déjà un nom : plus besoin de choisir l'emplacement !)`;};cons();
+ $('#mf').onclick=e=>{e.stopPropagation();closeDD();const d=document.createElement('div');d.className='dd';d.innerHTML='<div data-a="new">📄 Nouveau</div><div data-a="open">📂 Ouvrir</div><div data-a="save">💾 Enregistrer <span class="muted">Ctrl+S</span></div><div data-a="saveas">💾 Enregistrer sous… <span class="muted">F12</span></div><div data-a="print">🖨️ Imprimer</div>';$('.menu').appendChild(d);d.querySelectorAll('div').forEach(x=>x.onclick=ev=>{ev.stopPropagation();closeDD();act(x.dataset.a)})};
+ const closeDD=()=>$$('.dd').forEach(d=>d.remove());document.addEventListener('click',closeDD);
+ function act(a){if(a==='saveas'||(a==='save'&&!saved))return dialog(a==='save');if(a==='save')return quickSave();toast('Pas besoin de ça pour la mission 😉')}
+ document.onkeydown=e=>{if(!$('#doc'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();act('save')}if(e.key==='F12'){e.preventDefault();act('saveas')}};
+ function quickSave(){toast('💾 Enregistré !');if(step===2){const txt=$('#doc').value;if(txt.length>saved.len+5){fb($('#f'),'ok',`✔️ Modification enregistrée dans <b>${saved.path}</b> sans redemander où ni comment l'appeler.`);quiz()}else fb($('#f'),'info','Tu as bien enregistré, mais tu n\'as pas encore ajouté ta phrase 😉');}}
+ function dialog(fromSave){const m=modal(`<div class="savebox"><h3>💾 Enregistrer sous</h3>${fromSave?'<p class="muted">Le document n\'a pas encore de nom : « Enregistrer » ouvre donc « Enregistrer sous ».</p>':''}<div id="sx"></div><div class="row2"><b>Nom du fichier :</b><input type="text" id="fn" value="Document1"></div><div class="row2"><b>Type :</b><select disabled><option>Document Word (*.docx)</option></select></div><div style="text-align:right"><button class="ghost" data-r="0">Annuler</button> <button id="ok">Enregistrer</button></div><div class="fb" id="fd"></div></div>`);
+  const ex=Explorer(m.querySelector('#sx'),root,{start:['Documents'],showFiles:true,onOpen:()=>{}});
+  m.querySelector('#fn').select();
+  m.querySelector('#ok').onclick=()=>{let n=m.querySelector('#fn').value.trim().replace(/\.docx$/i,'');const p=ex.path.join(' › ');
+   if(/[\\/:*?"<>|]/.test(n))return fb(m.querySelector('#fd'),'ko','Caractères interdits dans le nom !');
+   if(p!=='Documents › Collège › Journal')return fb(m.querySelector('#fd'),'ko',`Tu es dans « ${p||'Ce PC'} ». Il faut aller dans Documents › Collège › Journal (regarde la barre d'adresse).`);
+   if(n.toLowerCase()!=='article_journal')return fb(m.querySelector('#fd'),'ko','Le nom doit être : article_journal');
+   ex.folder.c.push(F(n+'.docx'));saved={path:'Documents › Collège › Journal › '+n+'.docx',len:$('#doc').value.length};m.remove();$('#tt').textContent='📝 '+n+'.docx - Traitement de texte';step=2;cons();fb($('#f'),'ok','✔️ Enregistré ! Regarde la barre de titre : le document a maintenant un nom.');};
+ }
+ function quiz(){const Q=[['Quand utiliser « Enregistrer sous » ?',['La 1re fois, ou pour faire une copie avec un autre nom ou ailleurs','À chaque fois que j\'écris une lettre','Jamais'],0],['Quel raccourci enregistre ?',['Ctrl + C','Ctrl + S','Ctrl + Z'],1],['Tu travailles 40 min sur ton exposé…',['J\'enregistre seulement à la fin','J\'enregistre souvent (Ctrl + S) pour ne rien perdre si l\'ordi plante','Je n\'enregistre pas, l\'ordi s\'en souvient'],1]];
+  $('#q5').classList.remove('hidden');$('#q5').innerHTML='<h3>🧠 Le dernier verrou</h3>'+Q.map((q,i)=>`<p><b>${i+1}. ${q[0]}</b></p>`+q[1].map((o,j)=>`<label><input type="radio" name="r${i}" value="${j}"> ${o}</label>`).join('')).join('')+'<button id="v5">Valider</button>';
+  $('#v5').onclick=()=>{let ok=0;Q.forEach((q,i)=>{const v=($(`input[name=r${i}]:checked`)||{}).value;if(v!==undefined&&+v===q[2])ok++});if(ok===3){fb($('#fq'),'ok','3/3 !');success(4)}else fb($('#fq'),'ko',ok+'/3. Réessaie !')};}
+}
+go();
+</script></body></html>

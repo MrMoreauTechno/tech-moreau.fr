@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Escape game — Mission câble coupé — 3ème</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#f5f5f7;color:#1d1d1f}
+header{background:#1d1d1f;color:#fff;padding:22px 40px}header small{color:#0a84ff;font-weight:700;letter-spacing:.08em}h1{margin:4px 0 0}
+main{max-width:980px;margin:0 auto;padding:20px}.panel{background:#fff;border-radius:18px;padding:22px 28px;margin-bottom:16px;line-height:1.5}
+.rooms{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.rooms span{background:#e8e8ed;border-radius:980px;padding:6px 14px;font-size:14px}.rooms span.on{background:#0071e3;color:#fff}.rooms span.done{background:#34c759;color:#fff}
+h2{margin:0 0 4px}.tip{font-size:14px;color:#86868b}.q{background:#f5f5f7;border-radius:14px;padding:14px 18px;margin-top:12px}
+label{display:block;margin:4px 0;cursor:pointer}input[type=text],input[type=number]{font-size:16px;padding:8px 10px;border:1px solid #d2d2d7;border-radius:10px}
+button{background:#0071e3;color:#fff;border:0;border-radius:980px;padding:10px 22px;font-size:15px;cursor:pointer;margin-top:12px}
+.ok{color:#34c759;font-weight:700}.ko{color:#ff3b30;font-weight:700}.code{font-size:34px;font-weight:800;letter-spacing:.2em;color:#0071e3}
+.story{background:#1d1d1f;color:#f5f5f7;border-radius:18px;padding:20px 28px;margin-bottom:16px}
+</style></head><body>
+<header><small>3ÈME · SÉQUENCE 1 · ACTIVITÉ 4 · RÉVISION</small><h1>Escape game : « Mission câble coupé »</h1></header>
+<main>
+<div class="story">📡 Ce matin, plus rien ne marche au collège : impossible d'ouvrir l'ENT ou le moindre site. Le technicien est bloqué sur un bateau-câblier au milieu de l'Atlantique ! Traverse les 5 salles et récupère les 5 codes pour rétablir la connexion.</div>
+<div class="rooms" id="rooms"></div>
+<div class="panel" id="room"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const R=[
+ {t:"Salle 1 · La salle des routeurs",code:"ROUTE",qs:[
+  {q:"Internet, c'est…",o:["un seul énorme ordinateur aux États-Unis","un réseau de réseaux reliés par des routeurs","un satellite qui relie tous les ordinateurs"],a:1},
+  {q:"Pour choisir le prochain saut d'un paquet, un routeur consulte…",o:["sa table de routage","le DNS","l'adresse MAC de l'imprimante"],a:0},
+  {q:"Pourquoi faut-il un protocole de routage ?",o:["pour chiffrer les mots de passe","pour que les routeurs échangent des informations et trouvent un chemin, même en cas de panne","pour donner un nom aux sites web"],a:1}]},
+ {t:"Salle 2 · Le bureau de l'annuaire",code:"ANNUAIRE",qs:[
+  {q:"Dans l'URL https://www.exemple.fr/cours/page.html, quel est le nom de domaine ?",txt:"www.exemple.fr"},
+  {q:"Le DNS sert à…",o:["traduire un nom de domaine en adresse IP","accélérer le Wi-Fi","stocker les vidéos"],a:0},
+  {q:"Quel ordre est le bon quand tu ouvres une page web ?",o:["requête HTTP → requête DNS → réponse","requête DNS → réponse DNS → requête HTTP → réponse HTTP","réponse HTTP → requête DNS"],a:1}]},
+ {t:"Salle 3 · Le port du câble sous-marin",code:"OCEAN",qs:[
+  {q:"Par où passe l'essentiel (environ 98 %) du trafic Internet entre les continents ?",o:["par les satellites","par les câbles sous-marins","par les antennes 5G"],a:1},
+  {q:"Dans un data center, en plus des serveurs, il faut absolument…",o:["une alimentation électrique continue et un refroidissement","un switch Wi-Fi par serveur","une imprimante"],a:0},
+  {q:"Environ combien de câbles sous-marins sont endommagés chaque année ?",o:["2","200","20 000"],a:1}]},
+ {t:"Salle 4 · Le labo des données",code:"OCTET",qs:[
+  {q:"1 octet = combien de bits ?",n:8},
+  {q:"Un débit de 40 Mb/s correspond à combien de Mo/s ?",n:5},
+  {q:"Combien de secondes pour télécharger 600 Mo à 5 Mo/s ?",n:120}]},
+ {t:"Salle 5 · La salle du conseil écolo",code:"REPARER",qs:[
+  {q:"Quelle part de l'empreinte carbone de la France vient du numérique (2022) ?",o:["environ 0,4 %","environ 4,4 %","environ 44 %"],a:1},
+  {q:"Quelle étape pèse le plus dans l'impact d'un smartphone ?",o:["sa fabrication","sa recharge","l'envoi de SMS"],a:0},
+  {q:"Le geste le plus efficace pour réduire son empreinte numérique :",o:["supprimer ses mails une fois par an","garder et réparer ses appareils le plus longtemps possible","éteindre l'écran pendant les vidéos"],a:1}]}];
+let L=0,done=[];
+function rooms(){$('rooms').innerHTML=R.map((r,i)=>`<span class="${i===L?'on':done[i]?'done':''}">${done[i]?'✔ ':''}${i<5?'Salle '+(i+1):''}</span>`).join('')+`<span class="${L===5?'on':''}">Sortie</span>`}
+function show(){rooms();if(L===5)return final();const r=R[L];
+ $('room').innerHTML=`<h2>${r.t}</h2><p class="tip">Réponds juste aux 3 questions pour obtenir le code de la salle.</p>`+r.qs.map((q,i)=>`<div class="q"><b>${i+1}. ${q.q}</b><br>${q.o?q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join(''):q.txt?'<input type="text" id="q'+i+'" placeholder="ta réponse">':'<input type="number" id="q'+i+'">'}</div>`).join('')+`<button onclick="check()">Valider</button> <span id="res"></span>`}
+function check(){const r=R[L];let ok=0;r.qs.forEach((q,i)=>{if(q.o){const c=document.querySelector(`input[name=q${i}]:checked`);if(c&&+c.value===q.a)ok++}else if(q.txt){if($('q'+i).value.trim().toLowerCase()===q.txt)ok++}else{if(parseFloat($('q'+i).value.replace(',','.'))===q.n)ok++}});
+ if(ok===3){done[L]=true;$('res').innerHTML=`<span class="ok">✔ Salle réussie ! Note ce code sur ta fiche :</span><div class="code">${r.code}</div><button onclick="L++;show()">Salle suivante →</button>`}
+ else $('res').innerHTML=`<span class="ko">${ok}/3 bonnes réponses. La porte reste fermée… Relis ton cours et réessaie.</span>`}
+function final(){$('room').innerHTML=`<h2>Sortie · Rétablir la connexion</h2><p>Saisis les 5 codes récupérés, dans l'ordre des salles, séparés par un espace.</p><input type="text" id="fc" style="width:100%" placeholder="CODE1 CODE2 CODE3 CODE4 CODE5"><button onclick="fchk()">Rétablir la connexion</button><div id="fr" style="margin-top:12px"></div>`}
+function fchk(){const v=$('fc').value.trim().toUpperCase().split(/\s+/).join(' ');if(v===R.map(r=>r.code).join(' '))$('fr').innerHTML='<span class="ok" style="font-size:22px">🎉 Connexion rétablie ! Les paquets circulent de nouveau. Mission accomplie.</span><p>Montre cet écran à ton professeur.</p>';else $('fr').innerHTML='<span class="ko">Codes incorrects. Vérifie l\'orthographe et l\'ordre.</span>'}
+show();
+</script></body></html>

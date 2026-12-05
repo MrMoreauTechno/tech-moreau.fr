@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Le poids de mes données — 3ème</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#f5f5f7;color:#1d1d1f}
+header{background:#1d1d1f;color:#fff;padding:22px 40px}header small{color:#0a84ff;font-weight:700;letter-spacing:.08em}h1{margin:4px 0 0}
+main{max-width:1100px;margin:0 auto;padding:20px}.panel{background:#fff;border-radius:18px;padding:20px 26px;margin-bottom:16px}
+h2{margin:0 0 6px;font-size:22px}h2 span{color:#0071e3}.tip{font-size:14px;color:#86868b}
+nav{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}nav button{background:#e8e8ed;color:#1d1d1f}nav button.on{background:#0071e3;color:#fff}nav button.done{background:#34c759;color:#fff}
+button{background:#0071e3;color:#fff;border:0;border-radius:980px;padding:10px 20px;font-size:15px;cursor:pointer;margin-top:10px;margin-right:6px}
+input,select{font-size:15px;padding:7px 10px;border:1px solid #d2d2d7;border-radius:10px}input[type=number]{width:110px}
+table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #e8e8ed;font-size:15px;text-align:left}th{color:#86868b;font-weight:600}
+.good{background:#e9f9ee}.bad{background:#ffeceb}.ok{color:#34c759;font-weight:700}.ko{color:#ff3b30;font-weight:700}
+.big{font-size:44px;font-weight:700;color:#0071e3}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.card{background:#f5f5f7;border-radius:16px;padding:14px 18px}
+input[type=range]{width:100%}.bar{height:14px;border-radius:7px;background:#0071e3;transition:width .3s}
+</style></head><body>
+<header><small>3ÈME · SÉQUENCE 1 · ACTIVITÉ 3</small><h1>Le poids de mes données</h1></header>
+<main>
+<nav id="nav"></nav>
+<div id="A" class="panel part"></div><div id="B" class="panel part"></div><div id="C" class="panel part"></div>
+<div id="fin" class="panel" style="display:none"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);const done={A:false,B:false,C:false};let cur='A';
+const num=v=>parseFloat(String(v).replace(',','.').replace(/\s/g,''));
+function nav(){$('nav').innerHTML=[['A','Partie A · Les unités'],['B','Partie B · Temps de transfert'],['C','Partie C · Ma semaine numérique']].map(([k,t])=>`<button class="${k===cur?'on':done[k]?'done':''}" onclick="go('${k}')">${done[k]?'✔ ':''}${t}</button>`).join('');for(const k of ['A','B','C'])$(k).style.display=k===cur?'block':'none'}
+function go(k){cur=k;nav()}
+function finish(){if(done.A&&done.B&&done.C){$('fin').style.display='block';$('fin').innerHTML='<span class="ok">🎉 Parties A, B et C réussies ! Code à recopier sur ta fiche : OCTETS</span><br>Passe maintenant à la partie D dans le classeur tableur.'}}
+
+// ---------- A : conversions ----------
+const QA=[["1 octet = combien de bits ?",8],["Une photo de 3 Mo = combien de Ko ?",3000],["Un film de 3 Go = combien de Mo ?",3000],["Une clé USB de 64 Go peut contenir combien de photos de 4 Mo ?",16000],["Un débit de 80 Mb/s = combien de Mo/s ?",10],["Un fichier de 2 000 Ko = combien de Mo ?",2]];
+$('A').innerHTML=`<h2><span>A.</span> Les unités</h2><p class="tip">Rappel : 1 octet = 8 bits · 1 Ko = 1 000 octets · 1 Mo = 1 000 Ko · 1 Go = 1 000 Mo · 1 To = 1 000 Go. Pour passer des Mb/s aux Mo/s, on divise par 8.</p><table>${QA.map((q,i)=>`<tr><td>${i+1}. ${q[0]}</td><td><input type="number" id="qa${i}"></td></tr>`).join('')}</table><button onclick="chkA()">Vérifier</button><span id="ra"></span>`;
+function chkA(){let ok=0;QA.forEach((q,i)=>{const el=$('qa'+i);const g=Math.abs(num(el.value)-q[1])<1e-6;el.className=g?'good':'bad';if(g)ok++});$('ra').innerHTML=ok===QA.length?' <span class="ok">✔ Parfait !</span>':` <span class="ko">${ok}/${QA.length} justes.</span>`;if(ok===QA.length){done.A=true;nav();finish()}}
+
+// ---------- B : temps de transfert ----------
+const F={"Photo (3 Mo)":3,"Chanson (4 Mo)":4,"Vidéo TikTok d'une minute (20 Mo)":20,"Film HD (3 000 Mo)":3000,"Jeu vidéo (50 000 Mo)":50000};
+const D={"Fibre (1 000 Mb/s)":1000,"5G (300 Mb/s)":300,"4G (40 Mb/s)":40,"ADSL (8 Mb/s)":8};
+const QB=[["Film HD (3 000 Mo)","4G (40 Mb/s)"],["Jeu vidéo (50 000 Mo)","Fibre (1 000 Mb/s)"],["Chanson (4 Mo)","ADSL (8 Mb/s)"],["Jeu vidéo (50 000 Mo)","ADSL (8 Mb/s)"]];
+$('B').innerHTML=`<h2><span>B.</span> Combien de temps pour télécharger ?</h2>
+<div style="background:#0071e3;color:#fff;border-radius:14px;padding:12px 18px;display:inline-block;font-size:20px;font-weight:700">temps (s) = taille (Mo) ÷ débit (Mo/s) &nbsp;·&nbsp; débit en Mo/s = débit en Mb/s ÷ 8</div>
+<h3>1. Calcule toi-même (en secondes), puis vérifie</h3><table><tr><th>Fichier</th><th>Connexion</th><th>Débit en Mo/s</th><th>Temps en s</th></tr>${QB.map((q,i)=>`<tr><td>${q[0]}</td><td>${q[1]}</td><td><input type="number" id="bd${i}"></td><td><input type="number" id="bt${i}"></td></tr>`).join('')}</table><button onclick="chkB()">Vérifier</button><span id="rb"></span>
+<h3 style="margin-top:22px">2. Le calculateur (pour explorer après)</h3><select id="sf">${Object.keys(F).map(k=>`<option>${k}</option>`).join('')}</select> avec <select id="sd">${Object.keys(D).map(k=>`<option>${k}</option>`).join('')}</select> <button onclick="calc()">Calculer</button><div id="rc" style="margin-top:10px"></div>`;
+function fmt(s){if(s<60)return (Math.round(s*10)/10)+' s';if(s<3600)return Math.floor(s/60)+' min '+Math.round(s%60)+' s';return Math.floor(s/3600)+' h '+Math.round((s%3600)/60)+' min'}
+function chkB(){let ok=0;QB.forEach((q,i)=>{const mos=D[q[1]]/8,t=F[q[0]]/mos;const a=$('bd'+i),b=$('bt'+i);const ga=Math.abs(num(a.value)-mos)<=mos*0.02,gb=Math.abs(num(b.value)-t)<=t*0.02;a.className=ga?'good':'bad';b.className=gb?'good':'bad';if(ga&&gb)ok++});
+ $('rb').innerHTML=ok===4?' <span class="ok">✔ Tous les calculs sont justes !</span>':` <span class="ko">${ok}/4 lignes justes. Vérifie la division par 8.</span>`;if(ok===4){done.B=true;nav();finish()}}
+function calc(){const f=F[$('sf').value],d=D[$('sd').value],mos=d/8,t=f/mos;$('rc').innerHTML=`<div class="card"><b>${f} Mo ÷ ${mos} Mo/s = ${Math.round(t*100)/100} s</b> soit <span class="big" style="font-size:28px">${fmt(t)}</span></div>`}
+
+// ---------- C : ma semaine numérique ----------
+const U=[["Vidéo en streaming (séries, YouTube)","h",{"Basse définition (SD)":1,"Haute définition (HD)":3,"Ultra HD (4K)":7},6],["Vidéos courtes (réseaux sociaux)","h",{"Qualité standard":0.7},5],["Musique en streaming","h",{"Qualité standard":0.1},7],["Appels vidéo / visio","h",{"Qualité standard":1},1],["Jeux en ligne","h",{"Qualité standard":0.1},4],["Photos envoyées ou sauvegardées dans le cloud","photos",{"3 Mo par photo":0.003},50]];
+$('C').innerHTML=`<h2><span>C.</span> Ma semaine numérique</h2><p class="tip">Règle les curseurs selon TA semaine habituelle. Les volumes par heure sont des ordres de grandeur (ils dépendent de l'application et de l'appareil).</p>
+<table>${U.map((u,i)=>`<tr><td style="width:36%">${u[0]}<br><select id="uq${i}" onchange="upd()">${Object.entries(u[2]).map(([k,v])=>`<option value="${v}" ${k.includes('HD')&&!k.includes('Ultra')?'selected':''}>${k} · ${v>=0.01?String(v).replace('.',',')+' Go/h':'3 Mo'}</option>`).join('')}</select></td><td><input type="range" min="0" max="${u[1]==='h'?30:300}" value="${u[3]}" id="u${i}" oninput="upd()"></td><td style="width:110px"><b id="uv${i}"></b> ${u[1]}</td><td style="width:200px"><div class="bar" id="ub${i}"></div><span class="tip" id="ug${i}"></span></td></tr>`).join('')}</table>
+<div class="cards"><div class="card">Données par semaine<div class="big" id="tw"></div></div><div class="card">Données par an<div class="big" id="ty"></div></div><div class="card">Streaming vidéo par an<div class="big" id="co"></div><span class="tip">sur une TV en HD et en Wi-Fi (≈ 32 g CO₂e par heure, source ADEME)</span></div></div>
+<div class="card" style="margin-top:12px" id="cmp"></div>
+<h3>Le défi</h3><p>Note sur ta fiche ton total de la semaine. Puis, <b>sans supprimer d'activité</b> (en changeant la qualité ou en réduisant un peu le temps), fais baisser ton total d'au moins <b>30 %</b>. <button onclick="ref()">Mémoriser mon total de départ</button> <span id="rd"></span></p>`;
+let base=null;const fr=x=>String(x).replace('.',',');
+function tot(){let t=0;U.forEach((u,i)=>{const v=+$('u'+i).value,q=+$('uq'+i).value;const g=v*q;$('uv'+i).textContent=v;$('ug'+i).textContent=fr(Math.round(g*10)/10)+' Go';$('ub'+i).style.width=Math.min(100,g*3)+'%';t+=g});return t}
+function upd(){const t=tot();$('tw').textContent=fr(Math.round(t*10)/10)+' Go';$('ty').textContent=Math.round(t*52)+' Go';
+ const hv=+$('u0').value*52;const kg=hv*0.032;$('co').textContent=fr(Math.round(kg*10)/10)+' kg CO₂e';
+ $('cmp').innerHTML=`📱 Fabriquer un smartphone ≈ <b>80 kg CO₂e</b>, soit environ <b>${kg>0?fr(Math.round(80/kg*10)/10):'∞'} années</b> de ton streaming vidéo. Conclusion : garder son téléphone longtemps est le geste le plus efficace !`;
+ if(base){const r=Math.round((1-t/base)*100);$('rd').innerHTML=r>=30?` <span class="ok">✔ −${r} % ! Défi réussi. Note sur ta fiche ce que tu as changé.</span>`:` Baisse actuelle : ${r} % (objectif : 30 %)`;if(r>=30&&!done.C){done.C=true;nav();finish()}}}
+function ref(){base=tot();if(base<=0){base=null;$('rd').textContent=' Règle d\'abord tes curseurs.';return}$('rd').textContent=' Total de départ mémorisé : '+fr(Math.round(base*10)/10)+' Go. À toi de jouer !'}
+upd();nav();
+</script></body></html>

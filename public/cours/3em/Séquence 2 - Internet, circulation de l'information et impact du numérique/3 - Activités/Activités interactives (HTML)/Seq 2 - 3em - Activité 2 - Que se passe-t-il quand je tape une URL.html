@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Que se passe-t-il quand je tape une URL ? — 3ème</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#f5f5f7;color:#1d1d1f}
+header{background:#1d1d1f;color:#fff;padding:22px 40px}header small{color:#0a84ff;font-weight:700;letter-spacing:.08em}h1{margin:4px 0 0}
+main{max-width:1100px;margin:0 auto;padding:20px}.panel{background:#fff;border-radius:18px;padding:20px 26px;margin-bottom:16px}
+h2{margin:0 0 6px;font-size:22px}h2 span{color:#0071e3}.tip{font-size:14px;color:#86868b}
+nav{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}nav button{background:#e8e8ed;color:#1d1d1f}nav button.on{background:#0071e3;color:#fff}nav button.done{background:#34c759;color:#fff}
+button{background:#0071e3;color:#fff;border:0;border-radius:980px;padding:10px 20px;font-size:15px;cursor:pointer;margin-top:10px;margin-right:6px}button.sec{background:#e8e8ed;color:#1d1d1f}
+input,select{font-size:15px;padding:7px 10px;border:1px solid #d2d2d7;border-radius:10px}
+table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #e8e8ed;font-size:15px;text-align:left;vertical-align:middle}th{color:#86868b;font-weight:600}
+.url{font-family:Consolas,"Courier New",monospace;font-size:16px;background:#f5f5f7;padding:4px 8px;border-radius:8px}
+.good{background:#e9f9ee}.bad{background:#ffeceb}.ok{color:#34c759;font-weight:700}.ko{color:#ff3b30;font-weight:700}
+svg{width:100%;height:auto}.box rect{fill:#f5f5f7;stroke:#d2d2d7}.box text{text-anchor:middle;font-size:15px}.box.on rect{fill:#0071e3;stroke:#0071e3}.box.on text{fill:#fff}
+.arr{stroke:#d2d2d7;stroke-width:3;fill:none}.arr.on{stroke:#0071e3;stroke-width:5}.lab{font-size:14px;fill:#86868b;text-anchor:middle}.lab.on{fill:#0071e3;font-weight:700}
+pre{background:#1d1d1f;color:#30d158;border-radius:12px;padding:12px;min-height:150px;max-height:260px;overflow:auto;font-size:14px;white-space:pre-wrap;margin:10px 0 0}
+.term{display:flex;gap:8px;align-items:center;margin-top:10px}.term input{flex:1;font-family:Consolas,"Courier New",monospace}
+</style></head><body>
+<header><small>3ÈME · SÉQUENCE 1 · ACTIVITÉ 2</small><h1>Que se passe-t-il quand je tape une URL ?</h1></header>
+<main>
+<nav id="nav"></nav>
+<div id="A" class="panel part"></div><div id="B" class="panel part"></div><div id="C" class="panel part"></div><div id="D" class="panel part"></div>
+<div id="fin" class="panel" style="display:none"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);const done={A:false,B:false,C:false};let cur='A';
+const norm=s=>s.trim().toLowerCase();
+function nav(){$('nav').innerHTML=[['A','Partie A · Décomposer'],['B','Partie B · Le voyage d\'une requête'],['C','Partie C · Fausses adresses'],['D','Partie D · Console']].map(([k,t])=>`<button class="${k===cur?'on':done[k]?'done':''}" onclick="go('${k}')">${done[k]?'✔ ':''}${t}</button>`).join('');
+ for(const k of ['A','B','C','D'])$(k).style.display=k===cur?'block':'none'}
+function go(k){cur=k;nav()}
+function finish(){if(done.A&&done.B&&done.C){$('fin').style.display='block';$('fin').innerHTML='<span class="ok">🎉 Parties A, B et C réussies ! Code à recopier sur ta fiche : DNS-OK</span>'}}
+
+// ---------- Partie A ----------
+const URLS=[["https://www.exemple.fr/cours/reseau.html","https://","www.exemple.fr","/cours/reseau.html"],["http://college-pasteur.ac-exemple.fr/menu.pdf","http://","college-pasteur.ac-exemple.fr","/menu.pdf"],["https://video.exemple.org/films/ocean.mp4","https://","video.exemple.org","/films/ocean.mp4"]];
+$('A').innerHTML=`<h2><span>A.</span> Décompose chaque URL</h2><p class="tip">Recopie chaque morceau dans la bonne case (protocole, nom de domaine, chemin).</p><table><tr><th>URL</th><th>Protocole</th><th>Nom de domaine</th><th>Chemin</th></tr>${URLS.map((u,i)=>`<tr><td><span class="url">${u[0]}</span></td>${[1,2,3].map(j=>`<td><input id="a${i}${j}" size="16"></td>`).join('')}</tr>`).join('')}</table><button onclick="chkA()">Vérifier</button><span id="ra"></span>`;
+function chkA(){let ok=0;URLS.forEach((u,i)=>[1,2,3].forEach(j=>{const el=$('a'+i+j);const g=norm(el.value)===u[j]||(j===1&&norm(el.value)+'://'===u[j])||(j===1&&norm(el.value)+'//'===u[j]);el.className=g?'good':'bad';if(g)ok++}));
+ $('ra').innerHTML=ok===9?' <span class="ok">✔ Tout est juste !</span>':` <span class="ko">${ok}/9 cases justes.</span>`;if(ok===9){done.A=true;nav();finish()}}
+
+// ---------- Partie B ----------
+const ETAPES=[
+ {t:"① Requête DNS",d:"Ton navigateur demande au serveur DNS : « Quelle est l'adresse IP de www.exemple.fr ? »",on:["pc","dns"],a:"a1"},
+ {t:"② Réponse DNS",d:"Le serveur DNS répond : « www.exemple.fr = 203.0.113.80 ». Le navigateur connaît maintenant l'adresse IP.",on:["dns","pc"],a:"a2"},
+ {t:"③ Requête HTTP",d:"Le navigateur envoie au serveur web 203.0.113.80 : « GET /cours/reseau.html » (donne-moi cette page). La requête traverse les routeurs.",on:["pc","web"],a:"a3"},
+ {t:"④ Réponse HTTP",d:"Le serveur web renvoie la page en plusieurs paquets. Le navigateur les remet dans l'ordre et affiche la page.",on:["web","pc"],a:"a4"}];
+let step=-1;
+$('B').innerHTML=`<h2><span>B.</span> Suis le voyage d'une requête</h2><p class="tip">Clique sur « Étape suivante » et observe le schéma. Puis remets les étapes dans l'ordre.</p>
+<svg viewBox="0 0 900 300"><g id="g"></g></svg><pre id="ob">Adresse tapée : https://www.exemple.fr/cours/reseau.html</pre>
+<button onclick="next()">Étape suivante</button><button class="sec" onclick="step=-1;drawB();$('ob').textContent='Adresse tapée : https://www.exemple.fr/cours/reseau.html'">Recommencer</button>
+<h2 style="margin-top:20px;font-size:18px">Remets les étapes dans l'ordre</h2><table id="ord"></table><button onclick="chkB()">Vérifier l'ordre</button><span id="rb"></span>`;
+function drawB(){const on=step>=0?ETAPES[step]:{on:[],a:''};const bx=(k,x,y,t,s)=>`<g class="box ${on.on.includes(k)?'on':''}"><rect x="${x-90}" y="${y-35}" width="180" height="70" rx="14"/><text x="${x}" y="${y-4}" font-weight="700">${t}</text><text x="${x}" y="${y+18}" font-size="13">${s}</text></g>`;
+ const ar=(id,d,lx,ly,l)=>`<path class="arr ${on.a===id?'on':''}" d="${d}" marker-end="url(#m${on.a===id?'b':'g'})"/><text class="lab ${on.a===id?'on':''}" x="${lx}" y="${ly}">${l}</text>`;
+ $('g').innerHTML=`<defs><marker id="mg" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" markerWidth="14" markerHeight="14" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d2d2d7"/></marker><marker id="mb" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" markerWidth="14" markerHeight="14" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0071e3"/></marker></defs>`+
+ ar('a1','M140,195 L140,105','75','150','①')+ar('a2','M200,105 L200,195','265','150','②')+ar('a3','M260,225 L700,225','480','212','③ requête HTTP')+ar('a4','M700,255 L260,255','480','280','④ réponse : la page')+
+ bx('dns',170,70,'Serveur DNS','l\'annuaire')+bx('pc',170,240,'Ton PC','navigateur (client)')+bx('web',790,240,'Serveur web','203.0.113.80');}
+function next(){if(step<3){step++;drawB();$('ob').textContent+='\n'+ETAPES[step].t+' — '+ETAPES[step].d}}
+const SH=[2,0,3,1];
+$('ord').innerHTML='<tr><th>Étape</th><th>Position (1 à 4)</th></tr>'+SH.map(i=>`<tr><td>${ETAPES[i].d}</td><td><select id="o${i}"><option></option><option>1</option><option>2</option><option>3</option><option>4</option></select></td></tr>`).join('');
+function chkB(){let ok=0;ETAPES.forEach((e,i)=>{const el=$('o'+i);const g=el.value==String(i+1);el.className=g?'good':'bad';if(g)ok++});
+ $('rb').innerHTML=ok===4?' <span class="ok">✔ Bon ordre !</span>':` <span class="ko">${ok}/4 bien placées.</span>`;if(ok===4){done.B=true;nav();finish()}}
+drawB();
+
+// ---------- Partie C ----------
+const PH=[["https://www.banque-exemple.fr/connexion",1,"Bon nom de domaine, connexion chiffrée."],["http://www.banque-exemple.fr/connexion",0,"Pas de « s » : le mot de passe voyagerait en clair."],["https://www.banque-exemp1e.fr/connexion",0,"Le « l » est remplacé par le chiffre « 1 » : domaine imité."],["https://banque-exemple.fr.securite-compte.com/login",0,"Le vrai domaine est securite-compte.com ; banque-exemple.fr n'est qu'un morceau du nom."],["https://www.banque-exemple.fr/aide/contact.html",1,"Bon domaine, seul le chemin change."],["https://www.banque-exemple-remboursement.fr/",0,"Domaine différent qui imite le vrai nom."]];
+$('C').innerHTML=`<h2><span>C.</span> Démasque les fausses adresses</h2><p class="tip">Ta banque (fictive) a pour site officiel <span class="url">https://www.banque-exemple.fr</span>. Tu reçois des liens par message. Lesquels peux-tu ouvrir sans risque ?</p><table>${PH.map((p,i)=>`<tr><td><span class="url">${p[0]}</span><div class="tip" id="e${i}"></div></td><td><select id="c${i}"><option></option><option value="1">fiable</option><option value="0">suspect</option></select></td></tr>`).join('')}</table><button onclick="chkC()">Vérifier</button><span id="rc"></span>`;
+function chkC(){let ok=0;PH.forEach((p,i)=>{const el=$('c'+i);const g=el.value===String(p[1]);el.className=g?'good':'bad';if(g){ok++;$('e'+i).textContent=p[2]}else $('e'+i).textContent=''});
+ $('rc').innerHTML=ok===6?' <span class="ok">✔ Rien ne t\'échappe !</span>':` <span class="ko">${ok}/6 bonnes réponses.</span>`;if(ok===6){done.C=true;nav();finish()}}
+
+// ---------- Partie D : console simulée ----------
+const DNS={"www.exemple.fr":"203.0.113.80","video.exemple.org":"203.0.113.120","college-pasteur.ac-exemple.fr":"198.51.100.25","www.banque-exemple.fr":"203.0.113.45"};
+$('D').innerHTML=`<h2><span>D.</span> Console de test</h2><p class="tip">Si le réseau du collège bloque les vraies commandes, utilise cette console simulée. Commandes : <b>nslookup</b> nom, <b>ping</b> nom, <b>tracert</b> nom, <b>aide</b>.<br>Noms connus : ${Object.keys(DNS).join(', ')}</p>
+<pre id="con">Console simulée (aucune connexion réelle). Tape « aide ».</pre><div class="term"><span>C:\\&gt;</span><input id="cmd" placeholder="nslookup www.exemple.fr" onkeydown="if(event.key==='Enter')run()"><button onclick="run()" style="margin:0">Entrée</button></div>`;
+function out(t){const o=$('con');o.textContent+='\n'+t;o.scrollTop=1e9}
+function run(){const v=$('cmd').value.trim();$('cmd').value='';if(!v)return;out('C:\\> '+v);const [c,a]=v.split(/\s+/);const cmd=(c||'').toLowerCase();const host=(a||'').toLowerCase();
+ if(cmd==='aide'){out('nslookup <nom>  : trouve l\'adresse IP d\'un nom de domaine\nping <nom>      : vérifie qu\'un serveur répond\ntracert <nom>   : affiche les routeurs traversés');return}
+ if(!['nslookup','ping','tracert'].includes(cmd)){out('« '+c+' » n\'est pas reconnu. Tape aide.');return}
+ if(!host){out('Il manque le nom de domaine.');return}
+ const ip=DNS[host]||(/^\d+\.\d+\.\d+\.\d+$/.test(host)?host:null);
+ if(cmd==='nslookup'){out('Serveur :  dns.fai-exemple.fr\nAddress:  192.0.2.53\n');out(ip&&DNS[host]?`Nom :     ${host}\nAddress:  ${ip}`:`*** dns.fai-exemple.fr ne parvient pas à trouver ${host} : Non-existent domain`);return}
+ if(!ip){out(`La requête Ping n'a pas pu trouver l'hôte ${host}. Vérifiez le nom et essayez à nouveau.`);return}
+ if(cmd==='ping'){out(`Envoi d'une requête 'ping' sur ${host} [${ip}] avec 32 octets de données :`);for(let i=0;i<4;i++)out(`Réponse de ${ip} : octets=32 temps=${17+i} ms TTL=54`);return}
+ const hops=[["192.168.1.1","routeur du collège"],["198.51.100.1","FAI"],["192.0.2.161","FAI, Paris"],["192.0.2.200","opérateur de transit"],[ip,host]];
+ out(`Détermination de l'itinéraire vers ${host} [${ip}] avec un maximum de 30 sauts :`);hops.forEach((h,i)=>out(`  ${i+1}   ${String([1,6,9,14,18][i]).padStart(3)} ms   ${h[0].padEnd(15)} ${h[1]}`));out('Itinéraire déterminé.')}
+nav();
+</script></body></html>

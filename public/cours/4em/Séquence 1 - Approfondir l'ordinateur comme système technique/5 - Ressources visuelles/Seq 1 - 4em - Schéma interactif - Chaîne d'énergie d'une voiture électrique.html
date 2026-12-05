@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Chaîne d'énergie d'une voiture électrique — Technologie 4e</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Bauhaus style tokens */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* 2. Shared foundation tokens */
+      --positive: #137333;
+      --positive-surface: #dff2e4;
+      --error-surface: #fbe4e4;
+      --warning: #9a7300;
+      --focus: #0055ff;
+
+      /* Type scale (Narrative, Bauhaus oversized display) */
+      --display-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Hero header (flush-left, asymmetric) */
+    .hero {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-heavy);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-meta {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+    }
+
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .hero-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      padding-left: var(--space-md);
+      border-left: 4px solid var(--outline);
+    }
+
+    /* Key figures row */
+    .figure-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      border-top: var(--border-thick);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .figure-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .figure-card--accent {
+      background: var(--primary-container);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-card--accent .figure-label {
+      color: var(--on-primary-container);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-card--accent .figure-caption {
+      color: var(--on-primary-container);
+    }
+
+    /* Section openings (Bauhaus one-accent rule) */
+    .section-open {
+      --section-accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--section-accent);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .section-open--red { --section-accent: var(--secondary); }
+    .section-open--yellow { --section-accent: var(--primary-container); }
+    .section-open--blue { --section-accent: var(--tertiary); }
+
+    .section-open h2 {
+      font-size: var(--headline-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 28ch;
+    }
+
+    .section-sub {
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+
+    /* Bauhaus block containers */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .block--paper {
+      background: var(--background);
+    }
+
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .block--blue h3, .block--blue p {
+      color: var(--on-primary);
+    }
+
+    /* Interactive Controls Bar */
+    .controls-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.7fr);
+      gap: var(--space-lg);
+      align-items: end;
+      background: var(--surface-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+
+    .control-readout {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 2px var(--space-sm);
+      border: var(--border-medium);
+    }
+
+    /* Range slider styled cleanly in Bauhaus */
+    input[type="range"].bauhaus-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 16px;
+      background: var(--background);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      margin: var(--space-xs) 0;
+    }
+
+    input[type="range"].bauhaus-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    input[type="range"].bauhaus-range::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      background: var(--primary-container);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    /* Mode preset buttons */
+    .mode-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--background);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn--active,
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn--active:hover,
+    .btn--primary:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Schematic interactive chain canvas */
+    .schematic-board {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--background);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .schematic-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--border-medium);
+      padding-bottom: var(--space-sm);
+    }
+
+    .schematic-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-swatch {
+      width: 16px;
+      height: 10px;
+      border: var(--border-medium);
+      display: inline-block;
+    }
+
+    .legend-swatch--elec { background: var(--tertiary); }
+    .legend-swatch--mech { background: var(--primary-container); }
+    .legend-swatch--loss { background: var(--secondary); }
+
+    /* 4-Stage Chain Row */
+    .chain-flow-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr) 54px minmax(0, 1fr) 54px minmax(0, 1fr);
+      gap: var(--space-xs);
+      align-items: stretch;
+    }
+
+    .stage-node {
+      position: relative;
+      text-align: left;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-md);
+      min-height: 170px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .stage-node:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .stage-node:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .stage-node.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .stage-node-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+
+    .stage-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 2px 6px;
+      letter-spacing: 0.06em;
+    }
+
+    .stage-badge-status {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+
+    .stage-node.is-selected .stage-badge-status {
+      color: var(--on-primary-container);
+    }
+
+    .stage-verb {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .stage-components {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    .stage-node.is-selected .stage-components {
+      color: var(--on-primary-container);
+    }
+
+    .stage-io-mini {
+      border-top: 2px solid var(--outline);
+      padding-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Energy Connector Arrows between nodes */
+    .flow-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding-block: var(--space-sm);
+    }
+
+    .flow-connector svg {
+      width: 48px;
+      height: 40px;
+      overflow: visible;
+    }
+
+    .flow-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: center;
+      line-height: 1.15;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      padding: 2px 4px;
+    }
+
+    /* Animated flow dashes in SVG */
+    @keyframes flowForward {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes flowReverse {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 24; }
+    }
+
+    .energy-stream {
+      stroke-dasharray: 8 4;
+      animation: flowForward var(--flow-speed, 0.9s) linear infinite;
+    }
+
+    .energy-stream.is-reverse {
+      animation: flowReverse var(--flow-speed, 0.9s) linear infinite;
+    }
+
+    .energy-stream.is-paused {
+      animation: none;
+      stroke-dasharray: none;
+    }
+
+    /* Thermal losses strip under the chain */
+    .thermal-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: 2px dashed var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+
+    .thermal-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .thermal-bar {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      background: var(--secondary);
+      border: var(--border-medium);
+    }
+
+    /* Adjacent Detail Inspector (Asymmetric 3:2 grid) */
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .inspector-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .inspector-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-sm);
+    }
+
+    .inspector-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .inspector-title {
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    /* Energy transformation triptych inside inspector */
+    .energy-io-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr) auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      background: var(--background);
+      border: var(--border-medium);
+      padding: var(--space-md);
+    }
+
+    .io-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .io-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .io-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .io-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .io-arrow {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--on-surface);
+    }
+
+    /* Component breakdown list */
+    .component-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .component-box {
+      background: var(--background);
+      border: var(--border-medium);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .component-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    .component-role {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .callout-4e {
+      border-left: 6px solid var(--tertiary);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+    }
+
+    .callout-4e strong {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 2px;
+      color: var(--tertiary);
+    }
+
+    /* Interactive Visual Panel (Right column of Inspector) */
+    .visual-stage-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--background);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .visual-canvas-wrap {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      min-height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-canvas-wrap svg {
+      width: 100%;
+      height: auto;
+      max-height: 250px;
+      display: block;
+    }
+
+    .visual-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--border-medium);
+      padding-top: var(--space-sm);
+    }
+
+    .metric-mini {
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .metric-mini-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .metric-mini-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Section 2: Information Chain + Efficiency Comparison */
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .info-diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-top: var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+    }
+
+    /* Bauhaus table */
+    .bauhaus-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .bauhaus-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: left;
+      background: var(--surface-container-high);
+      padding: var(--space-sm);
+      border-bottom: var(--border-thick);
+    }
+
+    .bauhaus-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .bauhaus-table td.num {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    /* Efficiency comparison chart (flat Bauhaus bars) */
+    .efficiency-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr) 72px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .bar-label {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .bar-track {
+      height: 30px;
+      background: var(--background);
+      border: var(--border-medium);
+      display: flex;
+      overflow: hidden;
+    }
+
+    .bar-fill-useful {
+      height: 100%;
+      background: var(--tertiary);
+      border-right: 2px solid var(--outline);
+    }
+
+    .bar-fill-loss {
+      height: 100%;
+      background: var(--secondary);
+    }
+
+    .bar-pct {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Section 3: Mini-défi Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover {
+      background: var(--primary-container);
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+      font-weight: 700;
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--error-surface);
+      border-color: var(--error);
+    }
+
+    .quiz-feedback {
+      font-size: 0.9rem;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 4px solid var(--outline);
+      background: var(--background);
+      display: none;
+    }
+
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    .quiz-feedback.is-ok {
+      border-left-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .quiz-feedback.is-ko {
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+    }
+
+    .quiz-score-box {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-thick);
+      padding: var(--space-sm) var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG rotation animations for motor & gears */
+    @keyframes spinCw {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCcw {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .spin-fast {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinCw var(--motor-dur, 1.2s) linear infinite;
+    }
+
+    .spin-slow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinCcw var(--wheel-dur, 2.8s) linear infinite;
+    }
+
+    .spin-paused {
+      animation: none !important;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .figure-row,
+      .controls-bar,
+      .inspector-grid,
+      .two-col-asymmetric {
+        grid-template-columns: 1fr;
+      }
+
+      .chain-flow-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+
+      .flow-connector {
+        flex-direction: row;
+        padding-block: 2px;
+      }
+
+      .flow-connector svg {
+        transform: rotate(90deg);
+        width: 36px;
+        height: 36px;
+      }
+
+      .thermal-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .energy-io-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .io-arrow {
+        transform: rotate(90deg);
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+
+      .thermal-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+
+      .bar-pct {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / OUVERTURE -->
+    <header class="hero">
+      <div class="hero-top">
+        <span class="kicker">Technologie · Classe de 4e · SFC</span>
+        <span class="hero-meta">Objet et système technique — Chaîne d’énergie</span>
+      </div>
+
+      <div class="hero-grid">
+        <h1 class="title">
+          La chaîne d’énergie d’une voiture <mark>électrique</mark>
+        </h1>
+        <p class="hero-lede">
+          Pour avancer sans brûler de carburant, une voiture électrique fait circuler et transforme l’énergie à travers quatre fonctions techniques précises : <strong>Alimenter</strong>, <strong>Distribuer</strong>, <strong>Convertir</strong> et <strong>Transmettre</strong>.
+        </p>
+      </div>
+
+      <div class="figure-row" aria-label="Repères clés d’une voiture électrique">
+        <div class="figure-card figure-card--accent">
+          <span class="figure-label">Fonctions techniques</span>
+          <span class="figure-value">4 étapes</span>
+          <span class="figure-caption">De la batterie lithium-ion jusqu’au contact des roues sur la route.</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Tension du pack batterie</span>
+          <span class="figure-value">~400 V</span>
+          <span class="figure-caption">Courant continu stocké sous le plancher d’une citadine type.</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Rendement énergétique</span>
+          <span class="figure-value">~85 %</span>
+          <span class="figure-caption">Part de l’énergie stockée transformée en mouvement utile des roues.</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1 : SCHÉMA INTERACTIF + INSPECTEUR -->
+    <section aria-labelledby="sec-schema-title">
+      <div class="section-open section-open--blue">
+        <div><span class="kicker kicker--blue">01 · Schéma interactif</span></div>
+        <h2 id="sec-schema-title">Clique sur chaque maillon pour explorer les flux d’énergie</h2>
+        <p class="section-sub">
+          Choisis un mode de fonctionnement et règle la pédale d’accélérateur, puis sélectionne l’une des 4 fonctions pour observer les composants associés et les énergies entrantes et sortantes.
+        </p>
+      </div>
+
+      <!-- Barre de commande du simulateur -->
+      <div class="controls-bar" style="margin-top: var(--space-lg);">
+        <div class="control-group">
+          <span class="control-label">Situation de conduite</span>
+          <div class="mode-buttons" role="group" aria-label="Mode de fonctionnement du véhicule">
+            <button type="button" class="btn" id="mode-charge" onclick="setDrivingMode('charge')">En charge (0 km/h)</button>
+            <button type="button" class="btn btn--active" id="mode-drive" onclick="setDrivingMode('drive')">En route (Traction)</button>
+            <button type="button" class="btn" id="mode-regen" onclick="setDrivingMode('regen')">Freinage récupératif</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label-row">
+            <label class="control-label" for="throttle-slider" id="throttle-label">Pédale d’accélérateur (puissance demandée)</label>
+            <span class="control-readout" id="throttle-readout">60 % · ~48 kW</span>
+          </div>
+          <input
+            type="range"
+            id="throttle-slider"
+            class="bauhaus-range"
+            min="0"
+            max="100"
+            step="5"
+            value="60"
+            oninput="updateThrottle(this.value)"
+          >
+        </div>
+      </div>
+
+      <!-- Schéma bloc fonctionnel -->
+      <div class="schematic-board" style="margin-top: var(--space-lg);">
+        <div class="schematic-header">
+          <span class="kicker kicker--yellow" id="schematic-mode-badge">Mode actif : En route — Propulsion</span>
+          <div class="schematic-legend" aria-label="Légende des flux d’énergie">
+            <span class="legend-item"><span class="legend-swatch legend-swatch--elec"></span> Énergie électrique</span>
+            <span class="legend-item"><span class="legend-swatch legend-swatch--mech"></span> Énergie mécanique</span>
+            <span class="legend-item"><span class="legend-swatch legend-swatch--loss"></span> Pertes thermiques (chaleur)</span>
+          </div>
+        </div>
+
+        <div class="chain-flow-grid" role="group" aria-label="Les 4 fonctions de la chaîne d’énergie">
+          <!-- Étape 1 : Alimenter -->
+          <button type="button" class="stage-node is-selected" id="node-alimenter" aria-pressed="true" onclick="selectStage('alimenter')">
+            <div class="stage-node-top">
+              <span class="stage-num">01</span>
+              <span class="stage-badge-status" id="status-alimenter">Actif</span>
+            </div>
+            <div>
+              <div class="stage-verb">Alimenter</div>
+              <div class="stage-components">Batterie / Prise de recharge</div>
+            </div>
+            <div class="stage-io-mini" id="io-mini-alimenter">
+              <span>Chimique / Réseau</span>
+              <span>→ Électrique</span>
+            </div>
+          </button>
+
+          <!-- Flèche 1 -> 2 -->
+          <div class="flow-connector" aria-hidden="true">
+            <svg viewBox="0 0 48 40">
+              <line x1="2" y1="20" x2="36" y2="20" stroke="var(--tertiary)" stroke-width="5" class="energy-stream" id="stream-1-2" />
+              <polygon points="34,11 46,20 34,29" fill="var(--tertiary)" id="arrow-1-2" />
+            </svg>
+            <span class="flow-tag" id="tag-1-2">Élec. CC</span>
+          </div>
+
+          <!-- Étape 2 : Distribuer -->
+          <button type="button" class="stage-node" id="node-distribuer" aria-pressed="false" onclick="selectStage('distribuer')">
+            <div class="stage-node-top">
+              <span class="stage-num">02</span>
+              <span class="stage-badge-status" id="status-distribuer">Inspecter</span>
+            </div>
+            <div>
+              <div class="stage-verb">Distribuer</div>
+              <div class="stage-components">Variateur / Hacheur / Modulateur</div>
+            </div>
+            <div class="stage-io-mini" id="io-mini-distribuer">
+              <span>Électrique fixe</span>
+              <span>→ Modulée</span>
+            </div>
+          </button>
+
+          <!-- Flèche 2 -> 3 -->
+          <div class="flow-connector" aria-hidden="true">
+            <svg viewBox="0 0 48 40">
+              <line x1="2" y1="20" x2="36" y2="20" stroke="var(--tertiary)" stroke-width="5" class="energy-stream" id="stream-2-3" />
+              <polygon points="34,11 46,20 34,29" fill="var(--tertiary)" id="arrow-2-3" />
+            </svg>
+            <span class="flow-tag" id="tag-2-3">Élec. dosée</span>
+          </div>
+
+          <!-- Étape 3 : Convertir -->
+          <button type="button" class="stage-node" id="node-convertir" aria-pressed="false" onclick="selectStage('convertir')">
+            <div class="stage-node-top">
+              <span class="stage-num">03</span>
+              <span class="stage-badge-status" id="status-convertir">Inspecter</span>
+            </div>
+            <div>
+              <div class="stage-verb">Convertir</div>
+              <div class="stage-components">Moteur électrique</div>
+            </div>
+            <div class="stage-io-mini" id="io-mini-convertir">
+              <span>Électrique</span>
+              <span>→ Mécanique</span>
+            </div>
+          </button>
+
+          <!-- Flèche 3 -> 4 -->
+          <div class="flow-connector" aria-hidden="true">
+            <svg viewBox="0 0 48 40">
+              <line x1="2" y1="20" x2="36" y2="20" stroke="var(--primary-container)" stroke-width="5" class="energy-stream" id="stream-3-4" />
+              <polygon points="34,11 46,20 34,29" fill="var(--outline)" stroke="var(--outline)" stroke-width="1" id="arrow-3-4" />
+            </svg>
+            <span class="flow-tag" id="tag-3-4">Rotation</span>
+          </div>
+
+          <!-- Étape 4 : Transmettre -->
+          <button type="button" class="stage-node" id="node-transmettre" aria-pressed="false" onclick="selectStage('transmettre')">
+            <div class="stage-node-top">
+              <span class="stage-num">04</span>
+              <span class="stage-badge-status" id="status-transmettre">Inspecter</span>
+            </div>
+            <div>
+              <div class="stage-verb">Transmettre</div>
+              <div class="stage-components">Engrenages / Réducteur / Roues</div>
+            </div>
+            <div class="stage-io-mini" id="io-mini-transmettre">
+              <span>Rotation rapide</span>
+              <span>→ Déplacement</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Pertes thermiques sous les 4 maillons -->
+        <div class="thermal-strip">
+          <div class="thermal-item">
+            <span class="thermal-bar" aria-hidden="true"></span>
+            <span>Pertes : léger échauffement des cellules de la batterie</span>
+          </div>
+          <div class="thermal-item">
+            <span class="thermal-bar" aria-hidden="true"></span>
+            <span>Pertes : chaleur dans les composants électroniques</span>
+          </div>
+          <div class="thermal-item">
+            <span class="thermal-bar" aria-hidden="true"></span>
+            <span>Pertes : effet Joule dans les bobines du stator</span>
+          </div>
+          <div class="thermal-item">
+            <span class="thermal-bar" aria-hidden="true"></span>
+            <span>Pertes : frottements des engrenages et des pneus</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panneau d'inspection détaillé + Animation interactive (Contiguïté spatiale) -->
+      <div class="inspector-grid" style="margin-top: var(--space-lg);" aria-live="polite">
+        <!-- Colonne gauche : Détails pédagogiques de l'étape sélectionnée -->
+        <article class="inspector-card" id="inspector-panel">
+          <div class="inspector-head">
+            <div class="inspector-title-wrap">
+              <span class="stage-num" id="insp-num">ÉTAPE 01</span>
+              <h3 class="inspector-title" id="insp-title">Alimenter</h3>
+            </div>
+            <span class="kicker kicker--yellow" id="insp-badge">Source et stockage</span>
+          </div>
+
+          <p id="insp-summary"></p>
+
+          <!-- Entrée -> Fonction -> Sortie -->
+          <div class="energy-io-strip">
+            <div class="io-box">
+              <span class="io-tag">Énergie entrante</span>
+              <span class="io-value" id="insp-in-energy"></span>
+              <span class="io-sub" id="insp-in-sub"></span>
+            </div>
+            <span class="io-arrow" aria-hidden="true">→</span>
+            <div class="io-box">
+              <span class="io-tag">Action de la fonction</span>
+              <span class="io-value" id="insp-role-short"></span>
+              <span class="io-sub" id="insp-loss"></span>
+            </div>
+            <span class="io-arrow" aria-hidden="true">→</span>
+            <div class="io-box">
+              <span class="io-tag">Énergie sortante</span>
+              <span class="io-value" id="insp-out-energy"></span>
+              <span class="io-sub" id="insp-out-sub"></span>
+            </div>
+          </div>
+
+          <!-- Composants associés -->
+          <div>
+            <span class="control-label" style="display: block; margin-bottom: var(--space-sm);">Composants associés dans le véhicule</span>
+            <div class="component-list" id="insp-components"></div>
+          </div>
+
+          <div class="callout-4e" id="insp-callout">
+            <strong>À retenir en 4e</strong>
+            <span id="insp-callout-text"></span>
+          </div>
+        </article>
+
+        <!-- Colonne droite : Explication visuelle interactive SVG -->
+        <aside class="visual-stage-card" aria-label="Animation visuelle du composant sélectionné">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+              <span class="control-label">Visualisation dynamique</span>
+              <span class="kicker" id="viz-tag">En direct</span>
+            </div>
+            <h3 id="viz-title" style="font-size: 1.15rem; margin-bottom: var(--space-xs);"></h3>
+            <p id="viz-caption" style="font-size: 0.9rem; color: var(--on-surface-variant);"></p>
+          </div>
+
+          <div class="visual-canvas-wrap" id="viz-svg-container">
+            <!-- SVG généré dynamiquement selon l'étape et le régime moteur -->
+          </div>
+
+          <div class="visual-metrics" id="viz-metrics">
+            <div class="metric-mini">
+              <div class="metric-mini-label" id="metric-1-label">Paramètre 1</div>
+              <div class="metric-mini-val" id="metric-1-val">—</div>
+            </div>
+            <div class="metric-mini">
+              <div class="metric-mini-label" id="metric-2-label">Paramètre 2</div>
+              <div class="metric-mini-val" id="metric-2-val">—</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : CHAÎNE D'INFORMATION & RENDEMENT -->
+    <section aria-labelledby="sec-info-title">
+      <div class="section-open section-open--red">
+        <div><span class="kicker">02 · Pilotage et rendement</span></div>
+        <h2 id="sec-info-title">Comment la chaîne d’information commande la chaîne d’énergie</h2>
+        <p class="section-sub">
+          Une voiture électrique n’avance pas toute seule : lorsque le conducteur appuie sur la pédale, une <strong>chaîne d’information</strong> mesure son action et envoie un ordre précis au modulateur de la chaîne d’énergie.
+        </p>
+      </div>
+
+      <div class="two-col-asymmetric" style="margin-top: var(--space-lg);">
+        <div class="block">
+          <h3 style="font-size: 1.25rem; margin-bottom: var(--space-xs);">Du pied du conducteur au moteur</h3>
+          <p style="font-size: 0.95rem; color: var(--on-surface-variant);">
+            Le capteur de la pédale <strong>acquiert</strong> la position demandée, le calculateur <strong>traite</strong> cette donnée (en vérifiant aussi la sécurité et le niveau de batterie), puis <strong>communique</strong> un signal de commande vers la fonction <em>Distribuer</em>.
+          </p>
+
+          <!-- Schéma SVG reliant Chaîne d'information et Chaîne d'énergie -->
+          <svg class="info-diagram-svg" viewBox="0 0 640 245" role="img" aria-label="Lien entre chaîne d’information (Acquérir, Traiter, Communiquer) et chaîne d’énergie (Distribuer)">
+            <!-- Bande Chaîne d'information -->
+            <rect x="16" y="16" width="608" height="96" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+            <rect x="16" y="16" width="170" height="22" fill="var(--primary)" />
+            <text x="24" y="31" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">CHAÎNE D’INFORMATION</text>
+
+            <!-- Acquérir -->
+            <rect x="30" y="48" width="160" height="52" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+            <text x="110" y="69" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">ACQUÉRIR</text>
+            <text x="110" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Capteur de pédale</text>
+
+            <line x1="190" y1="74" x2="228" y2="74" stroke="var(--outline)" stroke-width="2.5" />
+            <polygon points="226,68 236,74 226,80" fill="var(--outline)" />
+
+            <!-- Traiter -->
+            <rect x="238" y="48" width="164" height="52" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+            <text x="320" y="69" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">TRAITER</text>
+            <text x="320" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Calculateur (microcontrôleur)</text>
+
+            <line x1="402" y1="74" x2="440" y2="74" stroke="var(--outline)" stroke-width="2.5" />
+            <polygon points="438,68 448,74 438,80" fill="var(--outline)" />
+
+            <!-- Communiquer -->
+            <rect x="450" y="48" width="160" height="52" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+            <text x="530" y="69" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">COMMUNIQUER</text>
+            <text x="530" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Bus CAN / Signal électrique</text>
+
+            <!-- Flèche Ordre vers Distribuer -->
+            <path d="M 530 100 L 530 132 L 250 132 L 250 156" fill="none" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="5 3" />
+            <polygon points="243,154 250,166 257,154" fill="var(--tertiary)" />
+            <rect x="330" y="120" width="142" height="22" fill="var(--tertiary)" />
+            <text x="401" y="135" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">ORDRE DE COMMANDE</text>
+
+            <!-- Bande Chaîne d'énergie résumée -->
+            <rect x="16" y="166" width="608" height="64" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5" />
+            <rect x="30" y="178" width="128" height="40" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+            <text x="94" y="203" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">ALIMENTER</text>
+
+            <rect x="180" y="178" width="140" height="40" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" />
+            <text x="250" y="203" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary-container)">DISTRIBUER</text>
+
+            <rect x="342" y="178" width="128" height="40" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+            <text x="406" y="203" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">CONVERTIR</text>
+
+            <rect x="492" y="178" width="118" height="40" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+            <text x="551" y="203" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">TRANSMETTRE</text>
+          </svg>
+        </div>
+
+        <!-- Tableau des formes d'énergie (BO 2024 4e) -->
+        <div class="block block--paper">
+          <h3 style="font-size: 1.25rem; margin-bottom: var(--space-sm);">Les formes d’énergie en jeu</h3>
+          <table class="bauhaus-table">
+            <thead>
+              <tr>
+                <th>Forme d’énergie</th>
+                <th>Où l’observer ?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Chimique</strong></td>
+                <td>Stockée à l’intérieur des cellules de la batterie lithium-ion.</td>
+              </tr>
+              <tr>
+                <td><strong>Électrique</strong></td>
+                <td>Prise secteur, câbles haute tension, sortie du modulateur vers le moteur.</td>
+              </tr>
+              <tr>
+                <td><strong>Mécanique</strong></td>
+                <td>Rotation rapide de l’arbre moteur, engrenages du réducteur et roues.</td>
+              </tr>
+              <tr>
+                <td><strong>Thermique</strong></td>
+                <td>Pertes inévitables par échauffement (effet Joule et frottements).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Comparatif rendement énergétique -->
+      <div class="efficiency-card" style="margin-top: var(--space-lg);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <h3 style="font-size: 1.25rem;">Pourquoi la voiture électrique gaspille-t-elle moins d’énergie ?</h3>
+          <div class="schematic-legend">
+            <span class="legend-item"><span class="legend-swatch legend-swatch--elec"></span> Énergie utile aux roues</span>
+            <span class="legend-item"><span class="legend-swatch legend-swatch--loss"></span> Pertes thermiques (chaleur)</span>
+          </div>
+        </div>
+
+        <div class="bar-row">
+          <span class="bar-label">Voiture électrique</span>
+          <div class="bar-track" aria-label="Voiture électrique : 85 % énergie utile, 15 % pertes">
+            <div class="bar-fill-useful" style="width: 85%;"></div>
+            <div class="bar-fill-loss" style="width: 15%;"></div>
+          </div>
+          <span class="bar-pct">~85 %</span>
+        </div>
+
+        <div class="bar-row">
+          <span class="bar-label">Voiture thermique (essence)</span>
+          <div class="bar-track" aria-label="Voiture thermique : 30 % énergie utile, 70 % pertes">
+            <div class="bar-fill-useful" style="width: 30%;"></div>
+            <div class="bar-fill-loss" style="width: 70%;"></div>
+          </div>
+          <span class="bar-pct">~30 %</span>
+        </div>
+
+        <p style="font-size: 0.9rem; color: var(--on-surface-variant);">
+          Un moteur thermique perd environ 70 % de l’énergie du carburant en chaleur et frottements. Un moteur électrique est beaucoup plus efficace et peut même récupérer une partie de l’énergie au freinage — même si la fabrication de la batterie a un impact environnemental qu’il faut aussi prendre en compte.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : MINI-DÉFI 4E -->
+    <section aria-labelledby="sec-quiz-title">
+      <div class="section-open section-open--yellow">
+        <div><span class="kicker kicker--yellow">03 · Auto-évaluation 4e</span></div>
+        <h2 id="sec-quiz-title">Vérifie ce que tu as compris</h2>
+        <p class="section-sub">
+          Réponds aux 4 questions ci-dessous en t’appuyant sur le schéma interactif. Tes réponses restent enregistrées automatiquement.
+        </p>
+      </div>
+
+      <div class="quiz-grid" style="margin-top: var(--space-lg);" id="quiz-container">
+        <!-- Généré et mis à jour par JavaScript -->
+      </div>
+
+      <div class="quiz-footer" style="margin-top: var(--space-lg);">
+        <div class="quiz-score-box" id="quiz-score">Score : 0 / 4</div>
+        <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">Recommencer le défi</button>
+      </div>
+    </section>
+
+    <!-- PIED DE PAGE / SOURCES -->
+    <footer class="page-footer">
+      <div>
+        <strong>Sources pédagogiques :</strong> Programme de technologie du Cycle 4 (Bulletin officiel n° 9 du 29 février 2024) — Séquence 4e « Structure, fonctionnement, comportement » et fiches d’activité sur les chaînes d’énergie et d’information.
+      </div>
+      <div>
+        Schéma interactif autonome · Niveau 4e
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const STAGES = {
+      alimenter: {
+        num: `ÉTAPE 01`,
+        title: `Alimenter`,
+        badge: `Source et stockage`,
+        summary: `Fournit l’énergie électrique nécessaire à l’ensemble de la voiture. À l’arrêt, la prise de recharge transfère l’électricité du réseau vers la batterie ; en roulant, la batterie libère cette énergie stockée sous forme chimique.`,
+        inEnergy: `Énergie chimique (ou électrique réseau)`,
+        inSub: `Stockée dans les cellules lithium-ion`,
+        roleShort: `Stocker et délivrer un courant continu`,
+        loss: `Pertes : léger échauffement interne`,
+        outEnergy: `Énergie électrique`,
+        outSub: `Courant continu haute tension (~400 V)`,
+        components: [
+          {
+            name: `Prise et chargeur embarqué`,
+            role: `Relie le véhicule à une borne ou prise secteur pour recharger la batterie en convertissant le courant alternatif du réseau en courant continu.`
+          },
+          {
+            name: `Batterie haute tension (Lithium-ion)`,
+            role: `Située sous le plancher pour abaisser le centre de gravité, elle stocke l’énergie sous forme chimique et la restitue sous forme électrique.`
+          }
+        ],
+        callout: `Dans une chaîne d’énergie, la fonction « Alimenter » correspond toujours au réservoir d’énergie du système (batterie, pile, prise secteur ou force musculaire sur un vélo).`,
+        vizTitle: `Flux de charge et décharge de la batterie`,
+        vizCaption: `Observe le sens du courant entre la prise de recharge, le pack batterie et la suite de la chaîne.`,
+        metric1Label: `Tension du pack`,
+        metric2Label: `Flux d’énergie`
+      },
+      distribuer: {
+        num: `ÉTAPE 02`,
+        title: `Distribuer`,
+        badge: `Dosage de puissance`,
+        summary: `Reçoit l’énergie électrique constante de la batterie et la module exactement selon l’ordre du conducteur. Sans ce composant, le moteur tournerait soit à fond, soit pas du tout !`,
+        inEnergy: `Énergie électrique continue`,
+        inSub: `Tension fixe venant de la batterie`,
+        roleShort: `Moduler et orienter le courant`,
+        loss: `Pertes : chaleur dans l’électronique`,
+        outEnergy: `Énergie électrique modulée`,
+        outSub: `Courant dosé (et transformé en triphasé)`,
+        components: [
+          {
+            name: `Variateur / Hacheur / Modulateur`,
+            role: `Découpe très rapidement le courant (des milliers de fois par seconde) pour ajuster la puissance moyenne envoyée au moteur selon la pédale d’accélérateur.`
+          },
+          {
+            name: `Relais et contacteurs de puissance`,
+            role: `Interrupteurs pilotés électriquement qui connectent ou isolent la batterie haute tension pour garantir la sécurité du véhicule.`
+          }
+        ],
+        callout: `C’est sur la fonction « Distribuer » que la chaîne d’information agit directement : le calculateur envoie l’ordre d’ouvrir plus ou moins le passage de l’électricité.`,
+        vizTitle: `Signal électrique modulé par le hacheur`,
+        vizCaption: `Déplace le curseur d’accélération : plus tu accélères, plus les impulsions électriques deviennent larges pour fournir davantage de puissance.`,
+        metric1Label: `Rapport cyclique`,
+        metric2Label: `Puissance transmise`
+      },
+      convertir: {
+        num: `ÉTAPE 03`,
+        title: `Convertir`,
+        badge: `Transformation d’énergie`,
+        summary: `Transforme l’énergie électrique dosée par le modulateur en énergie mécanique de rotation. Lors du freinage récupératif, il réalise l’opération inverse en agissant comme une génératrice.`,
+        inEnergy: `Énergie électrique modulée`,
+        inSub: `Alimente les bobines du stator`,
+        roleShort: `Créer un couple moteur magnétique`,
+        loss: `Pertes : effet Joule (chaleur)`,
+        outEnergy: `Énergie mécanique`,
+        outSub: `Rotation rapide de l’arbre moteur`,
+        components: [
+          {
+            name: `Stator (partie fixe bobinée)`,
+            role: `Des bobines de cuivre parcourues par le courant créent un champ magnétique tournant.`
+          },
+          {
+            name: `Rotor (partie tournante)`,
+            role: `Entraîné par les forces magnétiques du stator, il met en rotation l’arbre mécanique du moteur jusqu’à plus de 10 000 tr/min.`
+          }
+        ],
+        callout: `Un moteur électrique transforme une énergie électrique en énergie mécanique, contrairement à un moteur thermique qui brûle du carburant.`,
+        vizTitle: `Coupe animée du moteur électrique`,
+        vizCaption: `Les bobines fixes du stator créent un champ magnétique qui fait tourner le rotor central proportionnellement à l’accélération.`,
+        metric1Label: `Régime rotor`,
+        metric2Label: `Mode machine`
+      },
+      transmettre: {
+        num: `ÉTAPE 04`,
+        title: `Transmettre`,
+        badge: `Adaptation et mouvement`,
+        summary: `Achemine la rotation très rapide du moteur jusqu’aux roues tout en l’adaptant : comme le moteur tourne beaucoup trop vite pour les roues, un réducteur à engrenages diminue la vitesse et multiplie la force (le couple).`,
+        inEnergy: `Énergie mécanique rapide`,
+        inSub: `Rotation de l’arbre du moteur`,
+        roleShort: `Réduire la vitesse et entraîner les roues`,
+        loss: `Pertes : frottements mécaniques`,
+        outEnergy: `Énergie mécanique utile`,
+        outSub: `Déplacement du véhicule sur la route`,
+        components: [
+          {
+            name: `Engrenages / Réducteur`,
+            role: `Un petit pignon entraîné par le moteur fait tourner une grande roue dentée : la vitesse est divisée (environ par 8 à 10) et le couple est multiplié.`
+          },
+          {
+            name: `Cardans et Roues`,
+            role: `Transmettent le mouvement de rotation jusqu’aux pneus, dont l’adhérence sur le bitume propulse la voiture vers l’avant.`
+          }
+        ],
+        callout: `Grâce à la grande plage de vitesse du moteur électrique, un simple réducteur à un seul rapport remplace la boîte de vitesses complexe d’une voiture à essence.`,
+        vizTitle: `Réducteur à engrenages et roue motrice`,
+        vizCaption: `Compare la vitesse du petit pignon (côté moteur, rapide) et celle de la grande roue dentée reliée à la roue (plus lente, plus de force).`,
+        metric1Label: `Vitesse estimée`,
+        metric2Label: `Rapport réducteur`
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        question: `Quelle fonction technique joue le rôle de « robinet intelligent » qui dose l’électricité envoyée au moteur selon la pédale d’accélérateur ?`,
+        options: [
+          `Alimenter (Batterie / Prise)`,
+          `Distribuer (Variateur / Hacheur / Modulateur)`,
+          `Transmettre (Engrenages / Réducteur)`
+        ],
+        correctIndex: 1,
+        explainOk: `Exact ! Le variateur/modulateur adapte l’énergie électrique reçue de la batterie avant de l’envoyer au moteur.`,
+        explainKo: `Pas tout à fait : c’est la fonction Distribuer (variateur / hacheur / modulateur) qui dose la puissance électrique selon l’ordre du conducteur.`
+      },
+      {
+        id: `q2`,
+        question: `Lorsqu’une voiture roule, quelles sont les formes d’énergie à l’entrée et à la sortie du moteur électrique (fonction Convertir) ?`,
+        options: [
+          `Entrée : Énergie chimique → Sortie : Énergie électrique`,
+          `Entrée : Énergie électrique → Sortie : Énergie mécanique (+ pertes thermiques)`,
+          `Entrée : Énergie mécanique → Sortie : Énergie thermique uniquement`
+        ],
+        correctIndex: 1,
+        explainOk: `Bravo ! Le moteur convertit l’énergie électrique en énergie mécanique de rotation, avec une petite perte en chaleur.`,
+        explainKo: `Attention : le moteur électrique reçoit de l’énergie électrique et fournit de l’énergie mécanique de rotation (avec un peu de chaleur perdue).`
+      },
+      {
+        id: `q3`,
+        question: `Pourquoi place-t-on un réducteur à engrenages entre le moteur électrique et les roues ?`,
+        options: [
+          `Pour diminuer la vitesse de rotation trop élevée du moteur et augmenter la force (le couple) aux roues`,
+          `Pour transformer l’énergie mécanique en énergie électrique`,
+          `Pour stocker l’électricité pendant la nuit`
+        ],
+        correctIndex: 0,
+        explainOk: `Tout juste ! Le réducteur adapte la rotation rapide du moteur (~10 000 tr/min) à la rotation plus lente et puissante des roues.`,
+        explainKo: `Rappelle-toi : le moteur tourne très vite ! Le réducteur à engrenages divise sa vitesse pour donner plus de force (couple) aux roues.`
+      },
+      {
+        id: `q4`,
+        question: `Que se passe-t-il pendant le freinage récupératif dans la chaîne d’énergie ?`,
+        options: [
+          `La batterie se vide plus vite pour arrêter les roues`,
+          `Le flux s’inverse : le moteur agit en génératrice et transforme le mouvement des roues en électricité pour recharger la batterie`,
+          `Les engrenages se déconnectent complètement`
+        ],
+        correctIndex: 1,
+        explainOk: `Parfait ! L’énergie mécanique des roues fait tourner le moteur en génératrice, ce qui recharge la batterie.`,
+        explainKo: `Lors du freinage récupératif, la chaîne fonctionne à l’envers : l’énergie mécanique des roues est convertie en électricité vers la batterie.`
+      }
+    ];
+
+    let appState = {
+      selectedStage: `alimenter`,
+      drivingMode: `drive`, // 'charge' | 'drive' | 'regen'
+      throttle: 60,
+      quizAnswers: {}
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function selectStage(stageKey) {
+      if (!STAGES[stageKey]) return;
+      appState.selectedStage = stageKey;
+      renderAll();
+      persistState();
+    }
+
+    function setDrivingMode(mode) {
+      if (mode !== `charge` && mode !== `drive` && mode !== `regen`) return;
+      appState.drivingMode = mode;
+      if (mode === `charge`) {
+        appState.throttle = 0;
+        const slider = document.getElementById(`throttle-slider`);
+        if (slider) slider.value = 0;
+      } else if (appState.throttle === 0) {
+        appState.throttle = 50;
+        const slider = document.getElementById(`throttle-slider`);
+        if (slider) slider.value = 50;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function updateThrottle(val) {
+      const num = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      appState.throttle = num;
+      if (num === 0 && appState.drivingMode === `drive`) {
+        // Keep drive mode at 0% (vehicle stopped ready)
+      } else if (num > 0 && appState.drivingMode === `charge`) {
+        appState.drivingMode = `drive`;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer la remise à zéro`;
+        btn.classList.add(`btn--primary`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Recommencer le défi`;
+      btn.classList.remove(`btn--primary`);
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function renderChainVisuals() {
+      const mode = appState.drivingMode;
+      const throttle = appState.throttle;
+      const powerKw = mode === `charge` ? 11 : mode === `regen` ? Math.round(15 + throttle * 0.35) : Math.round(throttle * 0.8);
+
+      // Mode buttons
+      const btnCharge = document.getElementById(`mode-charge`);
+      const btnDrive = document.getElementById(`mode-drive`);
+      const btnRegen = document.getElementById(`mode-regen`);
+      if (btnCharge) btnCharge.classList.toggle(`btn--active`, mode === `charge`);
+      if (btnDrive) btnDrive.classList.toggle(`btn--active`, mode === `drive`);
+      if (btnRegen) btnRegen.classList.toggle(`btn--active`, mode === `regen`);
+
+      // Slider label & readout
+      const sliderLabel = document.getElementById(`throttle-label`);
+      const sliderReadout = document.getElementById(`throttle-readout`);
+      const modeBadge = document.getElementById(`schematic-mode-badge`);
+
+      if (sliderLabel) {
+        if (mode === `charge`) sliderLabel.textContent = `Puissance de recharge (borne AC/DC)`;
+        else if (mode === `regen`) sliderLabel.textContent = `Intensité du freinage récupératif`;
+        else sliderLabel.textContent = `Pédale d’accélérateur (puissance demandée)`;
+      }
+
+      if (sliderReadout) {
+        if (mode === `charge`) sliderReadout.textContent = `En charge · ~11 kW`;
+        else if (mode === `regen`) sliderReadout.textContent = `${throttle} % · -${powerKw} kW récupérés`;
+        else sliderReadout.textContent = `${throttle} % · ~${powerKw} kW`;
+      }
+
+      if (modeBadge) {
+        if (mode === `charge`) modeBadge.textContent = `Mode actif : Recharge sur prise (0 km/h)`;
+        else if (mode === `regen`) modeBadge.textContent = `Mode actif : Freinage récupératif (flux inversé)`;
+        else modeBadge.textContent = throttle === 0 ? `Mode actif : À l’arrêt (contact mis)` : `Mode actif : En route — Propulsion`;
+      }
+
+      // Stage selection highlight
+      const keys = [`alimenter`, `distribuer`, `convertir`, `transmettre`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const node = document.getElementById(`node-${k}`);
+        const status = document.getElementById(`status-${k}`);
+        const isSel = appState.selectedStage === k;
+        if (node) {
+          node.classList.toggle(`is-selected`, isSel);
+          node.setAttribute(`aria-pressed`, isSel ? `true` : `false`);
+        }
+        if (status) {
+          if (mode === `charge` && k !== `alimenter`) {
+            status.textContent = isSel ? `Sélectionné (repos)` : `En veille`;
+          } else {
+            status.textContent = isSel ? `Sélectionné` : `Cliquer`;
+          }
+        }
+      }
+
+      // Energy flow arrows speed & direction
+      const flowDur = mode === `charge` ? `1.1s` : throttle > 0 ? `${Math.max(0.28, 1.5 - throttle * 0.012).toFixed(2)}s` : `0s`;
+      const streams = [`stream-1-2`, `stream-2-3`, `stream-3-4`];
+      const arrows = [`arrow-1-2`, `arrow-2-3`, `arrow-3-4`];
+      const arrowPtsForward = [`34,11 46,20 34,29`, `34,11 46,20 34,29`, `34,11 46,20 34,29`];
+      const arrowPtsReverse = [`14,11 2,20 14,29`, `14,11 2,20 14,29`, `14,11 2,20 14,29`];
+
+      for (let j = 0; j < streams.length; j++) {
+        const line = document.getElementById(streams[j]);
+        const poly = document.getElementById(arrows[j]);
+        if (!line || !poly) continue;
+
+        line.style.setProperty(`--flow-speed`, flowDur);
+        const paused = mode === `charge` || (mode === `drive` && throttle === 0);
+        line.classList.toggle(`is-paused`, paused);
+        line.classList.toggle(`is-reverse`, mode === `regen`);
+        line.style.opacity = paused ? `0.25` : `1`;
+        poly.style.opacity = paused ? `0.25` : `1`;
+        poly.setAttribute(`points`, mode === `regen` ? arrowPtsReverse[j] : arrowPtsForward[j]);
+      }
+
+      const tag12 = document.getElementById(`tag-1-2`);
+      const tag23 = document.getElementById(`tag-2-3`);
+      const tag34 = document.getElementById(`tag-3-4`);
+      if (tag12) tag12.textContent = mode === `regen` ? `← Recharge` : `Élec. CC`;
+      if (tag23) tag23.textContent = mode === `regen` ? `← Élec. rég.` : `Élec. dosée`;
+      if (tag34) tag34.textContent = mode === `regen` ? `← Inertie` : `Rotation`;
+
+      // Update mini I/O labels on each of the 4 nodes according to driving mode
+      const ioMap = {
+        charge: {
+          alimenter: [`Élec. réseau`, `→ Chimique`],
+          distribuer: [`En veille`, `(0 km/h)`],
+          convertir: [`À l’arrêt`, `(0 tr/min)`],
+          transmettre: [`À l’arrêt`, `(0 km/h)`]
+        },
+        drive: {
+          alimenter: [`Chimique`, `→ Électrique`],
+          distribuer: [`Élec. fixe`, `→ Modulée`],
+          convertir: [`Électrique`, `→ Mécanique`],
+          transmettre: [`Rotation rapide`, `→ Déplacement`]
+        },
+        regen: {
+          alimenter: [`Électrique`, `→ Chimique (Stock.)`],
+          distribuer: [`Élec. récup.`, `→ Vers batterie`],
+          convertir: [`Mécanique`, `→ Élec. (Gén.)`],
+          transmettre: [`Inertie roues`, `→ Arbre moteur`]
+        }
+      };
+      const currentIo = ioMap[mode];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const ioEl = document.getElementById(`io-mini-${k}`);
+        if (ioEl && currentIo[k]) {
+          ioEl.innerHTML = `<span>${currentIo[k][0]}</span><span>${currentIo[k][1]}</span>`;
+        }
+      }
+    }
+
+    function renderInspector() {
+      const key = appState.selectedStage;
+      const stage = STAGES[key];
+      if (!stage) return;
+
+      const mode = appState.drivingMode;
+      let inEnergy = stage.inEnergy;
+      let inSub = stage.inSub;
+      let roleShort = stage.roleShort;
+      let outEnergy = stage.outEnergy;
+      let outSub = stage.outSub;
+
+      if (mode === `charge` && key === `alimenter`) {
+        inEnergy = `Énergie électrique (réseau)`;
+        inSub = `Prise ou borne de recharge (230 V / 400 V)`;
+        roleShort = `Convertir en courant continu et stocker`;
+        outEnergy = `Énergie chimique stockée`;
+        outSub = `Accumulée dans les cellules lithium-ion`;
+      } else if (mode === `regen`) {
+        if (key === `alimenter`) {
+          inEnergy = `Énergie électrique récupérée`;
+          inSub = `Renvoyée par le modulateur au freinage`;
+          roleShort = `Recharger les cellules lithium-ion`;
+          outEnergy = `Énergie chimique stockée`;
+          outSub = `Autonomie regagnée dans la batterie`;
+        } else if (key === `distribuer`) {
+          inEnergy = `Énergie électrique (génératrice)`;
+          inSub = `Courant produit par le moteur freiné`;
+          roleShort = `Redresser et réguler le courant de charge`;
+          outEnergy = `Énergie électrique continue`;
+          outSub = `Adaptée à la tension de la batterie (~400 V)`;
+        } else if (key === `convertir`) {
+          inEnergy = `Énergie mécanique (inertie)`;
+          inSub = `Rotation entraînée par les roues`;
+          roleShort = `Agir en génératrice (frein moteur)`;
+          outEnergy = `Énergie électrique`;
+          outSub = `Renvoyée vers la batterie via le modulateur`;
+        } else if (key === `transmettre`) {
+          inEnergy = `Énergie mécanique (roues)`;
+          inSub = `Mouvement cinétique du véhicule qui ralentit`;
+          roleShort = `Entraîner le moteur via le réducteur`;
+          outEnergy = `Énergie mécanique rapide`;
+          outSub = `Rotation transmise au rotor de la génératrice`;
+        }
+      }
+
+      const setText = function(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText(`insp-num`, stage.num);
+      setText(`insp-title`, stage.title);
+      setText(`insp-badge`, stage.badge);
+      setText(`insp-summary`, stage.summary);
+      setText(`insp-in-energy`, inEnergy);
+      setText(`insp-in-sub`, inSub);
+      setText(`insp-role-short`, roleShort);
+      setText(`insp-loss`, stage.loss);
+      setText(`insp-out-energy`, outEnergy);
+      setText(`insp-out-sub`, outSub);
+      setText(`insp-callout-text`, stage.callout);
+      setText(`viz-title`, stage.vizTitle);
+      setText(`viz-caption`, stage.vizCaption);
+      setText(`metric-1-label`, stage.metric1Label);
+      setText(`metric-2-label`, stage.metric2Label);
+
+      // Components list
+      const compWrap = document.getElementById(`insp-components`);
+      if (compWrap) {
+        let html = ``;
+        for (let i = 0; i < stage.components.length; i++) {
+          const c = stage.components[i];
+          html += `<div class="component-box">
+            <div class="component-name">${c.name}</div>
+            <div class="component-role">${c.role}</div>
+          </div>`;
+        }
+        compWrap.innerHTML = html;
+      }
+
+      renderStageSvgAndMetrics();
+    }
+
+    function renderStageSvgAndMetrics() {
+      const container = document.getElementById(`viz-svg-container`);
+      const m1 = document.getElementById(`metric-1-val`);
+      const m2 = document.getElementById(`metric-2-val`);
+      const vizTag = document.getElementById(`viz-tag`);
+      if (!container) return;
+
+      const stage = appState.selectedStage;
+      const mode = appState.drivingMode;
+      const throttle = appState.throttle;
+      const flowSpeed = mode === `charge` ? `1s` : `${Math.max(0.28, 1.4 - throttle * 0.011).toFixed(2)}s`;
+
+      if (vizTag) {
+        vizTag.textContent = mode === `charge` ? `Charge` : mode === `regen` ? `Récupération` : throttle === 0 ? `Arrêt` : `Traction`;
+      }
+
+      if (stage === `alimenter`) {
+        if (m1) m1.textContent = `400 V CC`;
+        if (m2) m2.textContent = mode === `charge` ? `+11 kW (Prise → Batt.)` : mode === `regen` ? `+${Math.round(15 + throttle * 0.35)} kW (Récup.)` : throttle === 0 ? `0 kW (Veille)` : `-${Math.round(throttle * 0.8)} kW (Décharge)`;
+
+        const plugActive = mode === `charge`;
+        const isRegen = mode === `regen`;
+        const fillCells = plugActive ? 5 : isRegen ? 4 : Math.max(1, Math.round(5 - throttle / 30));
+
+        container.innerHTML = `
+          <svg viewBox="0 0 360 210" role="img" aria-label="Schéma interactif prise de recharge et pack batterie">
+            <!-- Prise / Borne -->
+            <rect x="18" y="55" width="76" height="96" fill="${plugActive ? `var(--primary-container)` : `var(--background)`}" stroke="var(--outline)" stroke-width="3" />
+            <text x="56" y="80" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">PRISE</text>
+            <circle cx="44" cy="105" r="5" fill="var(--on-surface)" />
+            <circle cx="68" cy="105" r="5" fill="var(--on-surface)" />
+            <text x="56" y="135" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">${plugActive ? `230/400 V` : `Débranchée`}</text>
+
+            <!-- Câble prise -> batterie -->
+            <line x1="94" y1="103" x2="142" y2="103" stroke="var(--tertiary)" stroke-width="5" class="energy-stream ${plugActive ? `` : `is-paused`}" style="--flow-speed: 0.8s; opacity: ${plugActive ? `1` : `0.25`};" />
+            <polygon points="136,95 148,103 136,111" fill="var(--tertiary)" style="opacity: ${plugActive ? `1` : `0.25`};" />
+
+            <!-- Pack Batterie -->
+            <rect x="150" y="38" width="144" height="130" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+            <rect x="294" y="82" width="10" height="42" fill="var(--outline)" />
+            <text x="222" y="60" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">BATTERIE LI-ION</text>
+
+            <!-- 5 cellules -->
+            ${[0,1,2,3,4].map(function(idx) {
+              const x = 164 + idx * 24;
+              const filled = idx < fillCells;
+              return `<rect x="${x}" y="74" width="18" height="68" fill="${filled ? `var(--tertiary)` : `var(--surface-container)`}" stroke="var(--outline)" stroke-width="2" />`;
+            }).join(``)}
+
+            <text x="222" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--on-surface-variant)">Énergie chimique ↔ électrique</text>
+
+            <!-- Sortie vers Distribuer -->
+            <line x1="306" y1="103" x2="350" y2="103" stroke="var(--tertiary)" stroke-width="5" class="energy-stream ${mode !== `charge` && throttle > 0 ? (isRegen ? `is-reverse` : ``) : `is-paused`}" style="--flow-speed: ${flowSpeed}; opacity: ${mode !== `charge` && throttle > 0 ? `1` : `0.25`};" />
+          </svg>
+        `;
+      } else if (stage === `distribuer`) {
+        const duty = mode === `charge` ? 0 : throttle;
+        const pKw = mode === `charge` ? 0 : mode === `regen` ? Math.round(15 + throttle * 0.35) : Math.round(throttle * 0.8);
+        if (m1) m1.textContent = `${duty} % ouvert`;
+        if (m2) m2.textContent = `${pKw} kW`;
+
+        // Draw 4 PWM square pulses whose width matches duty %
+        const period = 56;
+        const pulseW = Math.max(4, Math.round((period - 8) * (duty / 100)));
+        let wavePath = `M 40 155`;
+        for (let p = 0; p < 4; p++) {
+          const startX = 40 + p * period;
+          if (duty === 0) {
+            wavePath += ` L ${startX + period} 155`;
+          } else if (duty === 100) {
+            wavePath += ` L ${startX} 95 L ${startX + period} 95`;
+          } else {
+            wavePath += ` L ${startX} 95 L ${startX + pulseW} 95 L ${startX + pulseW} 155 L ${startX + period} 155`;
+          }
+        }
+
+        container.innerHTML = `
+          <svg viewBox="0 0 360 210" role="img" aria-label="Signal électrique haché par le modulateur selon l’accélération">
+            <!-- Boîtier Hacheur / Modulateur -->
+            <rect x="20" y="20" width="320" height="170" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+            <rect x="20" y="20" width="320" height="30" fill="var(--primary)" />
+            <text x="32" y="40" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary)">MODULATEUR / HACHEUR (SIGNAL PWM)</text>
+
+            <!-- Ligne de base et niveau max -->
+            <line x1="36" y1="95" x2="320" y2="95" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <line x1="36" y1="155" x2="320" y2="155" stroke="var(--outline)" stroke-width="2" />
+            <text x="322" y="99" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface-variant)">400V</text>
+            <text x="322" y="159" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface-variant)">0V</text>
+
+            <!-- Remplissage jaune sous les créneaux -->
+            ${duty > 0 ? [0,1,2,3].map(function(p) {
+              const sx = 40 + p * period;
+              const w = duty === 100 ? period : pulseW;
+              return `<rect x="${sx}" y="95" width="${w}" height="60" fill="var(--primary-container)" />`;
+            }).join(``) : ``}
+
+            <!-- Courbe du signal -->
+            <path d="${wavePath}" fill="none" stroke="var(--tertiary)" stroke-width="4" stroke-linejoin="miter" />
+
+            <text x="180" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">
+              ${duty === 0 ? `Interrupteur ouvert : aucun courant vers le moteur` : `Impulsions actives à ${duty} % du temps`}
+            </text>
+          </svg>
+        `;
+      } else if (stage === `convertir`) {
+        const rpm = mode === `charge` ? 0 : Math.round(throttle * 110);
+        const motorDur = rpm === 0 ? `0s` : `${Math.max(0.22, 2.2 - throttle * 0.019).toFixed(2)}s`;
+        if (m1) m1.textContent = `${rpm.toLocaleString(`fr-FR`)} tr/min`;
+        if (m2) m2.textContent = mode === `regen` ? `Génératrice` : rpm > 0 ? `Moteur` : `À l’arrêt`;
+
+        const isSpinning = mode !== `charge` && throttle > 0;
+        const spinClass = isSpinning ? `spin-fast` : `spin-paused`;
+
+        container.innerHTML = `
+          <svg viewBox="0 0 360 210" role="img" aria-label="Coupe du moteur électrique : stator bobiné et rotor tournant">
+            <!-- Stator extérieur -->
+            <circle cx="180" cy="105" r="84" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" />
+            <circle cx="180" cy="105" r="64" fill="var(--background)" stroke="var(--outline)" stroke-width="2.5" />
+
+            <!-- 4 Bobines du stator -->
+            <rect x="164" y="24" width="32" height="18" fill="${isSpinning ? `var(--tertiary)` : `var(--surface-container-high)`}" stroke="var(--outline)" stroke-width="2" />
+            <rect x="164" y="168" width="32" height="18" fill="${isSpinning ? `var(--tertiary)` : `var(--surface-container-high)`}" stroke="var(--outline)" stroke-width="2" />
+            <rect x="99" y="89" width="18" height="32" fill="${isSpinning ? `var(--secondary)` : `var(--surface-container-high)`}" stroke="var(--outline)" stroke-width="2" />
+            <rect x="243" y="89" width="18" height="32" fill="${isSpinning ? `var(--secondary)` : `var(--surface-container-high)`}" stroke="var(--outline)" stroke-width="2" />
+
+            <!-- Rotor tournant -->
+            <g class="${spinClass}" style="--motor-dur: ${motorDur};">
+              <circle cx="180" cy="105" r="42" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+              <line x1="180" y1="63" x2="180" y2="147" stroke="var(--outline)" stroke-width="3" />
+              <line x1="138" y1="105" x2="222" y2="105" stroke="var(--outline)" stroke-width="3" />
+              <circle cx="180" cy="105" r="11" fill="var(--primary)" />
+            </g>
+
+            <!-- Étiquettes -->
+            <rect x="12" y="14" width="90" height="24" fill="var(--primary)" />
+            <text x="57" y="30" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary)">STATOR FIXE</text>
+
+            <rect x="256" y="170" width="92" height="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+            <text x="302" y="186" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary-container)">ROTOR MOBILE</text>
+          </svg>
+        `;
+      } else {
+        // Transmettre
+        const speedKmh = mode === `charge` ? 0 : Math.round(throttle * 1.3);
+        const isSpinning = mode !== `charge` && throttle > 0;
+        const pinionDur = isSpinning ? `${Math.max(0.25, 2.0 - throttle * 0.017).toFixed(2)}s` : `0s`;
+        const wheelDur = isSpinning ? `${Math.max(0.8, 5.5 - throttle * 0.045).toFixed(2)}s` : `0s`;
+
+        if (m1) m1.textContent = `${speedKmh} km/h`;
+        if (m2) m2.textContent = `1 : 9 (Couple × 9)`;
+
+        container.innerHTML = `
+          <svg viewBox="0 0 360 210" role="img" aria-label="Réducteur à engrenages : petit pignon moteur entraînant une grande roue dentée reliée à la roue">
+            <!-- Petit pignon (côté moteur, rapide) -->
+            <g class="${isSpinning ? `spin-fast` : `spin-paused`}" style="--motor-dur: ${pinionDur};">
+              <circle cx="95" cy="105" r="28" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" stroke-dasharray="9 5" />
+              <circle cx="95" cy="105" r="18" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" />
+              <line x1="77" y1="105" x2="113" y2="105" stroke="var(--outline)" stroke-width="3" />
+              <circle cx="95" cy="105" r="6" fill="var(--primary)" />
+            </g>
+
+            <!-- Grande roue dentée du réducteur (lente, fort couple) -->
+            <g class="${isSpinning ? `spin-slow` : `spin-paused`}" style="--wheel-dur: ${wheelDur};">
+              <circle cx="174" cy="105" r="52" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" stroke-dasharray="12 6" />
+              <circle cx="174" cy="105" r="40" fill="var(--background)" stroke="var(--outline)" stroke-width="2.5" />
+              <line x1="134" y1="105" x2="214" y2="105" stroke="var(--outline)" stroke-width="3" />
+              <line x1="174" y1="65" x2="174" y2="145" stroke="var(--outline)" stroke-width="3" />
+              <circle cx="174" cy="105" r="9" fill="var(--primary)" />
+            </g>
+
+            <!-- Arbre / Cardan vers la roue -->
+            <line x1="174" y1="105" x2="282" y2="105" stroke="var(--outline)" stroke-width="6" />
+
+            <!-- Roue sur la route -->
+            <g class="${isSpinning ? `spin-slow` : `spin-paused`}" style="--wheel-dur: ${wheelDur};">
+              <circle cx="282" cy="105" r="50" fill="var(--primary)" stroke="var(--outline)" stroke-width="3" />
+              <circle cx="282" cy="105" r="28" fill="var(--background)" stroke="var(--outline)" stroke-width="2.5" />
+              <line x1="254" y1="105" x2="310" y2="105" stroke="var(--outline)" stroke-width="3" />
+              <line x1="282" y1="77" x2="282" y2="133" stroke="var(--outline)" stroke-width="3" />
+            </g>
+
+            <!-- Route -->
+            <line x1="210" y1="160" x2="350" y2="160" stroke="var(--outline)" stroke-width="4" />
+
+            <!-- Légendes -->
+            <text x="95" y="156" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">PIGNON RAPIDE</text>
+            <text x="174" y="178" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">RÉDUCTEUR</text>
+            <text x="282" y="182" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">ROUE MOTRICE</text>
+          </svg>
+        `;
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const scoreEl = document.getElementById(`quiz-score`);
+      if (!container) return;
+
+      let score = 0;
+      let answeredCount = 0;
+      let html = ``;
+
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        const q = QUIZ_DATA[i];
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === `number`;
+        const isCorrect = hasAnswered && chosen === q.correctIndex;
+        if (hasAnswered) answeredCount++;
+        if (isCorrect) score++;
+
+        let optsHtml = ``;
+        for (let j = 0; j < q.options.length; j++) {
+          let cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (j === q.correctIndex) cls += ` is-correct`;
+            else if (j === chosen) cls += ` is-wrong`;
+          }
+          optsHtml += `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${j})">${q.options[j]}</button>`;
+        }
+
+        const fbClass = hasAnswered ? (isCorrect ? `quiz-feedback is-visible is-ok` : `quiz-feedback is-visible is-ko`) : `quiz-feedback`;
+        const fbText = hasAnswered ? (isCorrect ? q.explainOk : q.explainKo) : ``;
+
+        html += `
+          <article class="quiz-card">
+            <div class="quiz-q-head">
+              <span class="stage-num">QUESTION 0${i + 1}</span>
+              ${hasAnswered ? `<span class="kicker ${isCorrect ? `kicker--yellow` : ``}">${isCorrect ? `Validé` : `À revoir`}</span>` : ``}
+            </div>
+            <div class="quiz-question">${q.question}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="${fbClass}">${fbText}</div>
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+      if (scoreEl) {
+        scoreEl.textContent = `Score : ${score} / ${QUIZ_DATA.length} (${answeredCount} répondue${answeredCount > 1 ? `s` : ``})`;
+      }
+      const resetBtn = document.getElementById(`quiz-reset-btn`);
+      if (resetBtn && resetBtn.dataset.armed === `true`) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `Recommencer le défi`;
+        resetBtn.classList.remove(`btn--primary`);
+      }
+    }
+
+    function renderAll() {
+      renderChainVisuals();
+      renderInspector();
+      renderQuiz();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.selectedStage && STAGES[saved.selectedStage]) appState.selectedStage = saved.selectedStage;
+            if (saved.drivingMode) appState.drivingMode = saved.drivingMode;
+            if (typeof saved.throttle === `number`) appState.throttle = saved.throttle;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (e) {
+          // Continue with default state
+        }
+      }
+
+      const slider = document.getElementById(`throttle-slider`);
+      if (slider) slider.value = appState.throttle;
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

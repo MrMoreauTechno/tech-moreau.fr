@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Simulateur de routage — 3ème</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#f5f5f7;color:#1d1d1f}
+header{background:#1d1d1f;color:#fff;padding:22px 40px}header small{color:#0a84ff;font-weight:700;letter-spacing:.08em}h1{margin:4px 0 0}
+main{max-width:1180px;margin:0 auto;padding:20px}.mission{background:#fff;border-radius:18px;padding:18px 26px;margin-bottom:16px;line-height:1.5}
+.steps{display:flex;gap:8px;margin-bottom:14px}.steps span{background:#e8e8ed;border-radius:980px;padding:6px 14px;font-size:14px}.steps span.on{background:#0071e3;color:#fff}.steps span.done{background:#34c759;color:#fff}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}.panel{background:#fff;border-radius:18px;padding:18px}
+svg{width:100%;height:auto}.dev rect{fill:#f5f5f7;stroke:#d2d2d7;stroke-width:1.5}.dev text{font-size:14px;text-anchor:middle;pointer-events:none}
+.dev{cursor:pointer}.dev.end rect{fill:#1d1d1f}.dev.end text{fill:#fff}.dev.on rect{fill:#0071e3;stroke:#0071e3}.dev.on text{fill:#fff}
+.lnk{stroke:#c7c7cc;stroke-width:3}.lnk.on{stroke:#0071e3;stroke-width:6}.lnk.cut{stroke:#ff3b30;stroke-dasharray:8 6}.lat{font-size:13px;fill:#86868b;font-weight:700}
+label{display:block;font-size:13px;color:#86868b;margin-top:10px}select,input{font-size:15px;padding:7px 10px;border:1px solid #d2d2d7;border-radius:10px}
+table{border-collapse:collapse;width:100%;margin-top:6px}td,th{padding:6px 8px;border-bottom:1px solid #e8e8ed;font-size:14px;text-align:left}th{color:#86868b;font-weight:600}
+button{background:#0071e3;color:#fff;border:0;border-radius:980px;padding:10px 20px;font-size:15px;cursor:pointer;margin-top:12px;margin-right:6px}
+button.sec{background:#e8e8ed;color:#1d1d1f}pre{background:#1d1d1f;color:#30d158;border-radius:12px;padding:12px;height:220px;overflow:auto;font-size:13px;margin:12px 0 0;white-space:pre-wrap}
+.ok{color:#34c759;font-weight:700}.ko{color:#ff3b30;font-weight:700}.tip{font-size:13px;color:#86868b}
+</style></head><body>
+<header><small>3ÈME · SÉQUENCE 1 · ACTIVITÉ 1 · SIMULATEUR</small><h1>Le voyage d'un paquet</h1></header>
+<main>
+<div class="steps" id="steps"></div>
+<div class="mission" id="mission"></div>
+<div class="grid"><div class="panel"><svg id="svg" viewBox="0 0 770 420"></svg><div class="tip" id="tip"></div></div>
+<div class="panel" id="side"></div></div>
+</main>
+<script>
+const N={C:[80,220,"Collège","réseau local"],R1:[230,110,"R1","routeur FAI"],R2:[230,340,"R2","routeur FAI"],R3:[410,80,"R3","routeur"],R4:[410,320,"R4","routeur"],R5:[545,210,"R5","routeur"],S:[705,210,"Serveur","203.0.113.80"]};
+const E=[["C","R1",5],["C","R2",3],["R1","R3",10],["R1","R4",20],["R2","R4",25],["R3","R4",4],["R3","R5",30],["R4","R5",8],["R5","S",2]];
+const ROUTERS=["R1","R2","R3","R4","R5"];
+let L=0,path=[],cut=null,showLat=false,tables={},done=[false,false,false,false];
+const $=id=>document.getElementById(id);
+function nb(a){return E.filter(e=>(e[0]===a||e[1]===a)&&!isCut(e)).map(e=>e[0]===a?e[1]:e[0])}
+function allNb(a){return E.filter(e=>e[0]===a||e[1]===a).map(e=>e[0]===a?e[1]:e[0])}
+function isCut(e){return cut&&((e[0]===cut[0]&&e[1]===cut[1])||(e[0]===cut[1]&&e[1]===cut[0]))}
+function edge(a,b){return E.find(e=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a))}
+function onPath(a,b){for(let i=0;i<path.length-1;i++){if((path[i]===a&&path[i+1]===b)||(path[i]===b&&path[i+1]===a))return true}return false}
+function draw(){let s='';
+ for(const e of E){const[a,b,l]=e;const A=N[a],B=N[b];s+=`<line class="lnk ${isCut(e)?'cut':''} ${onPath(a,b)?'on':''}" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}"/>`;
+  if(isCut(e))s+=`<text x="${(A[0]+B[0])/2}" y="${(A[1]+B[1])/2+8}" font-size="26" fill="#ff3b30" text-anchor="middle" font-weight="700">✕</text>`;
+  if(showLat)s+=`<rect x="${(A[0]+B[0])/2-24}" y="${(A[1]+B[1])/2-12}" width="48" height="22" rx="8" fill="#fff" stroke="#d2d2d7"/><text class="lat" x="${(A[0]+B[0])/2}" y="${(A[1]+B[1])/2+4}" text-anchor="middle">${l} ms</text>`}
+ for(const k in N){const[x,y,l,sub]=N[k];const end=(k==="C"||k==="S");const w=end?118:92;
+  s+=`<g class="dev ${end?'end':''} ${path.includes(k)&&!end?'on':''}" onclick="pick('${k}')"><rect x="${x-w/2}" y="${y-28}" width="${w}" height="56" rx="12"/><text x="${x}" y="${y-3}" font-weight="700">${l}</text><text x="${x}" y="${y+15}" font-size="11" opacity=".75">${sub}</text></g>`}
+ $('svg').innerHTML=s}
+function steps(){$('steps').innerHTML=["Niveau 1 · Tracer","Niveau 2 · Tables","Niveau 3 · Panne","Niveau 4 · Le plus rapide"].map((t,i)=>`<span class="${i===L?'on':done[i]?'done':''}">${done[i]?'✔ ':''}${t}</span>`).join('')}
+function log(t){const o=$('out');o.textContent+='\n'+t;o.scrollTop=1e9}
+function ipOf(k){return {C:"198.51.100.1",R1:"192.0.2.1",R2:"192.0.2.2",R3:"192.0.2.3",R4:"192.0.2.4",R5:"192.0.2.5",S:"203.0.113.80"}[k]}
+
+// ---------- Niveaux 1 et 4 : tracer un chemin ----------
+function levelPath(){path=["C"];draw();
+ $('side').innerHTML=`<b>Chemin du paquet</b><div id="p" style="margin-top:8px;font-size:18px"></div>
+ <button onclick="undo()" class="sec">Annuler le dernier saut</button><button onclick="reset()" class="sec">Recommencer</button><button onclick="check()">Vérifier</button><pre id="out">Prêt. Clique sur le routeur suivant.</pre>`;showP()}
+function showP(){$('p').textContent=path.join(' → ')}
+function pick(k){if(L===1||L===2)return;const last=path[path.length-1];if(last==="S")return;
+ if(!nb(last).includes(k)){log(`✘ ${k} n'est pas relié directement à ${last}.`);return}
+ if(path.includes(k)){log(`✘ Le paquet est déjà passé par ${k} : ce serait une boucle !`);return}
+ path.push(k);draw();showP();log(`Saut ${path.length-1} : ${last} → ${k}`)}
+function undo(){if(path.length>1)path.pop();draw();showP()}
+function reset(){path=["C"];draw();showP();$('out').textContent='Prêt.'}
+function cost(p){let c=0;for(let i=0;i<p.length-1;i++)c+=edge(p[i],p[i+1])[2];return c}
+function best(){let b=null;(function dfs(p){const l=p[p.length-1];if(l==="S"){if(!b||cost(p)<cost(b))b=p.slice();return}for(const n of nb(l))if(!p.includes(n)){p.push(n);dfs(p);p.pop()}})(["C"]);return b}
+function tracert(p){let t=0,s=`C:\\> tracert 203.0.113.80`;for(let i=1;i<p.length;i++){t+=showLat?edge(p[i-1],p[i])[2]*2:3*i;s+=`\n  ${i}   ${String(t).padStart(3)} ms   ${ipOf(p[i])}   (${N[p[i]][2]})`}return s+'\nItinéraire déterminé.'}
+function check(){if(path[path.length-1]!=="S"){log("✘ Le paquet n'est pas encore arrivé au serveur.");return}
+ if(L===0){log(tracert(path));log(`✔ Bravo ! Le paquet est arrivé en ${path.length-1} sauts. Note ce chemin sur ta fiche.`);win()}
+ else{const c=cost(path),b=cost(best());log(`Temps total de ton chemin : ${c} ms (aller simple).`);
+  if(c===b){log(tracert(path));log(`✔ C'est le chemin le plus rapide ! Remarque : il fait ${path.length-1} sauts.`);win()}
+  else log(`✘ Il existe un chemin plus rapide. Additionne les temps de chaque liaison et réessaie.`)}}
+
+// ---------- Niveaux 2 et 3 : tables de routage ----------
+function levelTables(){path=[];draw();
+ let h=`<b>Tables de routage</b><div class="tip">Pour chaque routeur, choisis à qui envoyer les paquets destinés au réseau du serveur 203.0.113.x</div><table><tr><th>Routeur</th><th>Pour 203.0.113.x, envoyer à…</th></tr>`;
+ for(const r of ROUTERS){const lock=(r==="R5");h+=`<tr><td><b>${r}</b></td><td><select id="t_${r}" ${lock?'disabled':''} onchange="tables['${r}']=this.value">${allNb(r).map(n=>`<option ${tables[r]===n?'selected':''}>${n}</option>`).join('')}</select>${lock?' <span class="tip">(fixé)</span>':''}</td></tr>`}
+ h+=`</table><div class="tip" style="margin-top:6px">Le collège envoie toujours ses paquets à son FAI : <b>R1</b>.</div><button onclick="send()">Envoyer un paquet</button><pre id="out">Prêt.</pre>`;$('side').innerHTML=h}
+function send(){let cur="C",nxt="R1",p=["C"],ttl=8;$('out').textContent='Envoi d\'un paquet vers 203.0.113.80…';
+ while(true){const e=edge(cur,nxt);if(isCut(e)){path=p;draw();log(`✘ ${cur} envoie vers ${nxt}… mais la liaison ${cur}–${nxt} est coupée ! Paquet perdu.`);return}
+  p.push(nxt);log(`${cur} → ${nxt}`);cur=nxt;if(cur==="S")break;if(cur==="C"){path=p;draw();log('✘ Le paquet est renvoyé au collège : il fait demi-tour ! Corrige la table.');return}ttl--;if(ttl===0){path=p;draw();log('✘ Le paquet tourne en rond (boucle) ! Durée de vie (TTL) dépassée, paquet détruit.');return}
+  nxt=tables[cur]}
+ path=p;draw();log(`✔ Paquet arrivé au serveur en ${p.length-1} sauts !`);win()}
+
+// ---------- gestion des niveaux ----------
+const M=[
+ "<b>Niveau 1 — Trace le chemin.</b> Le paquet part du réseau du collège et doit atteindre le serveur web 203.0.113.80. Clique sur les routeurs dans l'ordre pour lui faire faire le voyage. Un paquet ne peut sauter que vers un routeur relié directement.",
+ "<b>Niveau 2 — Complète les tables de routage.</b> Les routeurs ne connaissent pas tout le chemin : chacun connaît seulement le <i>prochain saut</i>. Règle les tables de R1, R2, R3 et R4 pour que le paquet arrive au serveur, puis clique « Envoyer ». Attention aux boucles !",
+ "<b>Niveau 3 — Un câble est coupé !</b> Un chalutier a endommagé la liaison entre R3 et R5. Les tables ont été réglées avant la panne. Modifie-les pour que les paquets contournent la panne.",
+ "<b>Niveau 4 — Le chemin le plus rapide.</b> Chaque liaison indique son temps de traversée (en ms). La panne est réparée. Trouve le chemin le plus rapide du collège au serveur. Le plus rapide est-il forcément celui qui a le moins de sauts ?"];
+function load(){steps();$('mission').innerHTML=M[L];cut=null;showLat=false;
+ if(L===0){levelPath();$('tip').textContent="Astuce : un « saut » (hop) = passage d'un équipement à un autre."}
+ if(L===1){tables={R1:"C",R2:"C",R3:"R1",R4:"R2",R5:"S"};levelTables();$('tip').textContent="Les routeurs choisissent seulement le prochain saut."}
+ if(L===2){cut=["R3","R5"];tables={R1:"R3",R2:"R4",R3:"R5",R4:"R5",R5:"S"};levelTables();$('tip').textContent="Liaison R3–R5 coupée."}
+ if(L===3){showLat=true;levelPath();$('tip').textContent="Temps de traversée indiqué sur chaque liaison."}}
+function win(){done[L]=true;steps();
+ if(L<3){setTimeout(()=>{L++;load()},1800)}
+ else $('mission').innerHTML='<span class="ok">🎉 Les 4 niveaux sont réussis ! Code à recopier sur ta fiche : ROUTAGE</span><br>Réponds maintenant aux dernières questions de ta fiche.'}
+load();
+</script></body></html>

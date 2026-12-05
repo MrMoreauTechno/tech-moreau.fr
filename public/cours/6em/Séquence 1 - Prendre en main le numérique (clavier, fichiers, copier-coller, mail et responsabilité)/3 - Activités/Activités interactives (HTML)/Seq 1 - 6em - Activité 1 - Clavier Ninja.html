@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seq 1 - 6em - Activité 1 - Clavier Ninja</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f6f4f0;--card:#fff;--ink:#2b2b33;--soft:#6b6b78;--line:#e7e3dc;--acc:#6c8cff;--acc2:#e9eeff;--ok:#3fae7a;--okbg:#e6f6ee;--ko:#e0607e;--kobg:#fdecef;--warn:#f0a145;--warnbg:#fff3e3}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45}
+header.top{background:var(--card);border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header.top .logo{font-size:38px}
+header.top small{display:block;color:var(--acc);font-weight:700;letter-spacing:.08em;font-size:12px}
+header.top h1{margin:0;font-size:24px}
+header.top .who{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--soft);font-size:15px}
+header.top .who input{width:150px}
+main{max-width:1040px;margin:0 auto;padding:18px 20px 60px}
+.card{background:var(--card);border-radius:20px;padding:20px 26px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.story{background:linear-gradient(135deg,var(--acc2),#fff);border:1px solid var(--line)}
+h2{margin:0 0 8px;font-size:22px}h3{margin:14px 0 6px;font-size:18px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.steps button{background:#ebe8e2;color:var(--ink);border:0;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;margin:0}
+.steps button.on{background:var(--acc);color:#fff}
+.steps button.done{background:var(--ok);color:#fff}
+.steps button:disabled{opacity:.5;cursor:not-allowed}
+.consigne{display:flex;gap:14px;align-items:flex-start;background:#faf9f7;border:1px dashed #d9d4ca;border-radius:16px;padding:12px 16px;margin:10px 0}
+.consigne .pic{font-size:30px;line-height:1}
+.consigne ol,.consigne ul{margin:4px 0;padding-left:20px}
+.speak{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;margin:0 0 0 auto;white-space:nowrap}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:16px;cursor:pointer;margin-top:10px;font-family:inherit}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button:hover{filter:brightness(1.05)}
+input[type=text],input[type=email],textarea,select{font:inherit;font-size:16px;padding:8px 12px;border:1.5px solid #d8d3ca;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:12px;display:none}
+.fb.ok{display:block;background:var(--okbg);color:#1f7a50}
+.fb.ko{display:block;background:var(--kobg);color:#a8304e}
+.fb.info{display:block;background:var(--warnbg);color:#8a5a12}
+.kbd,kbd{display:inline-block;background:#fff;border:1px solid #cfc9bf;border-bottom-width:3px;border-radius:7px;padding:1px 8px;font-family:inherit;font-size:.92em;font-weight:600;color:var(--ink);white-space:nowrap}
+.pc{background:#fff8ec;border:2px solid #f3d7a6}
+.pc h2::before{content:"🖥️ "}
+.pc ol li{margin:6px 0}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--okbg);color:#1f7a50;border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px}
+.code{font-size:30px;font-weight:800;letter-spacing:.15em;color:var(--acc)}
+.grid{display:grid;gap:12px}
+.muted{color:var(--soft);font-size:14px}
+.hidden{display:none!important}
+.center{text-align:center}
+.confetti{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:fall 2.6s linear forwards;z-index:99}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.6}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s 2}
+footer{color:var(--soft);font-size:13px;text-align:center;margin-top:20px}
+@media print{header.top .who,.steps,.speak,button{display:none!important}}
+
+:root{--acc:#8a6cf0;--acc2:#efeaff}
+.kb{display:inline-block;background:#ece9f5;border-radius:16px;padding:10px;user-select:none;margin:6px auto}
+.kb .row{display:flex;gap:5px;margin-bottom:5px}
+.k{min-width:44px;height:46px;background:#fff;border-radius:8px;border-bottom:3px solid #cfc8e6;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:15px;font-weight:600;position:relative;transition:.12s;padding:0 4px}
+.k .s{font-size:11px;color:#8a86a0;font-weight:500;position:absolute;top:3px;left:6px}
+.k .g{font-size:11px;color:#c06;position:absolute;bottom:3px;right:6px}
+.k.w15{min-width:70px}.k.w2{min-width:92px}.k.w25{min-width:110px}.k.sp{min-width:300px}
+.k.press{background:#d7ccff;transform:translateY(2px)}
+.k.target{background:#ffe07a;box-shadow:0 0 0 3px #ffbf3a;animation:pulse 1s infinite}
+.k.mod{background:#c9f0dc;box-shadow:0 0 0 3px #3fae7a}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #ffbf3a55}}
+.big{font-size:64px;font-weight:800;text-align:center;margin:8px 0;min-height:80px}
+.prompt{font-size:22px;text-align:center}
+.belts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.belt{border:2px solid var(--line);border-radius:18px;padding:14px;text-align:center;cursor:pointer;background:#fff}
+.belt:hover{border-color:var(--acc)}
+.belt .ic{font-size:42px}.belt.got{background:var(--okbg);border-color:var(--ok)}
+.belt.lock{opacity:.45;cursor:not-allowed}
+.sent{font-size:26px;letter-spacing:.02em;font-family:Consolas,"DejaVu Sans Mono",monospace;background:#faf9f7;border-radius:14px;padding:14px 18px;word-break:break-word}
+.sent span.okc{color:#2b9a66}.sent span.koc{color:#fff;background:#e0607e;border-radius:3px}.sent span.cur{border-bottom:3px solid var(--acc)}
+#arena{position:relative;height:380px;background:linear-gradient(#f5f1ff,#fff);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.word{position:absolute;background:#fff;border:2px solid #d9d0ff;border-radius:12px;padding:4px 12px;font-size:20px;font-weight:600;white-space:nowrap}
+.word.hit{background:#ffe07a}
+.word.cut{animation:cut .35s forwards}
+@keyframes cut{to{transform:scale(1.6) rotate(20deg);opacity:0}}
+#hud{display:flex;gap:20px;justify-content:center;font-size:18px;margin:8px 0}
+#typer{font-size:22px;width:340px;text-align:center}
+.tab{width:100%;border-collapse:collapse}.tab td,.tab th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+</style></head><body>
+<header class="top"><div class="logo">🥷</div><div><small>6ÈME · OPTION INFORMATIQUE · SÉQUENCE 1 · ACTIVITÉ 1</small><h1>Clavier Ninja</h1></div>
+<div class="who">✏️ Mon prénom : <input type="text" id="prenom" placeholder="Prénom"></div></header>
+<main>
+<div class="card story" id="home">
+ <h2>Deviens un ninja du clavier !</h2>
+ <p>Le clavier, c'est ton outil n°1 pour parler à l'ordinateur. Gagne les <b>4 ceintures</b> l'une après l'autre. 🥋</p>
+ <div class="consigne"><div class="pic">👀</div><div><b>Règle d'or du ninja :</b> les deux mains posées sur le clavier, les yeux sur l'écran le plus possible.<br>Les <b>index</b> se posent sur <kbd>F</kbd> et <kbd>J</kbd> (tu sens une petite bosse ✋).</div><button class="speak">🔊 Écouter</button></div>
+ <div class="belts" id="belts"></div>
+ <div id="final" class="hidden" style="margin-top:14px"></div>
+</div>
+
+<div class="card hidden" id="game"></div>
+
+<div class="card pc">
+ <h2>Mission sur le vrai PC (à la fin)</h2>
+ <ol>
+  <li>📂 Ouvre le <b>Bloc-notes</b> (touche <kbd>⊞ Windows</kbd>, tape <i>bloc</i>, puis <kbd>Entrée</kbd>) ou le traitement de texte.</li>
+  <li>⌨️ Tape cette phrase sans faute : <b>« Je m'appelle … et je suis en 6e. Mon record est de … mots par minute ! »</b></li>
+  <li>💾 Enregistre avec <kbd>Ctrl</kbd> + <kbd>S</kbd> dans <b>Documents</b> sous le nom <b>clavier_prenom</b>.</li>
+  <li>🙋 Lève la main : montre ton fichier et ton code ninja au professeur.</li>
+ </ol>
+</div>
+<footer>Fonctionne sans Internet · clavier AZERTY · ton record reste enregistré sur cet ordinateur</footer>
+</main>
+<script>const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function speak(txt){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
+function bindSpeak(root){(root||document).querySelectorAll('.speak').forEach(b=>{b.onclick=()=>{const c=b.closest('.consigne');speak((c?c.innerText:'').replace('🔊 Écouter',''));};});}
+function fb(el,type,html){el.className='fb '+type;el.innerHTML=html;}
+function confetti(n){const e=['🎉','⭐','✨','🎊','💜','💚'];for(let i=0;i<(n||30);i++){const d=document.createElement('div');d.className='confetti';d.textContent=e[i%e.length];d.style.left=Math.random()*100+'vw';d.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3600);}}
+function prenom(){const v=($('#prenom')||{}).value||'';return v.trim();}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){return null}}
+window.addEventListener('DOMContentLoaded',()=>{const p=$('#prenom');if(p){p.value=store('seq1-6e-prenom')||'';p.addEventListener('input',()=>store('seq1-6e-prenom',p.value));}bindSpeak();});
+
+// ---------- clavier AZERTY : [code, base, maj, altgr, largeur]
+const KB=[
+ [['Backquote','²',''],['Digit1','&','1'],['Digit2','é','2','~'],['Digit3','"','3','#'],['Digit4',"'",'4','{'],['Digit5','(','5','['],['Digit6','-','6','|'],['Digit7','è','7','`'],['Digit8','_','8','\\'],['Digit9','ç','9','^'],['Digit0','à','0','@'],['Minus',')','°',']'],['Equal','=','+','}'],['Backspace','⌫ Retour','','','w25']],
+ [['Tab','⇥ Tab','','','w15'],['KeyQ','a','A'],['KeyW','z','Z'],['KeyE','e','E','€'],['KeyR','r','R'],['KeyT','t','T'],['KeyY','y','Y'],['KeyU','u','U'],['KeyI','i','I'],['KeyO','o','O'],['KeyP','p','P'],['BracketLeft','^','¨'],['BracketRight','$','£'],['Enter','↵ Entrée','','','w15']],
+ [['CapsLock','⇪ Verr. Maj','','','w2'],['KeyA','q','Q'],['KeyS','s','S'],['KeyD','d','D'],['KeyF','f','F'],['KeyG','g','G'],['KeyH','h','H'],['KeyJ','j','J'],['KeyK','k','K'],['KeyL','l','L'],['Semicolon','m','M'],['Quote','ù','%'],['Backslash','*','µ']],
+ [['ShiftLeft','⇧ Maj','','','w15'],['IntlBackslash','<','>'],['KeyZ','w','W'],['KeyX','x','X'],['KeyC','c','C'],['KeyV','v','V'],['KeyB','b','B'],['KeyN','n','N'],['KeyM',',','?'],['Comma',';','.'],['Period',':','/'],['Slash','!','§'],['ShiftRight','⇧ Maj','','','w25']],
+ [['ControlLeft','Ctrl','','','w15'],['MetaLeft','⊞','',''],['AltLeft','Alt','',''],['Space','Espace','','','sp'],['AltRight','Alt Gr','','','w15'],['ControlRight','Ctrl','','','w15'],['ArrowLeft','←'],['ArrowUp','↑'],['ArrowDown','↓'],['ArrowRight','→']]
+];
+const charMap={}; // caractère -> {code, mod}
+KB.flat().forEach(([c,b,s,g])=>{ if(b&&b.length===1&&!charMap[b])charMap[b]={code:c,mod:null}; if(s&&s.length===1&&!charMap[s])charMap[s]={code:c,mod:'Shift'}; if(g&&g.length===1&&!charMap[g])charMap[g]={code:c,mod:'AltRight'};});
+'abcdefghijklmnopqrstuvwxyz'.split('').forEach(l=>{charMap[l.toUpperCase()]={code:charMap[l].code,mod:'Shift'}});
+charMap[' ']={code:'Space',mod:null};
+function kbHTML(){return '<div class="center"><div class="kb">'+KB.map(r=>'<div class="row">'+r.map(([c,b,s,g,w])=>{const lab=(b.length===1&&/[a-z]/.test(b))?b.toUpperCase():b;const sh=(s&&!/[A-Z]/.test(s))?`<span class="s">${s}</span>`:'';return `<div class="k ${w||''}" data-code="${c}">${sh}${lab}${g?`<span class="g">${g}</span>`:''}</div>`}).join('')+'</div>').join('')+'</div></div>';}
+function kbKey(code){return document.querySelector(`.k[data-code="${code}"]`)}
+function clearTargets(){$$('.k.target,.k.mod').forEach(k=>k.classList.remove('target','mod'))}
+function showTarget(ch){clearTargets();const m=charMap[ch];if(!m)return;const k=kbKey(m.code);k&&k.classList.add('target');if(m.mod==='Shift'){kbKey('ShiftLeft').classList.add('mod');kbKey('ShiftRight').classList.add('mod')}if(m.mod==='AltRight')kbKey('AltRight').classList.add('mod');}
+let keyHandler=null;
+document.addEventListener('keydown',e=>{if(e.target.id==='prenom')return;const k=kbKey(e.code);if(k){k.classList.add('press');setTimeout(()=>k.classList.remove('press'),150)} if(keyHandler)keyHandler(e);});
+
+// ---------- ceintures
+const BELTS=[
+ {id:'blanche',ic:'🤍',nom:'Ceinture blanche',sous:'Les touches de commande'},
+ {id:'jaune',ic:'💛',nom:'Ceinture jaune',sous:'Majuscules, accents et @'},
+ {id:'verte',ic:'💚',nom:'Ceinture verte',sous:'Phrases sans faute'},
+ {id:'noire',ic:'🖤',nom:'Ceinture noire',sous:'La pluie de mots'}];
+let got=store('seq1-6e-ninja')||{};
+function home(){keyHandler=null;$('#game').classList.add('hidden');$('#home').classList.remove('hidden');
+ $('#belts').innerHTML=BELTS.map((b,i)=>{const lock=i>0&&!got[BELTS[i-1].id];return `<div class="belt ${got[b.id]?'got':''} ${lock?'lock':''}" data-i="${i}"><div class="ic">${b.ic}</div><b>${b.nom}</b><div class="muted">${b.sous}</div>${got[b.id]?'<div class="badge">✅ obtenue</div>':lock?'<div class="muted">🔒</div>':'<div class="badge" style="background:var(--acc2);color:var(--acc)">▶ Jouer</div>'}</div>`}).join('');
+ $$('.belt').forEach(d=>d.onclick=()=>{const i=+d.dataset.i;if(d.classList.contains('lock'))return;[white,yellow,green,black][i]();});
+ const rec=store('seq1-6e-record')||0;
+ if(BELTS.every(b=>got[b.id])){$('#final').classList.remove('hidden');$('#final').innerHTML=`<div class="center"><div style="font-size:50px">🏆</div><b>${prenom()||'Ninja'}, tu as les 4 ceintures !</b><br>Record pluie de mots : <b>${rec} mots/min</b><br>Code ninja à montrer au prof : <div class="code">NINJA-${rec}</div></div>`;}
+}
+function openGame(html){$('#home').classList.add('hidden');const g=$('#game');g.classList.remove('hidden');g.innerHTML=html+'<button class="ghost" id="back">⬅ Retour aux ceintures</button>';$('#back').onclick=home;bindSpeak(g);window.scrollTo(0,0);}
+function win(id,msg){got[id]=true;store('seq1-6e-ninja',got);confetti();keyHandler=null;clearTargets();$('#zone').innerHTML=`<div class="center"><div style="font-size:60px">${BELTS.find(b=>b.id===id).ic}</div><h2>Bravo ${prenom()}! ${BELTS.find(b=>b.id===id).nom} obtenue.</h2><p>${msg||''}</p><button id="next">Retour aux ceintures ➜</button></div>`;$('#next').onclick=home;}
+
+// --- Ceinture blanche : touches de commande
+function white(){
+ const T=[
+  {code:'Space',nom:'Espace',role:'met un espace entre deux mots',pic:'␣'},
+  {code:'Enter',nom:'Entrée',role:'va à la ligne ou valide',pic:'↵'},
+  {code:'Backspace',nom:'Retour arrière',role:'efface la lettre à gauche du curseur',pic:'⌫'},
+  {code:'Delete',nom:'Suppr',role:'efface la lettre à droite du curseur (au-dessus des flèches)',pic:'⌦',alt:true},
+  {code:'ShiftLeft',nom:'Maj (Shift)',role:'tenue appuyée, écrit une MAJUSCULE ou le symbole du haut',pic:'⇧',also:['ShiftRight']},
+  {code:'CapsLock',nom:'Verr. Maj',role:'bloque les majuscules. ⚠️ Appuie une 2e fois pour l\'éteindre !',pic:'⇪'},
+  {code:'Tab',nom:'Tabulation',role:'passe à la case suivante d\'un formulaire',pic:'⇥'},
+  {code:'ArrowLeft',nom:'Flèche gauche',role:'déplace le curseur sans rien effacer',pic:'←'},
+  {code:'ArrowRight',nom:'Flèche droite',role:'déplace le curseur sans rien effacer',pic:'→'},
+  {code:'ControlLeft',nom:'Ctrl',role:'touche des raccourcis magiques (copier, coller…)',pic:'Ctrl',also:['ControlRight']},
+  {code:'AltRight',nom:'Alt Gr',role:'écrit le 3e symbole d\'une touche, comme @',pic:'Alt Gr'}];
+ let i=0,err=0;
+ openGame(`<h2>🤍 Ceinture blanche : les touches de commande</h2>
+ <div class="consigne"><div class="pic">🎯</div><div>Lis le nom et le rôle de la touche, puis <b>appuie dessus</b>. Si tu ne la trouves pas, elle s'allume en jaune au bout de 4 secondes.</div><button class="speak">🔊 Écouter</button></div>
+ <div id="zone"><div class="prompt" id="p"></div><div class="big" id="b"></div><div class="muted center" id="c"></div>${kbHTML()}<div class="fb" id="f"></div></div>`);
+ let hintT;
+ function show(){clearTargets();clearTimeout(hintT);const t=T[i];$('#p').innerHTML=`Touche ${i+1}/${T.length} : appuie sur <b>${t.nom}</b>`;$('#b').textContent=t.pic;$('#c').textContent='Elle sert à : '+t.role;hintT=setTimeout(()=>{const k=kbKey(t.code);if(k)k.classList.add('target');else fb($('#f'),'info','💡 Suppr est souvent au-dessus des flèches, ou en bas à droite du clavier (Suppr / Del).')},4000);}
+ keyHandler=e=>{e.preventDefault();const t=T[i];if(e.code===t.code||(t.also||[]).includes(e.code)||(t.code==='Delete'&&e.key==='Delete')){i++;$('#f').className='fb';if(i>=T.length){clearTimeout(hintT);win('blanche',`Tu connais les 12 touches importantes${err?' ('+err+' erreurs)':' sans erreur !'} `);}else show();}else{err++;fb($('#f'),'ko','Ce n\'est pas cette touche, cherche encore 🔍');}};
+ show();
+}
+// --- Ceinture jaune : caractères spéciaux
+function yellow(){
+ const T=[['A','une majuscule'],['é','e accent aigu'],['è','e accent grave'],['à','a accent grave'],['ç','c cédille'],['1','le chiffre 1'],['5','le chiffre 5'],['0','le chiffre 0'],['.','un point'],['?','un point d\'interrogation'],['!','un point d\'exclamation'],['@','l\'arobase (pour les adresses mail)'],['M','un M majuscule'],['ù','u accent grave'],['-','un tiret'],['_','un tiret bas (pour les noms de fichiers)']];
+ let i=0,err=0;
+ openGame(`<h2>💛 Ceinture jaune : majuscules, accents et @</h2>
+ <div class="consigne"><div class="pic">🧩</div><div>Tape le caractère demandé. Astuce :<ul><li>Pour une <b>majuscule</b> ou un <b>chiffre</b> : garde <kbd>⇧ Maj</kbd> appuyée puis appuie sur la touche.</li><li>Pour <b>@</b> : garde <kbd>Alt Gr</kbd> appuyée puis appuie sur <kbd>à 0</kbd>.</li></ul></div><button class="speak">🔊 Écouter</button></div>
+ <div id="zone"><div class="prompt" id="p"></div><div class="big" id="b"></div>${kbHTML()}<div class="fb" id="f"></div></div>`);
+ let hintT;
+ function show(){clearTargets();clearTimeout(hintT);$('#p').innerHTML=`${i+1}/${T.length} : tape <b>${T[i][1]}</b>`;$('#b').textContent=T[i][0];hintT=setTimeout(()=>showTarget(T[i][0]),5000);}
+ keyHandler=e=>{if(['Shift','AltGraph','Control','Alt','CapsLock','Dead'].includes(e.key))return;e.preventDefault();if(e.key===T[i][0]){i++;$('#f').className='fb';if(i>=T.length){clearTimeout(hintT);win('jaune','Tu sais écrire les majuscules, les accents, les chiffres et @ !')}else show();}else{err++;const m=charMap[T[i][0]];let tip='Essaie encore.';if(m&&m.mod==='Shift')tip='Garde <kbd>⇧ Maj</kbd> appuyée en même temps 😉';if(m&&m.mod==='AltRight')tip='Garde <kbd>Alt Gr</kbd> appuyée en même temps 😉';if(e.getModifierState&&e.getModifierState('CapsLock'))tip+=' (Attention : Verr. Maj est allumé ⇪)';fb($('#f'),'ko','Pas tout à fait : tu as tapé « '+e.key+' ». '+tip);showTarget(T[i][0]);}};
+ show();
+}
+// --- Ceinture verte : phrases
+function green(){
+ const S=["Le chat dort.","Bonjour, je suis en 6e !","Où est mon dossier ?","Léa a 11 ans et Hugo a 12 ans.","Mon adresse : eleve@college.fr","J'enregistre mon fichier : expose_volcans.docx"];
+ let s=0,pos=0,err=0,totErr=0,t0=null,chars=0;
+ openGame(`<h2>💚 Ceinture verte : phrases sans faute</h2>
+ <div class="consigne"><div class="pic">✍️</div><div>Recopie chaque phrase <b>exactement</b> : majuscules, accents, espaces et ponctuation. Une lettre fausse devient rouge : tape la bonne pour continuer. Il faut <b>moins de 3 erreurs par phrase</b> pour la ceinture.</div><button class="speak">🔊 Écouter</button></div>
+ <div id="zone"><div class="muted" id="n"></div><div class="sent" id="sent"></div><div id="hud"><span id="e"></span><span id="v"></span></div>${kbHTML()}<div class="fb" id="f"></div></div>`);
+ function draw(){const t=S[s];$('#n').textContent=`Phrase ${s+1}/${S.length}`;$('#sent').innerHTML=t.split('').map((c,j)=>`<span class="${j<pos?'okc':j===pos?(err?'koc cur':'cur'):''}">${c===' '?'&nbsp;':c.replace('<','&lt;')}</span>`).join('');$('#e').textContent='❌ Erreurs : '+totErr;showTarget(t[pos]);}
+ keyHandler=e=>{if(e.key.length!==1)return;e.preventDefault();if(!t0)t0=Date.now();const t=S[s];if(e.key===t[pos]){pos++;chars++;err=0;const min=(Date.now()-t0)/60000;$('#v').textContent='⚡ '+Math.round(chars/5/min)+' mots/min';if(pos>=t.length){s++;pos=0;if(s>=S.length){const ok=totErr<=S.length*3;if(ok)win('verte',`${totErr} erreurs en tout. Vitesse : ${Math.round(chars/5/min)} mots/min.`);else{keyHandler=null;fb($('#f'),'ko',`${totErr} erreurs : c'est un peu trop pour la ceinture. Recommence en allant <b>moins vite</b> : la précision d'abord, la vitesse viendra ! <button onclick="green()">Recommencer</button>`);}return;}}}else{err=1;totErr++;}draw();};
+ draw();
+}
+// --- Ceinture noire : pluie de mots
+function black(){
+ const W="chat souris clavier écran dossier fichier copier coller ninja robot pomme classe école cahier stylo crayon règle livre image photo vidéo musique jeu ballon vélo soleil nuage pluie neige étoile lune planète fusée dragon licorne pirate trésor château forêt rivière montagne plage bateau avion train route pizza gâteau crêpe chocolat fraise banane orange citron carotte tomate souris câble prise réseau internet message envoyer ranger renommer enregistrer ordinateur sauver bravo super génial".split(' ');
+ const rec=store('seq1-6e-record')||0;
+ openGame(`<h2>🖤 Ceinture noire : la pluie de mots</h2>
+ <div class="consigne"><div class="pic">⛈️</div><div>Des mots tombent du ciel. Tape un mot puis <kbd>Entrée</kbd> pour le trancher ⚔️ avant qu'il touche le sol. Tu as <b>3 cœurs</b> et <b>90 secondes</b>. Il faut <b>20 mots tranchés</b> pour la ceinture.</div><button class="speak">🔊 Écouter</button></div>
+ <div id="zone"><div id="hud"><span id="lv">❤️❤️❤️</span><span id="sc">⚔️ 0</span><span id="tm">⏱️ 90 s</span><span>🏆 Record : ${rec} mots/min</span></div>
+ <div id="arena"></div><div class="center"><input id="typer" type="text" autocomplete="off" spellcheck="false" placeholder="tape ici…"><br><button id="go">▶ Lancer la pluie</button></div><div class="fb" id="f"></div></div>`);
+ let words=[],lives=3,score=0,chars=0,time=90,run=false,spawnT,tick,anim,speed=.35,t0;
+ const arena=$('#arena'),typer=$('#typer');
+ $('#go').onclick=()=>{if(run)return;words.forEach(w=>w.el.remove());words=[];lives=3;score=0;chars=0;time=90;speed=.35;run=true;t0=Date.now();$('#go').classList.add('hidden');typer.value='';typer.focus();upd();spawn();spawnT=setInterval(spawn,2000);tick=setInterval(()=>{time--;if(time%15===0)speed+=.08;upd();if(time<=0)end();},1000);anim=requestAnimationFrame(loop);};
+ function spawn(){const t=W[Math.floor(Math.random()*W.length)];const el=document.createElement('div');el.className='word';el.textContent=t;arena.appendChild(el);const x=Math.random()*(arena.clientWidth-el.offsetWidth-10)+5;el.style.left=x+'px';words.push({t,el,y:-30});}
+ function loop(){if(!run)return;const v=typer.value.trim();words.forEach(w=>{w.y+=speed;w.el.style.top=w.y+'px';w.el.classList.toggle('hit',v&&w.t.startsWith(v));});const dead=words.filter(w=>w.y>arena.clientHeight-30);dead.forEach(w=>{w.el.remove();lives--;arena.classList.add('shake');setTimeout(()=>arena.classList.remove('shake'),600)});words=words.filter(w=>!dead.includes(w));upd();if(lives<=0)return end();anim=requestAnimationFrame(loop);}
+ typer.addEventListener('keydown',e=>{if(e.key!=='Enter'||!run)return;e.preventDefault();const v=typer.value.trim();const w=words.find(w=>w.t===v);if(w){score++;chars+=v.length+1;w.el.classList.add('cut');setTimeout(()=>w.el.remove(),350);words=words.filter(x=>x!==w);typer.value='';}else{typer.classList.add('shake');setTimeout(()=>typer.classList.remove('shake'),600);typer.select();}upd();});
+ function upd(){$('#lv').textContent='❤️'.repeat(Math.max(lives,0))+'🤍'.repeat(3-Math.max(lives,0));$('#sc').textContent='⚔️ '+score;$('#tm').textContent='⏱️ '+time+' s';}
+ function end(){run=false;clearInterval(spawnT);clearInterval(tick);cancelAnimationFrame(anim);const min=Math.max((Date.now()-t0)/60000,.1);const mpm=Math.round(chars/5/min);const r=store('seq1-6e-record')||0;if(mpm>r)store('seq1-6e-record',mpm);
+  if(score>=20){win('noire',`${score} mots tranchés · vitesse ${mpm} mots/min ${mpm>r?'· 🎉 NOUVEAU RECORD !':''}`);}
+  else{fb($('#f'),'info',`${score} mots tranchés (il en faut 20) · vitesse ${mpm} mots/min${mpm>r?' · nouveau record !':''}. Tu peux réessayer ! 💪`);$('#go').classList.remove('hidden');$('#go').textContent='🔁 Rejouer';}}
+ keyHandler=null;
+}
+home();
+</script></body></html>

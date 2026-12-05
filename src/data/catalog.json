@@ -1,0 +1,1107 @@
+{
+ "generated": "2026-12-05T16:22:27.784Z",
+ "levels": [
+  {
+   "id": "6em",
+   "label": "6e",
+   "sequences": [
+    {
+     "number": 1,
+     "title": "Prendre en main le numérique (clavier, fichiers, copier-coller, mail et responsabilité)",
+     "groups": {
+      "Fiche séquence": [
+       {
+        "name": "Seq 1 - 6em - Fiche résumé élève - Mon aide-mémoire du numérique",
+        "ext": "docx",
+        "size": 38667,
+        "prof": false,
+        "sub": "",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/1%20-%20Fiche%20s%C3%A9quence/Seq%201%20-%206em%20-%20Fiche%20r%C3%A9sum%C3%A9%20%C3%A9l%C3%A8ve%20-%20Mon%20aide-m%C3%A9moire%20du%20num%C3%A9rique.docx"
+       },
+       {
+        "name": "Seq 1 - 6em - Fiche séquence professeur - Prendre en main le numérique",
+        "ext": "docx",
+        "size": 43777,
+        "prof": false,
+        "sub": "",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/1%20-%20Fiche%20s%C3%A9quence/Seq%201%20-%206em%20-%20Fiche%20s%C3%A9quence%20professeur%20-%20Prendre%20en%20main%20le%20num%C3%A9rique.docx"
+       },
+       {
+        "name": "Seq 1 - 6em - Tableau de couverture du programme et suivi des compétences",
+        "ext": "xlsx",
+        "size": 8072,
+        "prof": false,
+        "sub": "",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/1%20-%20Fiche%20s%C3%A9quence/Seq%201%20-%206em%20-%20Tableau%20de%20couverture%20du%20programme%20et%20suivi%20des%20comp%C3%A9tences.xlsx"
+       }
+      ],
+      "Cours": [
+       {
+        "name": "Seq 1 - 6em - Cours - Séance d'accueil - Prendre en main le numérique",
+        "ext": "pptx",
+        "size": 52008,
+        "prof": false,
+        "sub": "",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/2%20-%20Cours/Seq%201%20-%206em%20-%20Cours%20-%20S%C3%A9ance%20d'accueil%20-%20Prendre%20en%20main%20le%20num%C3%A9rique.pptx"
+       }
+      ],
+      "Activités": [
+       {
+        "name": "Seq 1 - 6em - Activité 1 - Clavier Ninja",
+        "ext": "html",
+        "size": 24835,
+        "prof": false,
+        "sub": "Activités interactives (HTML)",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Activit%C3%A9s%20interactives%20(HTML)/Seq%201%20-%206em%20-%20Activit%C3%A9%201%20-%20Clavier%20Ninja.html"
+       },
+       {
+        "name": "Seq 1 - 6em - Activité 2 - Escape game Le dossier perdu",
+        "ext": "html",
+        "size": 40428,
+        "prof": false,
+        "sub": "Activités interactives (HTML)",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Activit%C3%A9s%20interactives%20(HTML)/Seq%201%20-%206em%20-%20Activit%C3%A9%202%20-%20Escape%20game%20Le%20dossier%20perdu.html"
+       },
+       {
+        "name": "Seq 1 - 6em - Activité 3 - Les agents du copier-coller",
+        "ext": "html",
+        "size": 21201,
+        "prof": false,
+        "sub": "Activités interactives (HTML)",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Activit%C3%A9s%20interactives%20(HTML)/Seq%201%20-%206em%20-%20Activit%C3%A9%203%20-%20Les%20agents%20du%20copier-coller.html"
+       },
+       {
+        "name": "Seq 1 - 6em - Activité 4 - Ma première messagerie",
+        "ext": "html",
+        "size": 23177,
+        "prof": false,
+        "sub": "Activités interactives (HTML)",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Activit%C3%A9s%20interactives%20(HTML)/Seq%201%20-%206em%20-%20Activit%C3%A9%204%20-%20Ma%20premi%C3%A8re%20messagerie.html"
+       },
+       {
+        "name": "Seq 1 - 6em - Corrigé des activités 1 à 5 et codes",
+        "ext": "docx",
+        "size": 41468,
+        "prof": true,
+        "sub": "Corrigés",
+        "url": null
+       },
+       {
+        "name": "Seq 1 - 6em - Activité 1 - Fiche élève - Clavier Ninja",
+        "ext": "docx",
+        "size": 38612,
+        "prof": false,
+        "sub": "Fiches élèves",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Fiches%20%C3%A9l%C3%A8ves/Seq%201%20-%206em%20-%20Activit%C3%A9%201%20-%20Fiche%20%C3%A9l%C3%A8ve%20-%20Clavier%20Ninja.docx"
+       },
+       {
+        "name": "Seq 1 - 6em - Activité 2 - Fiche élève - Escape game Le dossier perdu",
+        "ext": "docx",
+        "size": 38788,
+        "prof": false,
+        "sub": "Fiches élèves",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Fiches%20%C3%A9l%C3%A8ves/Seq%201%20-%206em%20-%20Activit%C3%A9%202%20-%20Fiche%20%C3%A9l%C3%A8ve%20-%20Escape%20game%20Le%20dossier%20perdu.docx"
+       },
+       {
+        "name": "Seq 1 - 6em - Activité 3 - Fiche élève - Les agents du copier-coller",
+        "ext": "docx",
+        "size": 38780,
+        "prof": false,
+        "sub": "Fiches élèves",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Fiches%20%C3%A9l%C3%A8ves/Seq%201%20-%206em%20-%20Activit%C3%A9%203%20-%20Fiche%20%C3%A9l%C3%A8ve%20-%20Les%20agents%20du%20copier-coller.docx"
+       },
+       {
+        "name": "Seq 1 - 6em - Activité 4 - Fiche élève - Ma première messagerie",
+        "ext": "docx",
+        "size": 38739,
+        "prof": false,
+        "sub": "Fiches élèves",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Fiches%20%C3%A9l%C3%A8ves/Seq%201%20-%206em%20-%20Activit%C3%A9%204%20-%20Fiche%20%C3%A9l%C3%A8ve%20-%20Ma%20premi%C3%A8re%20messagerie.docx"
+       },
+       {
+        "name": "Seq 1 - 6em - Activité 5 - Fiche élève - Citoyens du numérique (jeu de groupe)",
+        "ext": "docx",
+        "size": 38894,
+        "prof": false,
+        "sub": "Fiches élèves",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Fiches%20%C3%A9l%C3%A8ves/Seq%201%20-%206em%20-%20Activit%C3%A9%205%20-%20Fiche%20%C3%A9l%C3%A8ve%20-%20Citoyens%20du%20num%C3%A9rique%20(jeu%20de%20groupe).docx"
+       },
+       {
+        "name": "photo_a_copier",
+        "ext": "png",
+        "size": 7444,
+        "prof": false,
+        "sub": "Seq 1 - 6em - Kit élève / Copier-coller",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Seq%201%20-%206em%20-%20Kit%20%C3%A9l%C3%A8ve/Copier-coller/photo_a_copier.png"
+       },
+       {
+        "name": "IMG_4587",
+        "ext": "png",
+        "size": 8145,
+        "prof": false,
+        "sub": "Seq 1 - 6em - Kit élève / Dossier en bazar",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Seq%201%20-%206em%20-%20Kit%20%C3%A9l%C3%A8ve/Dossier%20en%20bazar/IMG_4587.png"
+       },
+       {
+        "name": "arbre",
+        "ext": "png",
+        "size": 7599,
+        "prof": false,
+        "sub": "Seq 1 - 6em - Kit élève / Dossier en bazar",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Seq%201%20-%206em%20-%20Kit%20%C3%A9l%C3%A8ve/Dossier%20en%20bazar/arbre.png"
+       },
+       {
+        "name": "chanson_fete",
+        "ext": "wav",
+        "size": 69810,
+        "prof": false,
+        "sub": "Seq 1 - 6em - Kit élève / Dossier en bazar",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Seq%201%20-%206em%20-%20Kit%20%C3%A9l%C3%A8ve/Dossier%20en%20bazar/chanson_fete.wav"
+       },
+       {
+        "name": "musique_ecole",
+        "ext": "wav",
+        "size": 69810,
+        "prof": false,
+        "sub": "Seq 1 - 6em - Kit élève / Dossier en bazar",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Seq%201%20-%206em%20-%20Kit%20%C3%A9l%C3%A8ve/Dossier%20en%20bazar/musique_ecole.wav"
+       },
+       {
+        "name": "photo_vacances",
+        "ext": "png",
+        "size": 7766,
+        "prof": false,
+        "sub": "Seq 1 - 6em - Kit élève / Dossier en bazar",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Seq%201%20-%206em%20-%20Kit%20%C3%A9l%C3%A8ve/Dossier%20en%20bazar/photo_vacances.png"
+       },
+       {
+        "name": "Seq 1 - 6em - Kit élève (zip à copier sur le réseau)",
+        "ext": "zip",
+        "size": 80550,
+        "prof": false,
+        "sub": "",
+        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/3%20-%20Activit%C3%A9s/Seq%201%20-%206em%20-%20Kit%20%C3%A9l%C3%A8ve%20(zip%20%C3%A0%20copier%20sur%20le%20r%C3%A9seau).zip"
+       }
+      ],
+      "Évaluations": [
+       {
+        "name": "Seq 1 - 6em - Évaluation - Auto-évaluation élève",
+        "ext": "docx",
+        "size": 38210,
+        "prof": true,
+        "sub": "",
+        "url": null
+       },
+       {
+        "name": "Seq 1 - 6em - Évaluation - Mission bilan et grille de compétences",
+        "ext": "docx",
+        "size": 39654,
+        "prof": true,
+        "sub": "",
+        "url": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "5em",
+   "label": "5e",
+   "sequences": [
+    {
+     "number": 1,
+     "title": "L'ordinateur, objet du quotidien",
+     "groups": {
+      "Fiche séquence": [
+       {
+        "name": "Seq 1 - 5em - Fiche séquence (Séquence A)",
+        "ext": "docx",
+        "size": 695480,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%201%20-%20L'ordinateur%2C%20objet%20du%20quotidien/1%20-%20Fiche%20s%C3%A9quence/Seq%201%20-%205em%20-%20Fiche%20s%C3%A9quence%20(S%C3%A9quence%20A).docx"
+       },
+       {
+        "name": "Seq 1 - 5em - Thèmes et compétences",
+        "ext": "docx",
+        "size": 16728,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%201%20-%20L'ordinateur%2C%20objet%20du%20quotidien/1%20-%20Fiche%20s%C3%A9quence/Seq%201%20-%205em%20-%20Th%C3%A8mes%20et%20comp%C3%A9tences.docx"
+       }
+      ],
+      "Cours": [
+       {
+        "name": "Seq 1 - 5em - Cours - L'ordinateur, objet du quotidien",
+        "ext": "pdf",
+        "size": 1676809,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%201%20-%20L'ordinateur%2C%20objet%20du%20quotidien/2%20-%20Cours/Seq%201%20-%205em%20-%20Cours%20-%20L'ordinateur%2C%20objet%20du%20quotidien.pdf"
+       },
+       {
+        "name": "Seq 1 - 5em - Cours - L'ordinateur, objet du quotidien",
+        "ext": "pptx",
+        "size": 3252067,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%201%20-%20L'ordinateur%2C%20objet%20du%20quotidien/2%20-%20Cours/Seq%201%20-%205em%20-%20Cours%20-%20L'ordinateur%2C%20objet%20du%20quotidien.pptx"
+       }
+      ],
+      "Activités": [
+       {
+        "name": "Seq 1 - 5em - Activité - Entrées et sorties",
+        "ext": "docx",
+        "size": 30659,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%201%20-%20L'ordinateur%2C%20objet%20du%20quotidien/3%20-%20Activit%C3%A9s/Seq%201%20-%205em%20-%20Activit%C3%A9%20-%20Entr%C3%A9es%20et%20sorties.docx"
+       }
+      ],
+      "Évaluations": [
+       {
+        "name": "Seq 1 - 5em - Évaluation - L'ordinateur, un OST",
+        "ext": "docx",
+        "size": 26589,
+        "prof": true,
+        "sub": "",
+        "url": null
+       }
+      ],
+      "Ressources visuelles": [
+       {
+        "name": "Seq 1 - 5em - Carte mentale - L'ordinateur OST",
+        "ext": "png",
+        "size": 823193,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%201%20-%20L'ordinateur%2C%20objet%20du%20quotidien/5%20-%20Ressources%20visuelles/Seq%201%20-%205em%20-%20Carte%20mentale%20-%20L'ordinateur%20OST.png"
+       },
+       {
+        "name": "Seq 1 - 5em - Infographie - Comment fonctionne un ordinateur",
+        "ext": "png",
+        "size": 5656119,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%201%20-%20L'ordinateur%2C%20objet%20du%20quotidien/5%20-%20Ressources%20visuelles/Seq%201%20-%205em%20-%20Infographie%20-%20Comment%20fonctionne%20un%20ordinateur.png"
+       }
+      ]
+     }
+    },
+    {
+     "number": 2,
+     "title": "Usage et quotidien (données et numérique)",
+     "groups": {
+      "Fiche séquence": [
+       {
+        "name": "Seq 2 - 5em - Fiche séquence - Usage et quotidien",
+        "ext": "docx",
+        "size": 21200,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%202%20-%20Usage%20et%20quotidien%20(donn%C3%A9es%20et%20num%C3%A9rique)/1%20-%20Fiche%20s%C3%A9quence/Seq%202%20-%205em%20-%20Fiche%20s%C3%A9quence%20-%20Usage%20et%20quotidien.docx"
+       }
+      ],
+      "Cours": [
+       {
+        "name": "Seq 2 - 5em - Cours - Usage et quotidien (version visuelle V2 - avec réponses)",
+        "ext": "pptx",
+        "size": 1142677,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%202%20-%20Usage%20et%20quotidien%20(donn%C3%A9es%20et%20num%C3%A9rique)/2%20-%20Cours/Seq%202%20-%205em%20-%20Cours%20-%20Usage%20et%20quotidien%20(version%20visuelle%20V2%20-%20avec%20r%C3%A9ponses).pptx"
+       },
+       {
+        "name": "Seq 2 - 5em - Cours - Usage et quotidien",
+        "ext": "pdf",
+        "size": 4841867,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%202%20-%20Usage%20et%20quotidien%20(donn%C3%A9es%20et%20num%C3%A9rique)/2%20-%20Cours/Seq%202%20-%205em%20-%20Cours%20-%20Usage%20et%20quotidien.pdf"
+       },
+       {
+        "name": "Seq 2 - 5em - Cours - Usage et quotidien",
+        "ext": "pptx",
+        "size": 26877057,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%202%20-%20Usage%20et%20quotidien%20(donn%C3%A9es%20et%20num%C3%A9rique)/2%20-%20Cours/Seq%202%20-%205em%20-%20Cours%20-%20Usage%20et%20quotidien.pptx"
+       },
+       {
+        "name": "Seq 2 - 5em - Définitions du cours",
+        "ext": "docx",
+        "size": 14194,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%202%20-%20Usage%20et%20quotidien%20(donn%C3%A9es%20et%20num%C3%A9rique)/2%20-%20Cours/Seq%202%20-%205em%20-%20D%C3%A9finitions%20du%20cours.docx"
+       },
+       {
+        "name": "Seq 2 - 5em - Texte des diapos du cours",
+        "ext": "docx",
+        "size": 18390,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%202%20-%20Usage%20et%20quotidien%20(donn%C3%A9es%20et%20num%C3%A9rique)/2%20-%20Cours/Seq%202%20-%205em%20-%20Texte%20des%20diapos%20du%20cours.docx"
+       }
+      ],
+      "Activités": [
+       {
+        "name": "Seq 2 - 5em - Activité - Devenir un architecte de données",
+        "ext": "docx",
+        "size": 17790,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%202%20-%20Usage%20et%20quotidien%20(donn%C3%A9es%20et%20num%C3%A9rique)/3%20-%20Activit%C3%A9s/Seq%202%20-%205em%20-%20Activit%C3%A9%20-%20Devenir%20un%20architecte%20de%20donn%C3%A9es.docx"
+       }
+      ],
+      "Évaluations": [
+       {
+        "name": "Seq 2 - 5em - Évaluation - Version adaptée V2 (1h) - Corrigé et barème",
+        "ext": "docx",
+        "size": 98799,
+        "prof": true,
+        "sub": "",
+        "url": null
+       },
+       {
+        "name": "Seq 2 - 5em - Évaluation - Version adaptée V2 (1h)",
+        "ext": "docx",
+        "size": 81792,
+        "prof": true,
+        "sub": "",
+        "url": null
+       },
+       {
+        "name": "Seq 2 - 5em - Évaluation finale - Corrigé et barème",
+        "ext": "docx",
+        "size": 42790,
+        "prof": true,
+        "sub": "",
+        "url": null
+       },
+       {
+        "name": "Seq 2 - 5em - Évaluation finale",
+        "ext": "docx",
+        "size": 1852871,
+        "prof": true,
+        "sub": "",
+        "url": null
+       }
+      ]
+     }
+    },
+    {
+     "number": 3,
+     "title": "Ponts et structures",
+     "groups": {
+      "Fiche séquence": [
+       {
+        "name": "Seq 3 - 5em - Fiche séquence - Ponts et structures",
+        "ext": "docx",
+        "size": 21284,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%203%20-%20Ponts%20et%20structures/1%20-%20Fiche%20s%C3%A9quence/Seq%203%20-%205em%20-%20Fiche%20s%C3%A9quence%20-%20Ponts%20et%20structures.docx"
+       },
+       {
+        "name": "Seq 3 - 5em - Fiche séquence - Ponts et structures",
+        "ext": "pdf",
+        "size": 4014209,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%203%20-%20Ponts%20et%20structures/1%20-%20Fiche%20s%C3%A9quence/Seq%203%20-%205em%20-%20Fiche%20s%C3%A9quence%20-%20Ponts%20et%20structures.pdf"
+       }
+      ],
+      "Cours": [
+       {
+        "name": "Seq 3 - 5em - Test styles diaporama",
+        "ext": "pptx",
+        "size": 1890600,
+        "prof": false,
+        "sub": "Mods de style",
+        "url": "cours/5em/S%C3%A9quence%203%20-%20Ponts%20et%20structures/2%20-%20Cours/Mods%20de%20style/Seq%203%20-%205em%20-%20Test%20styles%20diaporama.pptx"
+       },
+       {
+        "name": "Seq 3 - 5em - Cours - Ponts et structures V2",
+        "ext": "pdf",
+        "size": 3358024,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%203%20-%20Ponts%20et%20structures/2%20-%20Cours/Seq%203%20-%205em%20-%20Cours%20-%20Ponts%20et%20structures%20V2.pdf"
+       },
+       {
+        "name": "Seq 3 - 5em - Cours - Ponts et structures V2",
+        "ext": "pptx",
+        "size": 2108835,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%203%20-%20Ponts%20et%20structures/2%20-%20Cours/Seq%203%20-%205em%20-%20Cours%20-%20Ponts%20et%20structures%20V2.pptx"
+       }
+      ],
+      "Activités": [
+       {
+        "name": "Seq 3 - 5em - Activité PC - Le labo des ponts",
+        "ext": "html",
+        "size": 39133,
+        "prof": false,
+        "sub": "",
+        "url": "cours/5em/S%C3%A9quence%203%20-%20Ponts%20et%20structures/3%20-%20Activit%C3%A9s/Seq%203%20-%205em%20-%20Activit%C3%A9%20PC%20-%20Le%20labo%20des%20ponts.html"
+       },
+       {
+        "name": "Seq 3 - 5em - Idées d'activités - Ponts et structures",
+        "ext": "docx",
+        "size": 43385,
+        "prof": true,
+        "sub": "",
+        "url": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "4em",
+   "label": "4e",
+   "sequences": [
+    {
+     "number": 1,
+     "title": "Approfondir l'ordinateur comme système technique",
+     "groups": {
+      "Cours": [
+       {
+        "name": "Seq 1 - 4em - Cours - Approfondir l'ordinateur comme système technique",
+        "ext": "pdf",
+        "size": 2189655,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%201%20-%20Approfondir%20l'ordinateur%20comme%20syst%C3%A8me%20technique/2%20-%20Cours/Seq%201%20-%204em%20-%20Cours%20-%20Approfondir%20l'ordinateur%20comme%20syst%C3%A8me%20technique.pdf"
+       },
+       {
+        "name": "Seq 1 - 4em - Cours - Approfondir l'ordinateur comme système technique",
+        "ext": "pptx",
+        "size": 2987530,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%201%20-%20Approfondir%20l'ordinateur%20comme%20syst%C3%A8me%20technique/2%20-%20Cours/Seq%201%20-%204em%20-%20Cours%20-%20Approfondir%20l'ordinateur%20comme%20syst%C3%A8me%20technique.pptx"
+       }
+      ],
+      "Activités": [
+       {
+        "name": "Seq 1 - 4em - Activité - Chaîne d'énergie du vélo et match des transports",
+        "ext": "pdf",
+        "size": 115970,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%201%20-%20Approfondir%20l'ordinateur%20comme%20syst%C3%A8me%20technique/3%20-%20Activit%C3%A9s/Seq%201%20-%204em%20-%20Activit%C3%A9%20-%20Cha%C3%AEne%20d'%C3%A9nergie%20du%20v%C3%A9lo%20et%20match%20des%20transports.pdf"
+       }
+      ],
+      "Évaluations": [
+       {
+        "name": "Seq 1 - 4em - Guide de révision",
+        "ext": "docx",
+        "size": 18588,
+        "prof": true,
+        "sub": "",
+        "url": null
+       },
+       {
+        "name": "Seq 1 - 4em - Interro - Système technique d'un téléphone",
+        "ext": "docx",
+        "size": 180828,
+        "prof": true,
+        "sub": "",
+        "url": null
+       },
+       {
+        "name": "Seq 1 - 4em - Évaluation finale - Composition et chaîne d'énergie d'un téléphone",
+        "ext": "docx",
+        "size": 19491,
+        "prof": true,
+        "sub": "",
+        "url": null
+       }
+      ],
+      "Ressources visuelles": [
+       {
+        "name": "Seq 1 - 4em - Carte mentale - L'ordinateur comme système technique",
+        "ext": "png",
+        "size": 964450,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%201%20-%20Approfondir%20l'ordinateur%20comme%20syst%C3%A8me%20technique/5%20-%20Ressources%20visuelles/Seq%201%20-%204em%20-%20Carte%20mentale%20-%20L'ordinateur%20comme%20syst%C3%A8me%20technique.png"
+       },
+       {
+        "name": "Seq 1 - 4em - Infographie - Chaîne d'énergie d'une voiture électrique",
+        "ext": "png",
+        "size": 6556167,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%201%20-%20Approfondir%20l'ordinateur%20comme%20syst%C3%A8me%20technique/5%20-%20Ressources%20visuelles/Seq%201%20-%204em%20-%20Infographie%20-%20Cha%C3%AEne%20d'%C3%A9nergie%20d'une%20voiture%20%C3%A9lectrique.png"
+       },
+       {
+        "name": "Seq 1 - 4em - Infographie - L'ordinateur décrypté (usages, performances, impacts)",
+        "ext": "png",
+        "size": 6144628,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%201%20-%20Approfondir%20l'ordinateur%20comme%20syst%C3%A8me%20technique/5%20-%20Ressources%20visuelles/Seq%201%20-%204em%20-%20Infographie%20-%20L'ordinateur%20d%C3%A9crypt%C3%A9%20(usages%2C%20performances%2C%20impacts).png"
+       },
+       {
+        "name": "Seq 1 - 4em - Schéma interactif - Chaîne d'énergie d'une voiture électrique",
+        "ext": "html",
+        "size": 91160,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%201%20-%20Approfondir%20l'ordinateur%20comme%20syst%C3%A8me%20technique/5%20-%20Ressources%20visuelles/Seq%201%20-%204em%20-%20Sch%C3%A9ma%20interactif%20-%20Cha%C3%AEne%20d'%C3%A9nergie%20d'une%20voiture%20%C3%A9lectrique.html"
+       }
+      ],
+      "Vidéos": [
+       {
+        "name": "Seq 1 - 4em - Vidéo - L'architecte moderne (fabrication des puces)",
+        "ext": "mp4",
+        "size": 53979121,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%201%20-%20Approfondir%20l'ordinateur%20comme%20syst%C3%A8me%20technique/6%20-%20Vid%C3%A9os/Seq%201%20-%204em%20-%20Vid%C3%A9o%20-%20L'architecte%20moderne%20(fabrication%20des%20puces).mp4"
+       }
+      ]
+     }
+    },
+    {
+     "number": 2,
+     "title": "Réseaux locaux, objets connectés (IoT) et cybersécurité",
+     "groups": {
+      "Fiche séquence": [
+       {
+        "name": "Seq 2 - 4em - Fiche séquence - Déroulé des séances",
+        "ext": "xlsx",
+        "size": 8497,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/1%20-%20Fiche%20s%C3%A9quence/Seq%202%20-%204em%20-%20Fiche%20s%C3%A9quence%20-%20D%C3%A9roul%C3%A9%20des%20s%C3%A9ances.xlsx"
+       },
+       {
+        "name": "Seq 2 - 4em - Fiche séquence - Programme et compétences",
+        "ext": "docx",
+        "size": 23219,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/1%20-%20Fiche%20s%C3%A9quence/Seq%202%20-%204em%20-%20Fiche%20s%C3%A9quence%20-%20Programme%20et%20comp%C3%A9tences.docx"
+       },
+       {
+        "name": "Seq 2 - 4em - Fiche séquence - Synthèse détaillée",
+        "ext": "docx",
+        "size": 19214,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/1%20-%20Fiche%20s%C3%A9quence/Seq%202%20-%204em%20-%20Fiche%20s%C3%A9quence%20-%20Synth%C3%A8se%20d%C3%A9taill%C3%A9e.docx"
+       },
+       {
+        "name": "Seq 2 - 4em - Tableau de couverture du programme",
+        "ext": "xlsx",
+        "size": 7330,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/1%20-%20Fiche%20s%C3%A9quence/Seq%202%20-%204em%20-%20Tableau%20de%20couverture%20du%20programme.xlsx"
+       }
+      ],
+      "Cours": [
+       {
+        "name": "Seq 2 - 4em - Aperçu - Mod Logique",
+        "ext": "png",
+        "size": 2408082,
+        "prof": false,
+        "sub": "Mods de style",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/2%20-%20Cours/Mods%20de%20style/Seq%202%20-%204em%20-%20Aper%C3%A7u%20-%20Mod%20Logique.png"
+       },
+       {
+        "name": "Seq 2 - 4em - Cours - Mod Logique (un style par chapitre)",
+        "ext": "pptx",
+        "size": 9862369,
+        "prof": false,
+        "sub": "Mods de style",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/2%20-%20Cours/Mods%20de%20style/Seq%202%20-%204em%20-%20Cours%20-%20Mod%20Logique%20(un%20style%20par%20chapitre).pptx"
+       },
+       {
+        "name": "Seq 2 - 4em - Cours - Mod Soft crème",
+        "ext": "pptx",
+        "size": 9862801,
+        "prof": false,
+        "sub": "Mods de style",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/2%20-%20Cours/Mods%20de%20style/Seq%202%20-%204em%20-%20Cours%20-%20Mod%20Soft%20cr%C3%A8me.pptx"
+       },
+       {
+        "name": "Seq 2 - 4em - Aide à comprendre (fiche élève)",
+        "ext": "docx",
+        "size": 88545,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/2%20-%20Cours/Seq%202%20-%204em%20-%20Aide%20%C3%A0%20comprendre%20(fiche%20%C3%A9l%C3%A8ve).docx"
+       },
+       {
+        "name": "Seq 2 - 4em - Aide à comprendre (fiche élève)",
+        "ext": "pdf",
+        "size": 128003,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/2%20-%20Cours/Seq%202%20-%204em%20-%20Aide%20%C3%A0%20comprendre%20(fiche%20%C3%A9l%C3%A8ve).pdf"
+       },
+       {
+        "name": "Seq 2 - 4em - Cours refondu V2 - Réseaux, IoT et cybersécurité",
+        "ext": "pdf",
+        "size": 4653477,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/2%20-%20Cours/Seq%202%20-%204em%20-%20Cours%20refondu%20V2%20-%20R%C3%A9seaux%2C%20IoT%20et%20cybers%C3%A9curit%C3%A9.pdf"
+       },
+       {
+        "name": "Seq 2 - 4em - Cours refondu V2 - Réseaux, IoT et cybersécurité",
+        "ext": "pptx",
+        "size": 9862280,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/2%20-%20Cours/Seq%202%20-%204em%20-%20Cours%20refondu%20V2%20-%20R%C3%A9seaux%2C%20IoT%20et%20cybers%C3%A9curit%C3%A9.pptx"
+       }
+      ],
+      "Activités": [
+       {
+        "name": "Seq 2 - 4em - Escape game - Panne au collège",
+        "ext": "html",
+        "size": 6046,
+        "prof": false,
+        "sub": "Activités interactives (HTML)",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/3%20-%20Activit%C3%A9s/Activit%C3%A9s%20interactives%20(HTML)/Seq%202%20-%204em%20-%20Escape%20game%20-%20Panne%20au%20coll%C3%A8ge.html"
+       },
+       {
+        "name": "Seq 2 - 4em - Simulateur réseau - Configure et teste",
+        "ext": "html",
+        "size": 6694,
+        "prof": false,
+        "sub": "Activités interactives (HTML)",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/3%20-%20Activit%C3%A9s/Activit%C3%A9s%20interactives%20(HTML)/Seq%202%20-%204em%20-%20Simulateur%20r%C3%A9seau%20-%20Configure%20et%20teste.html"
+       },
+       {
+        "name": "Seq 2 - 4em - Activité 1 refondue - Réseau local et composants",
+        "ext": "docx",
+        "size": 38395,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/3%20-%20Activit%C3%A9s/Seq%202%20-%204em%20-%20Activit%C3%A9%201%20refondue%20-%20R%C3%A9seau%20local%20et%20composants.docx"
+       },
+       {
+        "name": "Seq 2 - 4em - Activité 2 refondue - Adressage IP et protocoles",
+        "ext": "docx",
+        "size": 37959,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/3%20-%20Activit%C3%A9s/Seq%202%20-%204em%20-%20Activit%C3%A9%202%20refondue%20-%20Adressage%20IP%20et%20protocoles.docx"
+       },
+       {
+        "name": "Seq 2 - 4em - Activité 3 nouvelle - Objets connectés et dépannage",
+        "ext": "docx",
+        "size": 38050,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/3%20-%20Activit%C3%A9s/Seq%202%20-%204em%20-%20Activit%C3%A9%203%20nouvelle%20-%20Objets%20connect%C3%A9s%20et%20d%C3%A9pannage.docx"
+       },
+       {
+        "name": "Seq 2 - 4em - Corrigé des activités 1, 2 et 3",
+        "ext": "docx",
+        "size": 38063,
+        "prof": true,
+        "sub": "",
+        "url": null
+       }
+      ],
+      "Évaluations": [
+       {
+        "name": "Seq 2 - 4em - Interro - Adressage IP et IoT (chapitres 3 et 4) - Corrigé",
+        "ext": "docx",
+        "size": 18991,
+        "prof": true,
+        "sub": "",
+        "url": null
+       },
+       {
+        "name": "Seq 2 - 4em - Interro - Adressage IP et IoT (chapitres 3 et 4)",
+        "ext": "docx",
+        "size": 16175,
+        "prof": true,
+        "sub": "",
+        "url": null
+       },
+       {
+        "name": "Seq 2 - 4em - Évaluation papier refondue - Corrigé et barème",
+        "ext": "docx",
+        "size": 38860,
+        "prof": true,
+        "sub": "",
+        "url": null
+       },
+       {
+        "name": "Seq 2 - 4em - Évaluation papier refondue - Réseaux, IoT et cybersécurité",
+        "ext": "docx",
+        "size": 38307,
+        "prof": true,
+        "sub": "",
+        "url": null
+       }
+      ],
+      "Ressources visuelles": [
+       {
+        "name": "Seq 2 - 4em - Infographie - Fonctionnement d'un réseau local",
+        "ext": "png",
+        "size": 4332246,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/5%20-%20Ressources%20visuelles/Seq%202%20-%204em%20-%20Infographie%20-%20Fonctionnement%20d'un%20r%C3%A9seau%20local.png"
+       },
+       {
+        "name": "Seq 2 - 4em - Infographie - RGPD en 4 étapes",
+        "ext": "jpg",
+        "size": 57170,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/5%20-%20Ressources%20visuelles/Seq%202%20-%204em%20-%20Infographie%20-%20RGPD%20en%204%20%C3%A9tapes.jpg"
+       }
+      ]
+     }
+    },
+    {
+     "number": 3,
+     "title": "Conception CAO et maquette d'étude",
+     "groups": {
+      "Fiche séquence": [
+       {
+        "name": "Seq 3 - 4em - Fiche séquence - Conception CAO et maquette d'étude",
+        "ext": "docx",
+        "size": 12643,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%203%20-%20Conception%20CAO%20et%20maquette%20d'%C3%A9tude/1%20-%20Fiche%20s%C3%A9quence/Seq%203%20-%204em%20-%20Fiche%20s%C3%A9quence%20-%20Conception%20CAO%20et%20maquette%20d'%C3%A9tude.docx"
+       },
+       {
+        "name": "Seq 3 - 4em - Fiche séquence - Déroulé détaillé (8 séances)",
+        "ext": "docx",
+        "size": 19737,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%203%20-%20Conception%20CAO%20et%20maquette%20d'%C3%A9tude/1%20-%20Fiche%20s%C3%A9quence/Seq%203%20-%204em%20-%20Fiche%20s%C3%A9quence%20-%20D%C3%A9roul%C3%A9%20d%C3%A9taill%C3%A9%20(8%20s%C3%A9ances).docx"
+       },
+       {
+        "name": "Seq 3 - 4em - Fiche séquence - Déroulé en 10 séances",
+        "ext": "docx",
+        "size": 17894,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%203%20-%20Conception%20CAO%20et%20maquette%20d'%C3%A9tude/1%20-%20Fiche%20s%C3%A9quence/Seq%203%20-%204em%20-%20Fiche%20s%C3%A9quence%20-%20D%C3%A9roul%C3%A9%20en%2010%20s%C3%A9ances.docx"
+       },
+       {
+        "name": "Seq 3 - 4em - Fiche séquence - Synthèse du programme de 4ème (BO 2024)",
+        "ext": "docx",
+        "size": 19957,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%203%20-%20Conception%20CAO%20et%20maquette%20d'%C3%A9tude/1%20-%20Fiche%20s%C3%A9quence/Seq%203%20-%204em%20-%20Fiche%20s%C3%A9quence%20-%20Synth%C3%A8se%20du%20programme%20de%204%C3%A8me%20(BO%202024).docx"
+       }
+      ],
+      "Activités": [
+       {
+        "name": "Seq 3 - 4em - Activité 1 - Penser (analyse, cotes et croquis d'intention)",
+        "ext": "docx",
+        "size": 17800,
+        "prof": false,
+        "sub": "",
+        "url": "cours/4em/S%C3%A9quence%203%20-%20Conception%20CAO%20et%20maquette%20d'%C3%A9tude/3%20-%20Activit%C3%A9s/Seq%203%20-%204em%20-%20Activit%C3%A9%201%20-%20Penser%20(analyse%2C%20cotes%20et%20croquis%20d'intention).docx"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "3em",
+   "label": "3e",
+   "sequences": [
+    {
+     "number": 1,
+     "title": "Crée ton jeu vidéo (algorithmes, programmation et projet)",
+     "groups": {
+      "Fiche séquence": [
+       {
+        "name": "Seq 1 - 3em - Fiche séquence - Programme, compétences et déroulé",
+        "ext": "docx",
+        "size": 39600,
+        "prof": false,
+        "sub": "",
+        "url": "cours/3em/S%C3%A9quence%201%20-%20Cr%C3%A9e%20ton%20jeu%20vid%C3%A9o%20(algorithmes%2C%20programmation%20et%20projet)/1%20-%20Fiche%20s%C3%A9quence/Seq%201%20-%203em%20-%20Fiche%20s%C3%A9quence%20-%20Programme%2C%20comp%C3%A9tences%20et%20d%C3%A9roul%C3%A9.docx"
+       },
+       {
+        "name": "Seq 1 - 3em - Tableau de couverture du programme",
+        "ext": "xlsx",
+        "size": 7268,
+        "prof": false,
+        "sub": "",
+        "url": "cours/3em/S%C3%A9quence%201%20-%20Cr%C3%A9e%20ton%20jeu%20vid%C3%A9o%20(algorithmes%2C%20programmation%20et%20projet)/1%20-%20Fiche%20s%C3%A9quence/Seq%201%20-%203em%20-%20Tableau%20de%20couverture%20du%20programme.xlsx"
+       }
+      ],
+      "Cours": [
+       {
+        "name": "Seq 1 - 3em - Cours - Crée ton jeu vidéo",
+        "ext": "pdf",
+        "size": 1681326,
+        "prof": false,
+        "sub": "",
+        "url": "cours/3em/S%C3%A9quence%201%20-%20Cr%C3%A9e%20ton%20jeu%20vid%C3%A9o%20(algorithmes%2C%20programmation%20et%20projet)/2%20-%20Cours/Seq%201%20-%203em%20-%20Cours%20-%20Cr%C3%A9e%20ton%20jeu%20vid%C3%A9o.pdf"
+       },
+       {
+        "name": "Seq 1 - 3em - Cours - Crée ton jeu vidéo",
+        "ext": "pptx",
+        "size": 290520,
+        "prof": false,
+        "sub": "",
+        "url": "cours/3em/S%C3%A9quence%201%20-%20Cr%C3%A9e%20ton%20jeu%20vid%C3%A9o%20(algorithmes%2C%20programmation%20et%20projet)/2%20-%20Cours/Seq%201%20-%203em%20-%20Cours%20-%20Cr%C3%A9e%20ton%20jeu%20vid%C3%A9o.pptx"
+       }
+      ],
+      "Activités": [
+       {
+        "name": "Seq 1 - 3em - Activité 1 - Le labyrinthe du robot",
+        "ext": "html",
+        "size": 1170224,
+        "prof": false,
+        "sub": "Activités interactives (HTML)",
+        "url": "cours/3em/S%C3%A9quence%201%20-%20Cr%C3%A9e%20ton%20jeu%20vid%C3%A9o%20(algorithmes%2C%20programmation%20et%20projet)/3%20-%20Activit%C3%A9s/Activit%C3%A9s%20interactives%20(HTML)/Seq%201%20-%203em%20-%20Activit%C3%A9%201%20-%20Le%20labyrinthe%20du%20robot.html"
+       },
+       {
+        "name": "Seq 1 - 3em - Activité 2 - Atelier jeu vidéo",
+        "ext": "html",
+        "size": 1182561,
+        "prof": false,
+        "sub": "Activités interactives (HTML)",
+        "url": "cours/3em/S%C3%A9quence%201%20-%20Cr%C3%A9e%20ton%20jeu%20vid%C3%A9o%20(algorithmes%2C%20programmation%20et%20projet)/3%20-%20Activit%C3%A9s/Activit%C3%A9s%20interactives%20(HTML)/Seq%201%20-%203em%20-%20Activit%C3%A9%202%20-%20Atelier%20jeu%20vid%C3%A9o.html"
+       },
+       {
+        "name": "Seq 1 - 3em - Activité 2 - Jeu exemple corrigé",
+        "ext": "json",
+        "size": 9420,
+        "prof": true,
+        "sub": "Corrigés",
+        "url": null
+       },
+       {
+        "name": "Seq 1 - 3em - Corrigé des activités 1 à 3",
+        "ext": "docx",
+        "size": 38828,
+        "prof": true,
+        "sub": "Corrigés",
+        "url": null
+       },
+       {
+        "name": "Seq 1 - 3em - Activité 1 - Fiche élève - Analyser un jeu et labyrinthe",
+        "ext": "docx",
+        "size": 38017,
+        "prof": false,
+        "sub": "Fiches élèves",
+        "url": "cours/3em/S%C3%A9quence%201%20-%20Cr%C3%A9e%20ton%20jeu%20vid%C3%A9o%20(algorithmes%2C%20programmation%20et%20projet)/3%20-%20Activit%C3%A9s/Fiches%20%C3%A9l%C3%A8ves/Seq%201%20-%203em%20-%20Activit%C3%A9%201%20-%20Fiche%20%C3%A9l%C3%A8ve%20-%20Analyser%20un%20jeu%20et%20labyrinthe.docx"
+       },
+       {
+        "name": "Seq 1 - 3em - Activité 2 - Fiche élève - Atelier jeu vidéo",
+        "ext": "docx",
+        "size": 38165,
+        "prof": false,
+        "sub": "Fiches élèves",
+        "url": "cours/3em/S%C3%A9quence%201%20-%20Cr%C3%A9e%20ton%20jeu%20vid%C3%A9o%20(algorithmes%2C%20programmation%20et%20projet)/3%20-%20Activit%C3%A9s/Fiches%20%C3%A9l%C3%A8ves/Seq%201%20-%203em%20-%20Activit%C3%A9%202%20-%20Fiche%20%C3%A9l%C3%A8ve%20-%20Atelier%20jeu%20vid%C3%A9o.docx"
+       },
+       {
+        "name": "Seq 1 - 3em - Activité 3 - Fiche projet - Créer notre jeu",
+        "ext": "docx",
+        "size": 38855,
+        "prof": false,
+        "sub": "Fiches élèves",
+        "url": "cours/3em/S%C3%A9quence%201%20-%20Cr%C3%A9e%20ton%20jeu%20vid%C3%A9o%20(algorithmes%2C%20programmation%20et%20projet)/3%20-%20Activit%C3%A9s/Fiches%20%C3%A9l%C3%A8ves/Seq%201%20-%203em%20-%20Activit%C3%A9%203%20-%20Fiche%20projet%20-%20Cr%C3%A9er%20notre%20jeu.docx"
+       },
+       {
+        "name": "Seq 1 - 3em - Activité 3 - Planning du projet",
+        "ext": "xlsx",
+        "size": 6851,
+        "prof": false,
+        "sub": "Fiches élèves",
+        "url": "cours/3em/S%C3%A9quence%201%20-%20Cr%C3%A9e%20ton%20jeu%20vid%C3%A9o%20(algorithmes%2C%20programmation%20et%20projet)/3%20-%20Activit%C3%A9s/Fiches%20%C3%A9l%C3%A8ves/Seq%201%20-%203em%20-%20Activit%C3%A9%203%20-%20Planning%20du%20projet.xlsx"
+       }
+      ],
+      "Évaluations": [
+       {
+        "name": "Seq 1 - 3em - Évaluation papier - Corrigé et barème",
+        "ext": "docx",
+        "size": 39116,
+        "prof": true,
+        "sub": "",
+        "url": null
+       },
+       {
+        "name": "Seq 1 - 3em - Évaluation papier - Crée ton jeu vidéo",
+        "ext": "docx",
+        "size": 38747,
+        "prof": true,
+        "sub": "",
+        "url": null
+       }
+      ]
+     }
+    },
+    {
+     "number": 2,
+     "title": "Internet, circulation de l'information et impact du numérique",
+     "groups": {
+      "Fiche séquence": [
+       {
+        "name": "Seq 2 - 3em - Fiche séquence - Programme, compétences et déroulé",
+        "ext": "docx",
+        "size": 40764,
+        "prof": false,
+        "sub": "",
+        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/1%20-%20Fiche%20s%C3%A9quence/Seq%202%20-%203em%20-%20Fiche%20s%C3%A9quence%20-%20Programme%2C%20comp%C3%A9tences%20et%20d%C3%A9roul%C3%A9.docx"
+       },
+       {
+        "name": "Seq 2 - 3em - Tableau de couverture du programme",
+        "ext": "xlsx",
+        "size": 7512,
+        "prof": false,
+        "sub": "",
+        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/1%20-%20Fiche%20s%C3%A9quence/Seq%202%20-%203em%20-%20Tableau%20de%20couverture%20du%20programme.xlsx"
+       }
+      ],
+      "Cours": [
+       {
+        "name": "Seq 2 - 3em - Cours - Internet, le voyage de l'information",
+        "ext": "pdf",
+        "size": 607945,
+        "prof": false,
+        "sub": "",
+        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/2%20-%20Cours/Seq%202%20-%203em%20-%20Cours%20-%20Internet%2C%20le%20voyage%20de%20l'information.pdf"
+       },
+       {
+        "name": "Seq 2 - 3em - Cours - Internet, le voyage de l'information",
+        "ext": "pptx",
+        "size": 151008,
+        "prof": false,
+        "sub": "",
+        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/2%20-%20Cours/Seq%202%20-%203em%20-%20Cours%20-%20Internet%2C%20le%20voyage%20de%20l'information.pptx"
+       }
+      ],
+      "Activités": [
+       {
+        "name": "Seq 2 - 3em - Activité 1 - Simulateur de routage",
+        "ext": "html",
+        "size": 10573,
+        "prof": false,
+        "sub": "Activités interactives (HTML)",
+        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/3%20-%20Activit%C3%A9s/Activit%C3%A9s%20interactives%20(HTML)/Seq%202%20-%203em%20-%20Activit%C3%A9%201%20-%20Simulateur%20de%20routage.html"
+       },
+       {
+        "name": "Seq 2 - 3em - Activité 2 - Que se passe-t-il quand je tape une URL",
+        "ext": "html",
+        "size": 11908,
+        "prof": false,
+        "sub": "Activités interactives (HTML)",
+        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/3%20-%20Activit%C3%A9s/Activit%C3%A9s%20interactives%20(HTML)/Seq%202%20-%203em%20-%20Activit%C3%A9%202%20-%20Que%20se%20passe-t-il%20quand%20je%20tape%20une%20URL.html"
+       },
+       {
+        "name": "Seq 2 - 3em - Activité 3 - Le poids de mes données",
+        "ext": "html",
+        "size": 9549,
+        "prof": false,
+        "sub": "Activités interactives (HTML)",
+        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/3%20-%20Activit%C3%A9s/Activit%C3%A9s%20interactives%20(HTML)/Seq%202%20-%203em%20-%20Activit%C3%A9%203%20-%20Le%20poids%20de%20mes%20donn%C3%A9es.html"
+       },
+       {
+        "name": "Seq 2 - 3em - Activité 4 - Escape game Mission câble coupé",
+        "ext": "html",
+        "size": 6645,
+        "prof": false,
+        "sub": "Activités interactives (HTML)",
+        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/3%20-%20Activit%C3%A9s/Activit%C3%A9s%20interactives%20(HTML)/Seq%202%20-%203em%20-%20Activit%C3%A9%204%20-%20Escape%20game%20Mission%20c%C3%A2ble%20coup%C3%A9.html"
+       },
+       {
+        "name": "Seq 2 - 3em - Activité 3 - Tableur corrigé",
+        "ext": "xlsx",
+        "size": 8284,
+        "prof": true,
+        "sub": "Corrigés",
+        "url": null
+       },
+       {
+        "name": "Seq 2 - 3em - Corrigé des activités 1 à 4",
+        "ext": "docx",
+        "size": 39886,
+        "prof": true,
+        "sub": "Corrigés",
+        "url": null
+       },
+       {
+        "name": "Seq 2 - 3em - Activité 1 - Fiche élève - Le voyage d'un paquet",
+        "ext": "docx",
+        "size": 38213,
+        "prof": false,
+        "sub": "Fiches élèves",
+        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/3%20-%20Activit%C3%A9s/Fiches%20%C3%A9l%C3%A8ves/Seq%202%20-%203em%20-%20Activit%C3%A9%201%20-%20Fiche%20%C3%A9l%C3%A8ve%20-%20Le%20voyage%20d'un%20paquet.docx"
+       },
+       {
+        "name": "Seq 2 - 3em - Activité 2 - Fiche élève - Quand je tape une URL",
+        "ext": "docx",
+        "size": 38684,
+        "prof": false,
+        "sub": "Fiches élèves",
+        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/3%20-%20Activit%C3%A9s/Fiches%20%C3%A9l%C3%A8ves/Seq%202%20-%203em%20-%20Activit%C3%A9%202%20-%20Fiche%20%C3%A9l%C3%A8ve%20-%20Quand%20je%20tape%20une%20URL.docx"
+       },
+       {
+        "name": "Seq 2 - 3em - Activité 3 - Fiche élève - Le poids de mes données",
+        "ext": "docx",
+        "size": 38324,
+        "prof": false,
+        "sub": "Fiches élèves",
+        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/3%20-%20Activit%C3%A9s/Fiches%20%C3%A9l%C3%A8ves/Seq%202%20-%203em%20-%20Activit%C3%A9%203%20-%20Fiche%20%C3%A9l%C3%A8ve%20-%20Le%20poids%20de%20mes%20donn%C3%A9es.docx"
+       },
+       {
+        "name": "Seq 2 - 3em - Activité 3 - Tableur Le poids de mes données",
+        "ext": "xlsx",
+        "size": 6601,
+        "prof": false,
+        "sub": "Fiches élèves",
+        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/3%20-%20Activit%C3%A9s/Fiches%20%C3%A9l%C3%A8ves/Seq%202%20-%203em%20-%20Activit%C3%A9%203%20-%20Tableur%20Le%20poids%20de%20mes%20donn%C3%A9es.xlsx"
+       },
+       {
+        "name": "Seq 2 - 3em - Activité 4 - Fiche élève - Escape game",
+        "ext": "docx",
+        "size": 37479,
+        "prof": false,
+        "sub": "Fiches élèves",
+        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/3%20-%20Activit%C3%A9s/Fiches%20%C3%A9l%C3%A8ves/Seq%202%20-%203em%20-%20Activit%C3%A9%204%20-%20Fiche%20%C3%A9l%C3%A8ve%20-%20Escape%20game.docx"
+       }
+      ],
+      "Évaluations": [
+       {
+        "name": "Seq 2 - 3em - Évaluation papier - Corrigé et barème",
+        "ext": "docx",
+        "size": 39306,
+        "prof": true,
+        "sub": "",
+        "url": null
+       },
+       {
+        "name": "Seq 2 - 3em - Évaluation papier - Internet, le voyage de l'information",
+        "ext": "docx",
+        "size": 38740,
+        "prof": true,
+        "sub": "",
+        "url": null
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

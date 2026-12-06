@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'framer-motion'
 import { PROF_CODE } from './config.js'
 import { useHashPage, useStored } from './hooks.js'
 import Nav from './components/Nav.jsx'
@@ -39,7 +39,7 @@ export default function App() {
   const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
   const View = VIEWS[page] || Accueil
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <motion.div className="progress" style={{ scaleX: bar }} />
       <div className="blob b1" /><div className="blob b2" /><div className="blob b3" />
       <Nav page={page} eleve={eleve} />
@@ -62,6 +62,6 @@ export default function App() {
             <button className="btn" type="submit">Entrer</button>
           </form>
         </div>)}
-    </>
+    </MotionConfig>
   )
 }

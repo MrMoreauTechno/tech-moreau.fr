@@ -27,3 +27,6 @@ Le code de l'Espace prof (`src/pages/Prof.jsx`, défaut `prof`) n'est qu'un verr
 
 ## Page Test (non publiée)
 `src/pages/Test.jsx` + `test.css` : ignorés par git, route `#/test` active uniquement avec `npm run dev`, absente du build de prod.
+
+## Sécurité (audit v4)
+CSP + referrer dans index.html, 0 vuln npm (vite 6), aucun secret, fichiers prof absents de public/cours et dist. Code prof = verrou visuel uniquement.

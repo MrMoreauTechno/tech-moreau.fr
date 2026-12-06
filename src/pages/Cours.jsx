@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
+import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'framer-motion'
 import catalog from '../data/catalog.json'
 import Search from '../components/Search.jsx'
 import FileChip from '../components/FileChip.jsx'
@@ -22,7 +22,7 @@ function Chapter({ lvl, seq, eleve, onClose }) {
   const avail = TYPES.filter((t) => (seq.groups[t] || []).some((f) => !(eleve && f.prof)))
   return createPortal(
     <motion.div className="chapter" layoutId={`ch-${lvl.id}-${seq.number}`} transition={{ type: 'spring', stiffness: 170, damping: 24 }} style={{ borderRadius: 0 }}>
-      <motion.div className="chapter-in" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .25, duration: .5 }}>
+      <motion.div className="chapter-in dive" initial={{ opacity: 0, z: -500, rotateX: 10 }} animate={{ opacity: 1, z: 0, rotateX: 0 }} transition={{ delay: .2, duration: .7, ease: [.16, 1, .3, 1] }}>
         <button className="back" onClick={onClose}>← Retour aux chapitres ({lvl.label})</button>
         <span className="badge big">{lvl.label} · Chapitre {seq.number}</span>
         <h2 className="ch-title">{seq.title}</h2>
@@ -31,7 +31,7 @@ function Chapter({ lvl, seq, eleve, onClose }) {
           {['Tous', ...avail].map((t) => <button key={t} className={'chip' + (type === t ? ' on' : '')} onClick={() => setType(t)}>{TI[t] || '✨'} {t}</button>)}
         </div>
         {groups.map(([t, fs], gi) => (
-          <motion.section className="folder" key={t} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .35 + gi * .08 }}>
+          <motion.section className="folder" key={t} initial={{ opacity: 0, z: -250 }} animate={{ opacity: 1, z: 0 }} transition={{ delay: .4 + gi * .09, duration: .55, ease: [.16, 1, .3, 1] }}>
             <h3><span>{TI[t]}</span> {t} <small>{fs.length}</small></h3>
             <div className="files">{fs.map((f) => <FileChip key={f.name + f.ext} f={f} />)}</div>
           </motion.section>))}
@@ -52,7 +52,7 @@ export default function Cours({ eleve }) {
   const seqs = useMemo(() => lvl.sequences.filter((s) => !nq || norm(s.title + Object.values(s.groups).flat().map((f) => f.name).join(' ')).includes(nq)), [lvl, nq])
   const cur = openSeq && lvl.sequences.find((s) => s.number === openSeq)
   return (
-    <div className="cours-page">
+    <motion.div className="cours-page dive" initial={{ opacity: 0, z: -700 }} animate={{ opacity: 1, z: 0 }} transition={{ duration: .7, ease: [.16, 1, .3, 1] }}>
       <h2 className="page-title">Cours</h2>
       <p className="lead">Choisis un niveau, puis un chapitre : tu entres dans son dossier.</p>
       <Search value={q} onChange={setQ} placeholder="Rechercher un chapitre ou un document…" />
@@ -68,12 +68,12 @@ export default function Cours({ eleve }) {
           <motion.div key={lvlId} className="ch-grid" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: .25 }}>
             {seqs.map((s, i) => (
               <motion.button key={s.number} className="ch-card" layoutId={`ch-${lvl.id}-${s.number}`} onClick={() => setOpenSeq(s.number)}
-                initial={{ opacity: 0, y: 30 }} animate={{ opacity: openSeq === s.number ? 0 : 1, y: 0 }} transition={{ delay: i * .07 }}
+                initial={{ opacity: 0, z: -400, rotateX: 14 }} animate={{ opacity: openSeq === s.number ? 0 : 1, z: 0, rotateX: 0 }} transition={{ delay: i * .08, duration: .6, ease: [.16, 1, .3, 1] }}
                 whileHover={{ y: -8, scale: 1.02 }} whileTap={{ scale: .97 }} style={{ borderRadius: 28 }}>
                 <span className="folder-ico">📁</span>
                 <span className="badge">Chapitre {s.number}</span>
                 <b>{shortTitle(s.title)}</b>
-                <span className="mini">{TYPES.filter((t) => s.groups[t]).map((t) => <i key={t} title={t}>{TI[t]} {s.groups[t].filter((f) => !(eleve && f.prof)).length}</i>)}</span>
+                <span className="mini">{TYPES.filter((t) => s.groups[t]?.some((f) => !(eleve && f.prof))).map((t) => <i key={t} title={t}>{TI[t]} {s.groups[t].filter((f) => !(eleve && f.prof)).length}</i>)}</span>
                 <small>{nFiles(s)} documents · Ouvrir →</small>
               </motion.button>))}
           </motion.div>
@@ -83,6 +83,6 @@ export default function Cours({ eleve }) {
       </LayoutGroup>
       <p style={{ marginTop: '2rem' }}><button type="button" className="btn ghost" onClick={() => setGal(true)}>🖼 Infographies « L'ordinateur »</button></p>
       <Gallery open={gal} onClose={() => setGal(false)} title="Infographie : l'ordinateur" images={['img/infographie-1.jpg', 'img/infographie-2.jpg']} />
-    </div>
+    </motion.div>
   )
 }

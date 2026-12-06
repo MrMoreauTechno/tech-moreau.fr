@@ -3,7 +3,8 @@ import FileChip from '../components/FileChip.jsx'
 
 // ⚠ Verrou d'interface UNIQUEMENT : il masque la liste, il ne protège rien.
 // Les fichiers sensibles (corrigés, évaluations) ne sont PAS publiés avec le site.
-export default function Prof() {
+export default function Prof({ eleve }) {
+  if (eleve) return null
   const rows = catalog.levels.flatMap((l) => l.sequences.map((s) => [l, s, Object.values(s.groups).flat().filter((f) => f.prof)])).filter(([, , f]) => f.length)
   return (
     <div className="card">

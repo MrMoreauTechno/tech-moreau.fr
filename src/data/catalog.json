@@ -22,17 +22,17 @@
         "name": "Seq 1 - 6em - Fiche séquence professeur - Prendre en main le numérique",
         "ext": "docx",
         "size": 43777,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/1%20-%20Fiche%20s%C3%A9quence/Seq%201%20-%206em%20-%20Fiche%20s%C3%A9quence%20professeur%20-%20Prendre%20en%20main%20le%20num%C3%A9rique.docx"
+        "url": null
        },
        {
         "name": "Seq 1 - 6em - Tableau de couverture du programme et suivi des compétences",
         "ext": "xlsx",
         "size": 8072,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/6em/S%C3%A9quence%201%20-%20Prendre%20en%20main%20le%20num%C3%A9rique%20(clavier%2C%20fichiers%2C%20copier-coller%2C%20mail%20et%20responsabilit%C3%A9)/1%20-%20Fiche%20s%C3%A9quence/Seq%201%20-%206em%20-%20Tableau%20de%20couverture%20du%20programme%20et%20suivi%20des%20comp%C3%A9tences.xlsx"
+        "url": null
        }
       ],
       "Cours": [
@@ -218,17 +218,17 @@
         "name": "Seq 1 - 5em - Fiche séquence (Séquence A)",
         "ext": "docx",
         "size": 695480,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/5em/S%C3%A9quence%201%20-%20L'ordinateur%2C%20objet%20du%20quotidien/1%20-%20Fiche%20s%C3%A9quence/Seq%201%20-%205em%20-%20Fiche%20s%C3%A9quence%20(S%C3%A9quence%20A).docx"
+        "url": null
        },
        {
         "name": "Seq 1 - 5em - Thèmes et compétences",
         "ext": "docx",
         "size": 16728,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/5em/S%C3%A9quence%201%20-%20L'ordinateur%2C%20objet%20du%20quotidien/1%20-%20Fiche%20s%C3%A9quence/Seq%201%20-%205em%20-%20Th%C3%A8mes%20et%20comp%C3%A9tences.docx"
+        "url": null
        }
       ],
       "Cours": [
@@ -298,9 +298,9 @@
         "name": "Seq 2 - 5em - Fiche séquence - Usage et quotidien",
         "ext": "docx",
         "size": 21200,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/5em/S%C3%A9quence%202%20-%20Usage%20et%20quotidien%20(donn%C3%A9es%20et%20num%C3%A9rique)/1%20-%20Fiche%20s%C3%A9quence/Seq%202%20-%205em%20-%20Fiche%20s%C3%A9quence%20-%20Usage%20et%20quotidien.docx"
+        "url": null
        }
       ],
       "Cours": [
@@ -400,17 +400,17 @@
         "name": "Seq 3 - 5em - Fiche séquence - Ponts et structures",
         "ext": "docx",
         "size": 21284,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/5em/S%C3%A9quence%203%20-%20Ponts%20et%20structures/1%20-%20Fiche%20s%C3%A9quence/Seq%203%20-%205em%20-%20Fiche%20s%C3%A9quence%20-%20Ponts%20et%20structures.docx"
+        "url": null
        },
        {
         "name": "Seq 3 - 5em - Fiche séquence - Ponts et structures",
         "ext": "pdf",
         "size": 4014209,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/5em/S%C3%A9quence%203%20-%20Ponts%20et%20structures/1%20-%20Fiche%20s%C3%A9quence/Seq%203%20-%205em%20-%20Fiche%20s%C3%A9quence%20-%20Ponts%20et%20structures.pdf"
+        "url": null
        }
       ],
       "Cours": [
@@ -578,33 +578,33 @@
         "name": "Seq 2 - 4em - Fiche séquence - Déroulé des séances",
         "ext": "xlsx",
         "size": 8497,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/1%20-%20Fiche%20s%C3%A9quence/Seq%202%20-%204em%20-%20Fiche%20s%C3%A9quence%20-%20D%C3%A9roul%C3%A9%20des%20s%C3%A9ances.xlsx"
+        "url": null
        },
        {
         "name": "Seq 2 - 4em - Fiche séquence - Programme et compétences",
         "ext": "docx",
         "size": 23219,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/1%20-%20Fiche%20s%C3%A9quence/Seq%202%20-%204em%20-%20Fiche%20s%C3%A9quence%20-%20Programme%20et%20comp%C3%A9tences.docx"
+        "url": null
        },
        {
         "name": "Seq 2 - 4em - Fiche séquence - Synthèse détaillée",
         "ext": "docx",
         "size": 19214,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/1%20-%20Fiche%20s%C3%A9quence/Seq%202%20-%204em%20-%20Fiche%20s%C3%A9quence%20-%20Synth%C3%A8se%20d%C3%A9taill%C3%A9e.docx"
+        "url": null
        },
        {
         "name": "Seq 2 - 4em - Tableau de couverture du programme",
         "ext": "xlsx",
         "size": 7330,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/4em/S%C3%A9quence%202%20-%20R%C3%A9seaux%20locaux%2C%20objets%20connect%C3%A9s%20(IoT)%20et%20cybers%C3%A9curit%C3%A9/1%20-%20Fiche%20s%C3%A9quence/Seq%202%20-%204em%20-%20Tableau%20de%20couverture%20du%20programme.xlsx"
+        "url": null
        }
       ],
       "Cours": [
@@ -778,33 +778,33 @@
         "name": "Seq 3 - 4em - Fiche séquence - Conception CAO et maquette d'étude",
         "ext": "docx",
         "size": 12643,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/4em/S%C3%A9quence%203%20-%20Conception%20CAO%20et%20maquette%20d'%C3%A9tude/1%20-%20Fiche%20s%C3%A9quence/Seq%203%20-%204em%20-%20Fiche%20s%C3%A9quence%20-%20Conception%20CAO%20et%20maquette%20d'%C3%A9tude.docx"
+        "url": null
        },
        {
         "name": "Seq 3 - 4em - Fiche séquence - Déroulé détaillé (8 séances)",
         "ext": "docx",
         "size": 19737,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/4em/S%C3%A9quence%203%20-%20Conception%20CAO%20et%20maquette%20d'%C3%A9tude/1%20-%20Fiche%20s%C3%A9quence/Seq%203%20-%204em%20-%20Fiche%20s%C3%A9quence%20-%20D%C3%A9roul%C3%A9%20d%C3%A9taill%C3%A9%20(8%20s%C3%A9ances).docx"
+        "url": null
        },
        {
         "name": "Seq 3 - 4em - Fiche séquence - Déroulé en 10 séances",
         "ext": "docx",
         "size": 17894,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/4em/S%C3%A9quence%203%20-%20Conception%20CAO%20et%20maquette%20d'%C3%A9tude/1%20-%20Fiche%20s%C3%A9quence/Seq%203%20-%204em%20-%20Fiche%20s%C3%A9quence%20-%20D%C3%A9roul%C3%A9%20en%2010%20s%C3%A9ances.docx"
+        "url": null
        },
        {
         "name": "Seq 3 - 4em - Fiche séquence - Synthèse du programme de 4ème (BO 2024)",
         "ext": "docx",
         "size": 19957,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/4em/S%C3%A9quence%203%20-%20Conception%20CAO%20et%20maquette%20d'%C3%A9tude/1%20-%20Fiche%20s%C3%A9quence/Seq%203%20-%204em%20-%20Fiche%20s%C3%A9quence%20-%20Synth%C3%A8se%20du%20programme%20de%204%C3%A8me%20(BO%202024).docx"
+        "url": null
        }
       ],
       "Activités": [
@@ -834,17 +834,17 @@
         "name": "Seq 1 - 3em - Fiche séquence - Programme, compétences et déroulé",
         "ext": "docx",
         "size": 39600,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/3em/S%C3%A9quence%201%20-%20Cr%C3%A9e%20ton%20jeu%20vid%C3%A9o%20(algorithmes%2C%20programmation%20et%20projet)/1%20-%20Fiche%20s%C3%A9quence/Seq%201%20-%203em%20-%20Fiche%20s%C3%A9quence%20-%20Programme%2C%20comp%C3%A9tences%20et%20d%C3%A9roul%C3%A9.docx"
+        "url": null
        },
        {
         "name": "Seq 1 - 3em - Tableau de couverture du programme",
         "ext": "xlsx",
         "size": 7268,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/3em/S%C3%A9quence%201%20-%20Cr%C3%A9e%20ton%20jeu%20vid%C3%A9o%20(algorithmes%2C%20programmation%20et%20projet)/1%20-%20Fiche%20s%C3%A9quence/Seq%201%20-%203em%20-%20Tableau%20de%20couverture%20du%20programme.xlsx"
+        "url": null
        }
       ],
       "Cours": [
@@ -960,17 +960,17 @@
         "name": "Seq 2 - 3em - Fiche séquence - Programme, compétences et déroulé",
         "ext": "docx",
         "size": 40764,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/1%20-%20Fiche%20s%C3%A9quence/Seq%202%20-%203em%20-%20Fiche%20s%C3%A9quence%20-%20Programme%2C%20comp%C3%A9tences%20et%20d%C3%A9roul%C3%A9.docx"
+        "url": null
        },
        {
         "name": "Seq 2 - 3em - Tableau de couverture du programme",
         "ext": "xlsx",
         "size": 7512,
-        "prof": false,
+        "prof": true,
         "sub": "",
-        "url": "cours/3em/S%C3%A9quence%202%20-%20Internet%2C%20circulation%20de%20l'information%20et%20impact%20du%20num%C3%A9rique/1%20-%20Fiche%20s%C3%A9quence/Seq%202%20-%203em%20-%20Tableau%20de%20couverture%20du%20programme.xlsx"
+        "url": null
        }
       ],
       "Cours": [

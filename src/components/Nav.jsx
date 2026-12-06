@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-const TABS = [['accueil', 'Accueil'], ['cours', 'Cours'], ['portfolio', 'Portfolio'], ['prof', 'Espace prof 🔒'], ['readme', 'Read me']]
+const TABS = [['accueil', 'Accueil'], ['cours', 'Cours'], ['portfolio', 'Portfolio'], ['prof', 'Espace prof 🔒'], ['readme', 'Read me'], ...(import.meta.env.DEV ? [['test', 'Test 🧪']] : [])]
 export default function Nav({ page, eleve }) {
   return (
     <header>

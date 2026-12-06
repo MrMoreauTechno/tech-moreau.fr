@@ -1,3 +1,6 @@
 node_modules
 dist
 cours-source
+# Page de test (non publiée)
+src/pages/Test.jsx
+src/pages/test.css

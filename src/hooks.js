@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-export const PAGES = ['accueil', 'cours', 'portfolio', 'prof', 'readme']
+export const PAGES = ['accueil', 'cours', 'portfolio', 'prof', 'readme', ...(import.meta.env.DEV ? ['test'] : [])]
 export function useHashPage() {
   const read = () => { const h = location.hash.replace(/^#\/?/, '').split('/')[0]; return PAGES.includes(h) ? h : 'accueil' }
   const [page, set] = useState(read)

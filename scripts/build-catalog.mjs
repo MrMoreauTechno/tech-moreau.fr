@@ -15,7 +15,7 @@ const PUB = path.resolve('public/cours')
 const MAX = (+arg('--max-mb') || 25) * 1024 * 1024 // au-delà : non publié (lien désactivé)
 const LEVELS = ['6em', '5em', '4em', '3em']
 const TYPES = { 1: 'Fiche séquence', 2: 'Cours', 3: 'Activités', 4: 'Évaluations', 5: 'Ressources visuelles', 6: 'Vidéos' }
-const PROF_RE = /corrig|barème|évaluation|evaluation|interro|guide de révision|idées d'activités/i
+const PROF_RE = /couverture|suivi des compétences|déroulé|synthèse du programme|corrig|barème|évaluation|evaluation|interro|guide de révision|idées d'activités/i
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])
@@ -38,7 +38,7 @@ for (const lvl of LEVELS) {
       const tnum = +(rel[0].match(/^(\d)\s*-/)?.[1] || 0)
       const type = TYPES[tnum] || 'Autres'
       const relPath = [lvl, s, ...rel].join('/')
-      const prof = tnum === 4 || /corrig/i.test(rel.join('/')) || PROF_RE.test(name)
+      const prof = tnum === 4 || (tnum === 1 && !/élève/i.test(name)) || /corrig/i.test(rel.join('/')) || PROF_RE.test(name)
       const ext = path.extname(name).slice(1).toLowerCase()
       const size = fs.statSync(f).size
       const item = {
